@@ -4,7 +4,6 @@
 @theme inline {
   --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -449,8 +448,20 @@
   }
 }
 
+/* Even, deep wash so centred hero copy stays fully legible over any slide. */
 .hero-scrim {
-  background: linear-gradient(90deg, color-mix(in oklab, var(--foreground) 92%, transparent) 0%, color-mix(in oklab, var(--foreground) 68%, transparent) 48%, color-mix(in oklab, var(--foreground) 18%, transparent) 100%), linear-gradient(0deg, color-mix(in oklab, var(--foreground) 62%, transparent) 0%, transparent 58%);
+  background:
+    radial-gradient(
+      ellipse 80% 65% at 50% 45%,
+      color-mix(in oklab, var(--foreground) 62%, transparent) 0%,
+      color-mix(in oklab, var(--foreground) 80%, transparent) 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--foreground) 86%, transparent) 0%,
+      color-mix(in oklab, var(--foreground) 68%, transparent) 40%,
+      color-mix(in oklab, var(--foreground) 90%, transparent) 100%
+    );
 }
 
 :root {
@@ -581,30 +592,6 @@
     opacity: 1;
     animation: sweep 1.1s ease-out;
   }
-}
-
-/* Tall footer wash reaching the middle of the footer */
-@utility footer-wash {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 70%;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      120% 90% at 12% 100%,
-      color-mix(in oklab, var(--color-primary) 26%, transparent) 0%,
-      transparent 62%
-    ),
-    radial-gradient(
-      110% 85% at 88% 100%,
-      color-mix(in oklab, var(--color-warning) 18%, transparent) 0%,
-      transparent 60%
-    ),
-    linear-gradient(
-      to top,
-      color-mix(in oklab, var(--color-primary) 16%, transparent) 0%,
-      transparent 100%
-    );
 }
 
 /* Pinterest style masonry columns */

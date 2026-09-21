@@ -79,10 +79,26 @@ export function Reveal({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
+  /* Content renders visible by default. The hidden-then-animate state is only ever
+     enabled on the client, for elements that start below the fold, so a missing
+     IntersectionObserver or a failed hydration can never leave a section blank. */
+  const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setShown(true);
+      return;
+    }
+
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      setShown(true);
+      return;
+    }
+
+    setAnimate(true);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
@@ -93,15 +109,21 @@ export function Reveal({
       { rootMargin: "-40px" },
     );
     observer.observe(node);
-    return () => observer.disconnect();
+    const failSafe = window.setTimeout(() => setShown(true), 2500);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(failSafe);
+    };
   }, []);
+
+  const hidden = animate && !shown;
 
   return (
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
       className={`transition-all duration-700 ease-out ${
-        shown ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+        hidden ? "translate-y-5 opacity-0" : "translate-y-0 opacity-100"
       } ${className}`}
     >
       {children}
@@ -120,8 +142,9 @@ export function Eyebrow({
 }) {
   return (
     <p
-      className={`mb-4 text-xs font-bold uppercase tracking-[0.18em] text-primary ${center ? "text-center" : "text-left"} ${className}`}
+      className={`mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary ${center ? "justify-center text-center" : "text-left"} ${className}`}
     >
+      <span aria-hidden="true" className="text-[0.6rem] text-primary">&#9670;</span>
       {children}
     </p>
   );

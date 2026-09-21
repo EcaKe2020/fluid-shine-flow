@@ -1,14 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookOpen, ArrowRight, FileText } from "lucide-react";
-import { FaqList } from "@/components/site/Faq";
-import { ARTICLES, PILLARS, articlesByPillar } from "@/lib/articles";
-import { SITE_URL } from "@/lib/eca";
 import {
-  CtaBand,
-  Jsonld,
-  Section,
-  Content,
-} from "@/components/site/primitives";
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Cable,
+  FileText,
+  Router,
+  Satellite,
+  ShieldCheck,
+  Signal,
+} from "lucide-react";
+import type { ComponentType } from "react";
+import { FaqList } from "@/components/site/Faq";
+import { ARTICLES, getArticle, PILLARS, articlesByPillar, type Pillar } from "@/lib/articles";
+import { SITE_URL } from "@/lib/eca";
+import { CtaBand, Jsonld, Section, Content } from "@/components/site/primitives";
 
 export const Route = createFileRoute("/guides/")({
   head: () => ({
@@ -44,7 +50,23 @@ const FAQS = [
   },
 ];
 
+const PILLAR_ICON: Record<Pillar, ComponentType<{ className?: string }>> = {
+  "FTTH & Fibre Optics": Cable,
+  "Networking Gear & MikroTik": Router,
+  "ISP & WISP Business": Signal,
+  "Security, Power & Structured Cabling": ShieldCheck,
+  "Starlink & Satellite Connectivity": Satellite,
+};
+
+const FEATURED_SLUG = "how-to-start-an-isp-in-kenya";
+
+function slugify(pillar: string) {
+  return pillar.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
 function Guides() {
+  const featured = getArticle(FEATURED_SLUG);
+
   return (
     <>
       <Jsonld
@@ -63,7 +85,7 @@ function Guides() {
         }}
       />
 
-      <Section className="pt-20 sm:pt-32 pb-16 border-b border-border/80">
+      <Section className="pt-20 sm:pt-32 pb-14">
         <Content>
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-20 items-start">
             <div className="lg:col-span-7">
@@ -89,43 +111,98 @@ function Guides() {
               </div>
             </div>
           </div>
+
+          {/* Pillar quick nav */}
+          <nav aria-label="Jump to a pillar" className="mt-12 flex flex-wrap gap-2.5 border-t border-border/80 pt-8">
+            {PILLARS.map((pillar) => {
+              const Icon = PILLAR_ICON[pillar.name];
+              return (
+                <a
+                  key={pillar.name}
+                  href={`#${slugify(pillar.name)}`}
+                  className="inline-flex items-center gap-2 border border-border bg-card px-4 py-2.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  <Icon className="size-3.5 text-primary" />
+                  {pillar.name}
+                </a>
+              );
+            })}
+          </nav>
         </Content>
       </Section>
 
-      {PILLARS.map((pillar, pillarIndex) => {
-        const items = articlesByPillar(pillar.name);
-        if (items.length === 0) return null;
-        return (
-          <Section key={pillar.name} className={pillarIndex % 2 === 0 ? "py-20" : "py-20 bg-muted/20"}>
-            <Content>
-              <div className="mb-12">
-                <span className="font-mono text-xs font-bold text-muted-foreground/50 mb-3 block">
-                  PILLAR // 0{pillarIndex + 1}
+      {/* Featured guide */}
+      {featured ? (
+        <Section className="pb-20">
+          <Content>
+            <Link
+              to="/guides/$slug"
+              params={{ slug: featured.slug }}
+              className="group grid overflow-hidden border-l-2 border-primary bg-foreground text-background lg:grid-cols-12"
+            >
+              <div className="flex flex-col justify-center p-10 sm:p-14 lg:col-span-7">
+                <span className="inline-flex w-fit items-center gap-2 border border-primary/40 px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary">
+                  Featured &bull; {featured.pillar}
                 </span>
-                <h2 className="text-3xl font-bold text-foreground">{pillar.name}</h2>
-                <p className="mt-3 max-w-2xl text-muted-foreground">{pillar.body}</p>
+                <h2 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight text-background sm:text-4xl">
+                  {featured.title}
+                </h2>
+                <p className="mt-4 max-w-xl text-background/75">{featured.answer}</p>
+                <span className="mt-7 inline-flex w-fit items-center gap-2 text-sm font-bold text-primary transition-transform group-hover:translate-x-1">
+                  Read the full guide <ArrowUpRight className="size-4" />
+                </span>
+              </div>
+              <div className="hidden items-center justify-center border-l border-background/10 bg-background/5 p-10 lg:col-span-5 lg:flex">
+                <Signal className="size-28 text-primary/40" strokeWidth={1} />
+              </div>
+            </Link>
+          </Content>
+        </Section>
+      ) : null}
+
+      {PILLARS.map((pillar, pillarIndex) => {
+        const items = articlesByPillar(pillar.name).filter((a) => a.slug !== FEATURED_SLUG);
+        if (items.length === 0) return null;
+        const Icon = PILLAR_ICON[pillar.name];
+        return (
+          <Section
+            key={pillar.name}
+            id={slugify(pillar.name)}
+            className={`scroll-mt-24 ${pillarIndex % 2 === 0 ? "py-20" : "py-20 bg-muted/20"}`}
+          >
+            <Content>
+              <div className="mb-12 flex items-start gap-4">
+                <span className="flex size-12 shrink-0 items-center justify-center border border-primary/30 bg-primary/10 text-primary">
+                  <Icon className="size-6" />
+                </span>
+                <div>
+                  <h2 className="text-3xl font-bold text-foreground">{pillar.name}</h2>
+                  <p className="mt-2 max-w-2xl text-muted-foreground">{pillar.body}</p>
+                </div>
               </div>
 
-              <div className="grid lg:grid-cols-2 gap-x-12 gap-y-16">
+              <div className="grid lg:grid-cols-2 gap-6">
                 {items.map((a) => (
-                  <article key={a.slug} className="border-t border-border/80 pt-6">
-                    <div className="flex items-center justify-between mb-3">
+                  <Link
+                    key={a.slug}
+                    to="/guides/$slug"
+                    params={{ slug: a.slug }}
+                    className="group flex h-full flex-col border border-border border-l-2 border-l-transparent bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-l-primary hover:shadow-md"
+                  >
+                    <div className="flex items-center justify-between">
                       <span className="text-xs font-bold uppercase tracking-wider text-primary">
                         {a.pillar}
                       </span>
                       <span className="font-mono text-xs text-muted-foreground">{a.read}</span>
                     </div>
-                    <h3 className="text-xl font-bold text-foreground mb-4">{a.title}</h3>
-                    <div className="border-l-2 border-primary pl-4 mb-4 bg-primary/5 py-3 pr-3">
-                      <p className="text-sm font-medium leading-relaxed text-foreground">
-                        {a.answer}
-                      </p>
-                    </div>
-                    <p className="text-sm leading-relaxed text-muted-foreground">{a.intro}</p>
-                    <Link to="/guides/$slug" params={{ slug: a.slug }} className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary hover:text-foreground">
+                    <h3 className="mt-3 text-lg font-bold leading-snug text-foreground">{a.title}</h3>
+                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
+                      {a.answer}
+                    </p>
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary transition-transform group-hover:translate-x-1">
                       Read guide <ArrowRight className="size-4" />
-                    </Link>
-                  </article>
+                    </span>
+                  </Link>
                 ))}
               </div>
             </Content>

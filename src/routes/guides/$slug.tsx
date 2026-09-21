@@ -48,7 +48,7 @@ function ArticlePage() {
         <div className="mx-auto max-w-4xl">
           <Link to="/guides" className="inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft className="size-4" /> All guides</Link>
           <p className="mt-12 text-xs font-bold uppercase tracking-[0.18em] text-primary">{article.pillar} · {article.read}</p>
-          <h1 className="mt-5 font-serif text-[clamp(2.4rem,5vw,4.5rem)] font-medium leading-[1.02] text-foreground">{article.title}</h1>
+          <h1 className="mt-5 font-display text-[clamp(2.2rem,4.4vw,3.75rem)] font-bold leading-[1.05] tracking-[-0.02em] text-foreground">{article.title}</h1>
           <p className="mt-6 text-sm text-muted-foreground">By the ECA Networks technical desk · Last updated {article.updated}</p>
           <p className="mt-7 max-w-3xl text-lg leading-relaxed text-muted-foreground">{article.intro}</p>
           <div className="mt-10 bg-primary p-6 text-primary-foreground sm:p-8">
@@ -110,6 +110,25 @@ function ArticlePage() {
               ) : null}
             </section>
           ))}
+          {article.citations && article.citations.length > 0 ? (
+            <p className="border-t border-border pt-6 text-sm text-muted-foreground">
+              {article.citations.length > 1 ? "Sources: " : "Source: "}
+              {article.citations.map((c, i) => (
+                <span key={c.href}>
+                  {i > 0 ? ", " : ""}
+                  <a
+                    href={c.href}
+                    target="_blank"
+                    rel="nofollow noreferrer"
+                    className="font-semibold text-primary hover:underline"
+                  >
+                    {c.label}
+                  </a>
+                </span>
+              ))}
+              {" "}— figures are set by third parties and reviewed periodically; confirm current numbers before relying on them.
+            </p>
+          ) : null}
         </article>
       </Section>
 

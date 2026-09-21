@@ -1,13 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, CheckCircle2, FileCheck2, ShieldCheck, Mail, Globe2, UserRound } from "lucide-react";
 
-// Note: Ensure you have these 6 images in your assets folder, or replace the imports with your actual file names.
-import img1 from "@/assets/about1.webp";
-import img2 from "@/assets/about2.webp";
-import img3 from "@/assets/about3.webp";
-import img4 from "@/assets/about4.webp";
-import img5 from "@/assets/about5.webp";
-import img6 from "@/assets/about6.webp";
+import padlock from "@/assets/about2.webp";
+import deskRouter from "@/assets/about3.webp";
+import handRouter from "@/assets/about6.webp";
+import aerial from "@/assets/aerial.jpg";
+import logistics from "@/assets/logistics.jpg";
 
 import { BRANDS, CAREERS, CERTIFICATIONS, COMPANY, SITE_URL, STATS } from "@/lib/eca";
 import { CtaBand, Section, Content } from "@/components/site/primitives";
@@ -142,27 +140,29 @@ function About() {
             </div>
           </div>
 
-          {/* Pinterest-Style Masonry Image Grid */}
+          {/* Photo grid: real fieldwork and counter photography, no stock filler */}
           <div className="mt-16 columns-2 md:columns-3 gap-4 sm:gap-6 space-y-4 sm:space-y-6">
-            <img src={img1} alt="Facility" className="w-full rounded bg-muted object-cover aspect-[4/3]" />
-            <img src={img2} alt="Inventory" className="w-full rounded bg-muted object-cover aspect-[3/4]" />
-            <img src={img3} alt="Team" className="w-full rounded bg-muted object-cover aspect-square" />
-            <img src={img4} alt="Cables" className="w-full rounded bg-muted object-cover aspect-[4/5]" />
-            <img src={img5} alt="Dispatch" className="w-full rounded bg-muted object-cover aspect-[16/9]" />
-            <img src={img6} alt="Operations" className="w-full rounded bg-muted object-cover aspect-[2/3]" />
+            <img src={aerial} alt="ECA Networks technicians installing an aerial fibre route on a pole in Kenya" className="w-full rounded bg-muted object-cover aspect-[3/4]" loading="lazy" width={912} height={1216} />
+            <img src={logistics} alt="ECA Networks staff loading fibre cable drums for dispatch" className="w-full rounded bg-muted object-cover aspect-[4/3]" loading="lazy" width={1200} height={900} />
+            <img src={deskRouter} alt="Technical desk reviewing a router configuration in the Nairobi office" className="w-full rounded bg-muted object-cover aspect-square" loading="lazy" width={900} height={900} />
+            <img src={padlock} alt="Router hardware with a padlock, representing secured network configuration" className="w-full rounded bg-muted object-cover aspect-[4/5]" loading="lazy" width={900} height={1125} />
+            <img src={handRouter} alt="Technician connecting a cable to a router at the counter" className="w-full rounded bg-muted object-cover aspect-[2/3]" loading="lazy" width={900} height={1350} />
           </div>
 
-          {/* Clean Text-Driven Stats */}
-          <div className="mt-20 border-t border-border/80 pt-10 grid grid-cols-2 md:grid-cols-4 gap-8">
+          {/* Stat row, ruled rather than boxed */}
+          <dl className="mt-20 grid grid-cols-2 gap-x-10 gap-y-10 lg:grid-cols-4">
             {STATS.map((stat) => (
-              <div key={stat.label} className="space-y-2">
-                <p className="text-4xl font-light tracking-tight text-foreground">{stat.value}</p>
-                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  {stat.label}
-                </p>
+              <div key={stat.label} className="border-t-2 border-primary pt-5">
+                <dt className="sr-only">{stat.label}</dt>
+                <dd>
+                  <p className="font-display text-4xl font-bold tabular-nums tracking-tight text-foreground sm:text-5xl">
+                    {stat.value}
+                  </p>
+                  <p className="mt-2 text-sm text-muted-foreground">{stat.label}</p>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </Content>
       </Section>
 
