@@ -1,6 +1,4 @@
-import { BRANDS, COMPANY, LOCATIONS, SHOP_URL } from "@/lib/eca";
-
-const SITE = "https://fluid-shine-flow.lovable.app";
+import { BRANDS, COMPANY, LOCATIONS, SHOP_URL, SITE_URL as SITE } from "@/lib/eca";
 
 /** Organisation and branch level structured data, rendered once per page. */
 export function BusinessSchema() {

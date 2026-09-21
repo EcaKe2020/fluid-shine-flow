@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, CheckCircle2, FileCheck2, ShieldCheck, Mail, Globe2 } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, FileCheck2, ShieldCheck, Mail, Globe2, UserRound } from "lucide-react";
 
 // Note: Ensure you have these 6 images in your assets folder, or replace the imports with your actual file names.
 import img1 from "@/assets/about1.webp";
@@ -9,7 +9,7 @@ import img4 from "@/assets/about4.webp";
 import img5 from "@/assets/about5.webp";
 import img6 from "@/assets/about6.webp";
 
-import { BRANDS, CAREERS, CERTIFICATIONS, COMPANY, STATS } from "@/lib/eca";
+import { BRANDS, CAREERS, CERTIFICATIONS, COMPANY, SITE_URL, STATS } from "@/lib/eca";
 import { CtaBand, Section, Content } from "@/components/site/primitives";
 import { FaqList } from "@/components/site/Faq";
 
@@ -36,6 +36,14 @@ const ABOUT_FAQS = [
   },
 ] as const;
 
+const SALES_TEAM = [
+  { name: "Sarafina", title: "Sales Executive" },
+  { name: "Kevin Maingi", title: "Sales Executive" },
+  { name: "Stella", title: "Sales Executive" },
+  { name: "Ann Murage", title: "Sales Executive" },
+  { name: "Tanzania", title: "Sales Executive" },
+] as const;
+
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
@@ -55,10 +63,10 @@ export const Route = createFileRoute("/about")({
           "A Nairobi counter run by engineers. Genuine stock, local warranty and quotations procurement can file, serving Kenya since 2020.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://fluid-shine-flow.lovable.app/about" },
+      { property: "og:url", content: `${SITE_URL}/about` },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://fluid-shine-flow.lovable.app/about" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/about` }],
   }),
   component: About,
 });
@@ -257,6 +265,31 @@ function About() {
             <p className="text-lg text-foreground leading-relaxed font-medium">
               {BRANDS.join(" \u2022 ")}
             </p>
+          </div>
+        </Content>
+      </Section>
+
+      <Section className="py-16">
+        <Content>
+          <div className="mb-12">
+            <h2 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
+              The people
+            </h2>
+            <p className="mt-4 text-3xl font-bold text-foreground">
+              Meet our top sales executives
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:grid-cols-5">
+            {SALES_TEAM.map((person) => (
+              <div key={person.name} className="flex flex-col items-center text-center">
+                <div className="flex size-20 items-center justify-center rounded-full bg-muted">
+                  <UserRound className="size-9 text-muted-foreground" />
+                </div>
+                <p className="mt-4 text-sm font-bold text-foreground">{person.name}</p>
+                <p className="text-xs text-muted-foreground">{person.title}</p>
+              </div>
+            ))}
           </div>
         </Content>
       </Section>

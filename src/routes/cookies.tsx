@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { COMPANY } from "@/lib/eca";
+import { COMPANY, SITE_URL } from "@/lib/eca";
 import { Eyebrow, Heading, Lead, Panel, Reveal, Section } from "@/components/site/primitives";
 
 export const Route = createFileRoute("/cookies")({
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/cookies")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://fluid-shine-flow.lovable.app/cookies" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/cookies` }],
   }),
   component: Cookies,
 });

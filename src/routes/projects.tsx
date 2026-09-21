@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { ArrowRight, FolderGit2, GitCommitHorizontal, CheckCircle2 } from "lucide-react";
-import { CASE_STUDIES } from "@/lib/eca";
+import { CASE_STUDIES, SITE_URL } from "@/lib/eca";
 import rack from "@/assets/rack.jpg";
 import splicing from "@/assets/splicing.jpg";
 import {
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/projects")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://fluid-shine-flow.lovable.app/projects" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/projects` }],
   }),
   component: Projects,
 });

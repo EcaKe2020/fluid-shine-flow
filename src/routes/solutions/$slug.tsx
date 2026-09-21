@@ -2,7 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import splicing from "@/assets/splicing.jpg";
 import rack from "@/assets/rack.jpg";
 import warehouse from "@/assets/warehouse.jpg";
-import { SOLUTIONS } from "@/lib/eca";
+import { SITE_URL, SOLUTIONS } from "@/lib/eca";
 import { FaqList } from "@/components/site/Faq";
 import {
   CtaBand,
@@ -242,7 +242,7 @@ export const Route = createFileRoute("/solutions/$slug")({
       links: [
         {
           rel: "canonical",
-          href: `https://fluid-shine-flow.lovable.app/solutions/${params.slug}`,
+          href: `${SITE_URL}/solutions/${params.slug}`,
         },
       ],
     };

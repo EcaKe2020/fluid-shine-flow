@@ -11,7 +11,7 @@ import {
   Boxes
 } from "lucide-react";
 import rack from "@/assets/rack.jpg";
-import { SOLUTIONS } from "@/lib/eca";
+import { SITE_URL, SOLUTIONS } from "@/lib/eca";
 import {
   CtaBand,
   Eyebrow,
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/solutions/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://fluid-shine-flow.lovable.app/solutions" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/solutions` }],
   }),
   component: SolutionsHub,
 });

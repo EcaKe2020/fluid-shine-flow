@@ -12,7 +12,7 @@ import {
   Wrench,
 } from "lucide-react";
 import counter from "@/assets/counter.jpg";
-import { BRANDS, CASE_STUDIES, COMPANY, FAQS, INDUSTRIES, LOCATIONS, SOLUTIONS } from "@/lib/eca";
+import { BRANDS, CASE_STUDIES, COMPANY, FAQS, INDUSTRIES, LOCATIONS, SITE_URL, SOLUTIONS } from "@/lib/eca";
 
 import { FaqList } from "@/components/site/Faq";
 import { Hero } from "@/components/site/Hero";
@@ -49,10 +49,10 @@ export const Route = createFileRoute("/")({
           "Genuine fibre, MikroTik, Ubiquiti, CCTV and cabling stock in Nairobi and Eldoret. Same day Nairobi delivery and courier to all 47 counties.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://fluid-shine-flow.lovable.app/" },
+      { property: "og:url", content: SITE_URL },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://fluid-shine-flow.lovable.app/" }],
+    links: [{ rel: "canonical", href: SITE_URL }],
   }),
   component: Home,
 });

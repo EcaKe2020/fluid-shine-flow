@@ -1,0 +1,24 @@
+# ECA Networks
+
+> ECA Networks Ltd supplies fibre optic, structured cabling, networking, CCTV and PABX
+> equipment across Kenya, with counters in Nairobi and Eldoret. This site (ecanetworks.co.ke)
+> covers company information, technical guides and specification support; live pricing and
+> checkout are on ecanetworks.com.
+
+## Guides
+
+- [How to Start an ISP in Kenya](https://ecanetworks.co.ke/guides/how-to-start-an-isp-in-kenya): CAK licence types, costs and requirements
+- [Choosing an ADSS span rating](https://ecanetworks.co.ke/guides/choosing-adss-span-rating)
+- [Single mode or multimode for a campus backbone](https://ecanetworks.co.ke/guides/single-mode-or-multimode)
+- [Sizing a PoE budget](https://ecanetworks.co.ke/guides/sizing-poe-budget)
+- [Calculating recorder storage](https://ecanetworks.co.ke/guides/calculate-recorder-storage)
+- [All guides](https://ecanetworks.co.ke/guides)
+
+## Company
+
+- [About ECA Networks](https://ecanetworks.co.ke/about)
+- [What we do](https://ecanetworks.co.ke/services)
+- [Solutions](https://ecanetworks.co.ke/solutions)
+- [Nairobi location](https://ecanetworks.co.ke/locations/nairobi)
+- [Eldoret location](https://ecanetworks.co.ke/locations/eldoret)
+- [Contact](https://ecanetworks.co.ke/contact)

@@ -1,7 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, Clock, Mail, MapPin, Paperclip, Phone, CheckCircle2, Copy } from "lucide-react";
-import { COMPANY, LOCATIONS, SOLUTIONS } from "@/lib/eca";
+import { COMPANY, LOCATIONS, SITE_URL, SOLUTIONS } from "@/lib/eca";
 import { FaqList } from "@/components/site/Faq";
 import { toast } from "sonner";
 import {
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/contact")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://fluid-shine-flow.lovable.app/contact" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/contact` }],
   }),
   component: Contact,
 });
@@ -172,7 +172,7 @@ function Contact() {
                         {loc.hours}
                       </p>
                     </div>
-                    <div className="mt-6 pt-4 border-t border-border/60">
+                    <div className="mt-6 flex items-center gap-5 border-t border-border/60 pt-4">
                       <a
                         href={loc.maps}
                         target="_blank"
@@ -182,6 +182,12 @@ function Contact() {
                         Directions
                         <ArrowUpRight className="size-3.5" />
                       </a>
+                      <Link
+                        to={loc.city === "Nairobi" ? "/locations/nairobi" : "/locations/eldoret"}
+                        className="text-sm font-semibold text-foreground hover:text-primary"
+                      >
+                        More about {loc.city}
+                      </Link>
                     </div>
                   </div>
                 ))}

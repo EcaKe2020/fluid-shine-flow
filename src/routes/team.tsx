@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { COMPANY } from "@/lib/eca";
+import { COMPANY, SITE_URL } from "@/lib/eca";
 import {
   CtaBand,
   Eyebrow,
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/team")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://fluid-shine-flow.lovable.app/team" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/team` }],
   }),
   component: Team,
 });

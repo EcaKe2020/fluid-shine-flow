@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SITE_URL } from "@/lib/eca";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { Download, FileText, ShoppingCart, Truck, Warehouse } from "lucide-react";
 import { ProductTable } from "@/components/site/ProductTable";
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/products")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://fluid-shine-flow.lovable.app/products" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/products` }],
   }),
   component: ProductsPage,
 });

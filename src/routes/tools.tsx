@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { shopUrl, SITE_URL } from "@/lib/eca";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { useMemo, useState } from "react";
 import { Cable, Calculator, Copy, ArrowRight, Wrench } from "lucide-react";
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/tools")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://fluid-shine-flow.lovable.app/tools" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/tools` }],
   }),
   component: Tools,
 });
@@ -333,7 +334,9 @@ function CableSelector() {
           Confirm with an engineer <ArrowRight className="size-4" />
         </a>
         <a
-          href="/shop"
+          href={shopUrl("tools-cable-selector")}
+          target="_blank"
+          rel="noreferrer"
           className="text-sm font-bold uppercase tracking-wide text-muted-foreground hover:text-foreground transition-colors"
         >
           See stocked cable
@@ -366,7 +369,9 @@ function Tools() {
               </p>
               <div className="mt-8 flex items-center gap-6">
                 <a
-                  href="/shop"
+                  href={shopUrl("tools-hero")}
+                  target="_blank"
+                  rel="noreferrer"
                   className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-primary hover:text-primary/80 transition-colors"
                 >
                   Browse the store <ArrowRight className="size-4" />

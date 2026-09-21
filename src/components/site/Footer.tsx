@@ -73,7 +73,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2">
               {[
                 { to: "/about", label: "About ECA Networks" },
-                { to: "/services", label: "Technical Services" },
+                { to: "/services", label: "What We Do" },
                 { to: "/projects", label: "Reference Projects" },
                 { to: "/team", label: "Engineering Team" },
                 { to: "/esg", label: "ESG & Compliance" },

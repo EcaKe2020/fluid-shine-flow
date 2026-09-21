@@ -15,7 +15,6 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as EsgRouteImport } from './routes/esg'
 import { Route as IndustriesRouteImport } from './routes/industries'
-import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as PriceListRouteImport } from './routes/price-list'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProductsRouteImport } from './routes/products'
@@ -24,7 +23,10 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ToolsRouteImport } from './routes/tools'
-import { Route as InsightsSlugRouteImport } from './routes/insights/$slug'
+import { Route as GuidesIndexRouteImport } from './routes/guides/index'
+import { Route as GuidesSlugRouteImport } from './routes/guides/$slug'
+import { Route as LocationsEldoretRouteImport } from './routes/locations/eldoret'
+import { Route as LocationsNairobiRouteImport } from './routes/locations/nairobi'
 import { Route as SolutionsIndexRouteImport } from './routes/solutions/index'
 import { Route as SolutionsSlugRouteImport } from './routes/solutions/$slug'
 
@@ -56,11 +58,6 @@ const EsgRoute = EsgRouteImport.update({
 const IndustriesRoute = IndustriesRouteImport.update({
   id: '/industries',
   path: '/industries',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InsightsRoute = InsightsRouteImport.update({
-  id: '/insights',
-  path: '/insights',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PriceListRoute = PriceListRouteImport.update({
@@ -103,10 +100,25 @@ const ToolsRoute = ToolsRouteImport.update({
   path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
-const InsightsSlugRoute = InsightsSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => InsightsRoute,
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/guides/$slug',
+  path: '/guides/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsEldoretRoute = LocationsEldoretRouteImport.update({
+  id: '/locations/eldoret',
+  path: '/locations/eldoret',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsNairobiRoute = LocationsNairobiRouteImport.update({
+  id: '/locations/nairobi',
+  path: '/locations/nairobi',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const SolutionsIndexRoute = SolutionsIndexRouteImport.update({
   id: '/solutions/',
@@ -126,7 +138,6 @@ export interface FileRoutesByFullPath {
   '/cookies': typeof CookiesRoute
   '/esg': typeof EsgRoute
   '/industries': typeof IndustriesRoute
-  '/insights': typeof InsightsRouteWithChildren
   '/price-list': typeof PriceListRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
@@ -135,8 +146,11 @@ export interface FileRoutesByFullPath {
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
-  '/insights/$slug': typeof InsightsSlugRoute
+  '/guides/$slug': typeof GuidesSlugRoute
+  '/locations/eldoret': typeof LocationsEldoretRoute
+  '/locations/nairobi': typeof LocationsNairobiRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/guides/': typeof GuidesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -146,7 +160,6 @@ export interface FileRoutesByTo {
   '/cookies': typeof CookiesRoute
   '/esg': typeof EsgRoute
   '/industries': typeof IndustriesRoute
-  '/insights': typeof InsightsRouteWithChildren
   '/price-list': typeof PriceListRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
@@ -155,8 +168,11 @@ export interface FileRoutesByTo {
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
-  '/insights/$slug': typeof InsightsSlugRoute
+  '/guides/$slug': typeof GuidesSlugRoute
+  '/locations/eldoret': typeof LocationsEldoretRoute
+  '/locations/nairobi': typeof LocationsNairobiRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/guides': typeof GuidesIndexRoute
   '/solutions': typeof SolutionsIndexRoute
 }
 export interface FileRoutesById {
@@ -167,7 +183,6 @@ export interface FileRoutesById {
   '/cookies': typeof CookiesRoute
   '/esg': typeof EsgRoute
   '/industries': typeof IndustriesRoute
-  '/insights': typeof InsightsRouteWithChildren
   '/price-list': typeof PriceListRoute
   '/privacy': typeof PrivacyRoute
   '/products': typeof ProductsRoute
@@ -176,8 +191,11 @@ export interface FileRoutesById {
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
-  '/insights/$slug': typeof InsightsSlugRoute
+  '/guides/$slug': typeof GuidesSlugRoute
+  '/locations/eldoret': typeof LocationsEldoretRoute
+  '/locations/nairobi': typeof LocationsNairobiRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/guides/': typeof GuidesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
 }
 export interface FileRouteTypes {
@@ -189,7 +207,6 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/esg'
     | '/industries'
-    | '/insights'
     | '/price-list'
     | '/privacy'
     | '/products'
@@ -198,8 +215,11 @@ export interface FileRouteTypes {
     | '/team'
     | '/terms'
     | '/tools'
-    | '/insights/$slug'
+    | '/guides/$slug'
+    | '/locations/eldoret'
+    | '/locations/nairobi'
     | '/solutions/$slug'
+    | '/guides/'
     | '/solutions/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -209,7 +229,6 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/esg'
     | '/industries'
-    | '/insights'
     | '/price-list'
     | '/privacy'
     | '/products'
@@ -218,8 +237,11 @@ export interface FileRouteTypes {
     | '/team'
     | '/terms'
     | '/tools'
-    | '/insights/$slug'
+    | '/guides/$slug'
+    | '/locations/eldoret'
+    | '/locations/nairobi'
     | '/solutions/$slug'
+    | '/guides'
     | '/solutions'
   id:
     | '__root__'
@@ -229,7 +251,6 @@ export interface FileRouteTypes {
     | '/cookies'
     | '/esg'
     | '/industries'
-    | '/insights'
     | '/price-list'
     | '/privacy'
     | '/products'
@@ -238,8 +259,11 @@ export interface FileRouteTypes {
     | '/team'
     | '/terms'
     | '/tools'
-    | '/insights/$slug'
+    | '/guides/$slug'
+    | '/locations/eldoret'
+    | '/locations/nairobi'
     | '/solutions/$slug'
+    | '/guides/'
     | '/solutions/'
   fileRoutesById: FileRoutesById
 }
@@ -250,7 +274,6 @@ export interface RootRouteChildren {
   CookiesRoute: typeof CookiesRoute
   EsgRoute: typeof EsgRoute
   IndustriesRoute: typeof IndustriesRoute
-  InsightsRoute: typeof InsightsRouteWithChildren
   PriceListRoute: typeof PriceListRoute
   PrivacyRoute: typeof PrivacyRoute
   ProductsRoute: typeof ProductsRoute
@@ -259,7 +282,11 @@ export interface RootRouteChildren {
   TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
   ToolsRoute: typeof ToolsRoute
+  GuidesSlugRoute: typeof GuidesSlugRoute
+  LocationsEldoretRoute: typeof LocationsEldoretRoute
+  LocationsNairobiRoute: typeof LocationsNairobiRoute
   SolutionsSlugRoute: typeof SolutionsSlugRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
   SolutionsIndexRoute: typeof SolutionsIndexRoute
 }
 
@@ -305,13 +332,6 @@ declare module '@tanstack/react-router' {
       path: '/industries'
       fullPath: '/industries'
       preLoaderRoute: typeof IndustriesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/insights': {
-      id: '/insights'
-      path: '/insights'
-      fullPath: '/insights'
-      preLoaderRoute: typeof InsightsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/price-list': {
@@ -370,12 +390,33 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/insights/$slug': {
-      id: '/insights/$slug'
-      path: '/$slug'
-      fullPath: '/insights/$slug'
-      preLoaderRoute: typeof InsightsSlugRouteImport
-      parentRoute: typeof InsightsRoute
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/$slug': {
+      id: '/guides/$slug'
+      path: '/guides/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/eldoret': {
+      id: '/locations/eldoret'
+      path: '/locations/eldoret'
+      fullPath: '/locations/eldoret'
+      preLoaderRoute: typeof LocationsEldoretRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/nairobi': {
+      id: '/locations/nairobi'
+      path: '/locations/nairobi'
+      fullPath: '/locations/nairobi'
+      preLoaderRoute: typeof LocationsNairobiRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/solutions/': {
       id: '/solutions/'
@@ -394,18 +435,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface InsightsRouteChildren {
-  InsightsSlugRoute: typeof InsightsSlugRoute
-}
-
-const InsightsRouteChildren: InsightsRouteChildren = {
-  InsightsSlugRoute: InsightsSlugRoute,
-}
-
-const InsightsRouteWithChildren = InsightsRoute._addFileChildren(
-  InsightsRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
@@ -413,7 +442,6 @@ const rootRouteChildren: RootRouteChildren = {
   CookiesRoute: CookiesRoute,
   EsgRoute: EsgRoute,
   IndustriesRoute: IndustriesRoute,
-  InsightsRoute: InsightsRouteWithChildren,
   PriceListRoute: PriceListRoute,
   PrivacyRoute: PrivacyRoute,
   ProductsRoute: ProductsRoute,
@@ -422,7 +450,11 @@ const rootRouteChildren: RootRouteChildren = {
   TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
   ToolsRoute: ToolsRoute,
+  GuidesSlugRoute: GuidesSlugRoute,
+  LocationsEldoretRoute: LocationsEldoretRoute,
+  LocationsNairobiRoute: LocationsNairobiRoute,
   SolutionsSlugRoute: SolutionsSlugRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
   SolutionsIndexRoute: SolutionsIndexRoute,
 }
 export const routeTree = rootRouteImport

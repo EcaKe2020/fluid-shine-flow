@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FileCheck2, Leaf, Recycle, ShieldCheck, Users } from "lucide-react";
+import { SITE_URL } from "@/lib/eca";
 import { FaqList } from "@/components/site/Faq";
 import {
   CtaBand,
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/esg")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://fluid-shine-flow.lovable.app/esg" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/esg` }],
   }),
   component: Esg,
 });

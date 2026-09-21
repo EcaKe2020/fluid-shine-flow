@@ -40,6 +40,7 @@ export function Hero() {
   }, []);
 
   const goTo = (index: number) => setActive((index + SLIDES.length) % SLIDES.length);
+  const slide = SLIDES[active] ?? SLIDES[0];
 
   return (
     <section className="relative min-h-[680px] overflow-hidden bg-foreground sm:min-h-[760px]" aria-roledescription="carousel" aria-label="ECA Networks capabilities">
@@ -52,11 +53,11 @@ export function Hero() {
 
       <div className="section-pad relative z-10 mx-auto flex min-h-[680px] max-w-[1440px] items-end pb-20 pt-32 sm:min-h-[760px] sm:pb-24">
         <div key={active} className="hero-copy-in max-w-4xl text-left">
-          <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-hero-muted">{SLIDES[active].eyebrow}</p>
+          <p className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-hero-muted">{slide.eyebrow}</p>
           <h1 className="max-w-4xl font-serif text-[clamp(3.25rem,7vw,7rem)] font-normal leading-[0.92] text-hero-foreground">
-            {SLIDES[active].title}
+            {slide.title}
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-hero-muted sm:text-lg">{SLIDES[active].copy}</p>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-hero-muted sm:text-lg">{slide.copy}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="h-12 px-6">
               <Link to="/contact">Request a quotation <ArrowRight /></Link>

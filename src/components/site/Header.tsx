@@ -6,6 +6,7 @@ import { COMPANY } from "@/lib/eca";
 
 const LEFT_NAV = [
   { to: "/solutions", label: "Solutions" },
+  { to: "/services", label: "What We Do" },
   { to: "/industries", label: "Industries" },
   { to: "/projects", label: "Projects" },
   { to: "/tools", label: "Tools" },
@@ -14,18 +15,19 @@ const LEFT_NAV = [
 
 const RIGHT_NAV = [
   { to: "/about", label: "About" },
-  { to: "/insights", label: "Insights" },
+  { to: "/guides", label: "Guides" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
 const MOBILE_NAV = [
   { to: "/solutions", label: "Solutions" },
+  { to: "/services", label: "What We Do" },
   { to: "/industries", label: "Industries" },
   { to: "/projects", label: "Projects" },
   { to: "/tools", label: "Tools" },
   { to: "/products", label: "Products" },
   { to: "/about", label: "About" },
-  { to: "/insights", label: "Insights" },
+  { to: "/guides", label: "Guides" },
   { to: "/contact", label: "Contact" },
 ] as const;
 

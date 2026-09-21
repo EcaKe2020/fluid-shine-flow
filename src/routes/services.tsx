@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BadgeCheck, ClipboardCheck, GraduationCap, LifeBuoy, Ruler, Wrench } from "lucide-react";
+import { SITE_URL } from "@/lib/eca";
 import { FaqList } from "@/components/site/Faq";
 import {
   CtaBand,
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/services")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://fluid-shine-flow.lovable.app/services" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/services` }],
   }),
   component: Services,
 });

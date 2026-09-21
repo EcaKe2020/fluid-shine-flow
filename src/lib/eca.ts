@@ -1,3 +1,4 @@
+export const SITE_URL = "https://ecanetworks.co.ke";
 export const SHOP_URL = "https://ecanetworks.com";
 export const WHATSAPP_URL = "https://wa.me/254702309309";
 export const WHATSAPP_URL_ELDORET = "https://wa.me/254720309309";

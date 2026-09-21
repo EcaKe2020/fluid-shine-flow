@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { CheckCircle2, Building2, ArrowRight } from "lucide-react";
-import { INDUSTRIES } from "@/lib/eca";
+import { INDUSTRIES, SITE_URL } from "@/lib/eca";
 import {
   CtaBand,
   Section,
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/industries")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://fluid-shine-flow.lovable.app/industries" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/industries` }],
   }),
   component: Industries,
 });
