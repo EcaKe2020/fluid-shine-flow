@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, MessageCircle, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Linkedin, Mail } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { shopUrl, WHATSAPP_URL } from "@/lib/eca";
 
@@ -142,9 +142,8 @@ export function Eyebrow({
 }) {
   return (
     <p
-      className={`mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary ${center ? "justify-center text-center" : "text-left"} ${className}`}
+      className={`eyebrow mb-4 flex items-center gap-3 ${center ? "justify-center text-center" : "text-left"} ${className}`}
     >
-      <span aria-hidden="true" className="text-[0.6rem] text-primary">&#9670;</span>
       {children}
     </p>
   );
@@ -163,7 +162,7 @@ export function Heading({
 }) {
   return (
     <Tag
-      className={`text-balance text-3xl font-bold leading-tight tracking-[-0.03em] text-foreground sm:text-4xl lg:text-[2.75rem] ${center ? "text-center" : "text-left"} ${className}`}
+      className={`display-lg text-balance text-foreground ${center ? "text-center" : "text-left"} ${className}`}
     >
       {children}
     </Tag>
@@ -181,21 +180,20 @@ export function Lead({
 }) {
   return (
     <p
-      className={`max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg mx-auto ${center ? "text-center" : "text-left"} ${className}`}
+      className={`body-lg max-w-2xl text-pretty text-muted-foreground mx-auto ${center ? "text-center" : "text-left"} ${className}`}
     >
       {children}
     </p>
   );
 }
 
-export function QuoteButton({ label = "Request a quote" }: { label?: string }) {
+export function QuoteButton({ label = "Get a Quote" }: { label?: string }) {
   return (
-    <Link
-      to="/contact"
-      className="btn-radius inline-flex items-center gap-2 bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-[0_14px_36px_-16px_rgba(14,165,233,0.6)] transition-transform hover:-translate-y-0.5"
-    >
+    <Link to="/contact" className="btn-cobalt">
       {label}
-      <ArrowRight className="size-4" />
+      <span className="arrow" aria-hidden="true">
+        →
+      </span>
     </Link>
   );
 }
@@ -325,10 +323,10 @@ export function ShopButton({
       href={shopUrl(medium)}
       target="_blank"
       rel="noreferrer"
-      className="btn-radius inline-flex items-center gap-2 border border-primary/40 px-5 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+      className="btn-outline"
     >
       {label}
-      <ArrowUpRight className="size-4 text-primary" />
+      <ArrowUpRight className="size-4" />
     </a>
   );
 }
@@ -339,10 +337,13 @@ export function WhatsAppButton({ label = "Chat with a technician" }: { label?: s
       href={WHATSAPP_URL}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+      className="arrow-link text-sm !font-medium"
     >
       <MessageCircle className="size-4" />
       {label}
+      <span className="arrow" aria-hidden="true">
+        →
+      </span>
     </a>
   );
 }
@@ -406,7 +407,7 @@ interface TeamCardProps {
 export function TeamCard({ member, delay = 0 }: TeamCardProps) {
   return (
     <Reveal delay={delay}>
-      <div className="sheen group relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_60px_-30px_rgba(0,212,255,0.55)]">
+      <div className="sheen group relative overflow-hidden transition-all duration-300 hover:-translate-y-1 ">
         <div className="relative aspect-square overflow-hidden">
           <img
             src={member.image}

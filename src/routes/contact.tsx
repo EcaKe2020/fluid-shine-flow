@@ -301,7 +301,7 @@ function Contact() {
 
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-[0_14px_36px_-16px_rgba(0,212,255,0.9)] transition hover:bg-primary/90"
+                    className="w-full rounded-lg bg-primary px-6 py-3 text-sm font-bold text-primary-foreground  transition hover:bg-primary/90"
                   >
                     Send request
                   </button>

@@ -1,35 +1,29 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import aerial from "@/assets/aerial.jpg";
+import productRouter from "@/assets/product-router.jpg";
+import productSpool from "@/assets/product-spool.jpg";
+import productSplicer from "@/assets/product-splicer.jpg";
+import productSwitch from "@/assets/product-switch.jpg";
+import rack from "@/assets/rack.jpg";
+import warehouse from "@/assets/warehouse.jpg";
+import { ARTICLES } from "@/lib/articles";
 import {
-  ArrowUpRight,
-  BadgeCheck,
-  Calculator,
-  Check,
-  Clock,
-  MapPin,
-  Phone,
-  ShieldCheck,
-  Truck,
-  Wrench,
-} from "lucide-react";
-import counter from "@/assets/counter.jpg";
-import { BRANDS, CASE_STUDIES, COMPANY, FAQS, INDUSTRIES, LOCATIONS, SITE_URL, SOLUTIONS } from "@/lib/eca";
-import { PRODUCT_ROWS } from "@/lib/products";
+  BRANDS,
+  CASE_STUDIES,
+  COMPANY,
+  LOCATIONS,
+  SITE_URL,
+  shopUrl,
+  SOLUTIONS,
+  STATS,
+  WHATSAPP_URL,
+} from "@/lib/eca";
 
-import { FaqList } from "@/components/site/Faq";
+import { Beams } from "@/components/site/Beams";
+import { CapabilityAccordion, type Capability } from "@/components/site/CapabilityAccordion";
 import { Hero } from "@/components/site/Hero";
-import {
-  Eyebrow,
-  Heading,
-  Jsonld,
-  Lead,
-  QuoteButton,
-  Reveal,
-  Section,
-  ShopButton,
-  WhatsAppButton,
-  CardContentWrapper,
-  CtaBanner,
-} from "@/components/site/primitives";
+import { OutcomeCarousel, type Outcome } from "@/components/site/OutcomeCarousel";
+import { CountUp, Jsonld, Reveal } from "@/components/site/primitives";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -58,74 +52,71 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const TRUST = [
+/** Featured hardware lines. Each links out to the online store. */
+const PORTFOLIO = [
   {
-    icon: BadgeCheck,
-    title: "Brands we stock",
-    body: "MikroTik, Ubiquiti, TP-Link, Hikvision, Dahua, HSGQ, Yealink and Starlink hardware held on the shelf.",
+    label: "MikroTik",
+    name: "Routing and PoE switching",
+    desc: "RouterOS routers and PoE switches for ISPs, offices and campuses.",
+    image: productRouter,
+    medium: "portfolio-mikrotik",
+    span: "lg:col-span-7",
   },
   {
-    icon: Truck,
-    title: "Nairobi same day",
-    body: "Orders confirmed before 2pm leave the same working day. Courier delivery reaches all 47 counties.",
+    label: "HSGQ",
+    name: "GPON and EPON OLTs",
+    desc: "Multi-port OLTs and ONUs for FTTH rollouts, sized to subscriber count.",
+    image: productSwitch,
+    medium: "portfolio-olt",
+    span: "lg:col-span-5",
   },
   {
-    icon: ShieldCheck,
-    title: "Genuine product promise",
-    body: "Every unit comes from the brand supply chain, with warranty assessed in Nairobi rather than shipped abroad.",
+    label: "Fibre tooling",
+    name: "Fusion splicers and OTDRs",
+    desc: "Splicing, cleaving and test kit that proves every link before handover.",
+    image: productSplicer,
+    medium: "portfolio-splicers",
+    span: "lg:col-span-5",
   },
   {
-    icon: Wrench,
-    title: "Technical support",
-    body: "Engineers check span ratings, PoE budgets and part numbers before the quotation is issued.",
+    label: "Fibre cable",
+    name: "ADSS and drop cable",
+    desc: "Aerial and drop reels rated by span and held on the shelf in Nairobi.",
+    image: productSpool,
+    medium: "portfolio-cable",
+    span: "lg:col-span-7",
   },
-];
+] as const;
 
+const OUTCOME_PHOTOS = [
+  { image: aerial, alt: "Technicians installing an aerial fibre route" },
+  { image: rack, alt: "Patched cabinet with certified structured cabling" },
+  { image: warehouse, alt: "Warehouse aisles stocked with cable reels and cabinets" },
+] as const;
 
-const REASONS = [
-  {
-    title: "Stock that is actually on the shelf",
-    body: "Reels, connectors, switches and consumables held in Nairobi and Eldoret, so a rollout is not waiting three weeks on a shipment.",
-  },
-  {
-    title: "A technical desk, not a call centre",
-    body: "Engineers read your drawing, question the odd line and correct the quantities before the invoice goes out.",
-  },
-  {
-    title: "Warranty handled in Kenya",
-    body: "Faulty units are assessed locally under supported brand terms instead of being freighted back overseas by the buyer.",
-  },
-  {
-    title: "Nationwide dispatch",
-    body: "Courier partners reach all 47 counties, with reel and cabinet freight quoted up front so budgets hold.",
-  },
-];
+const OUTCOMES: Outcome[] = CASE_STUDIES.map((cs, i) => ({
+  statement: cs.result.charAt(0).toUpperCase() + cs.result.slice(1) + ".",
+  client: cs.client,
+  project: cs.title,
+  image: OUTCOME_PHOTOS[i % OUTCOME_PHOTOS.length]!.image,
+  alt: OUTCOME_PHOTOS[i % OUTCOME_PHOTOS.length]!.alt,
+}));
 
-const TOOLS = [
-  {
-    title: "Project bill of materials",
-    desc: "Turn outlet counts into a rough BOM with waste allowance already folded in.",
-    to: "/tools" as const,
-  },
-  {
-    title: "Fibre cable selector",
-    desc: "Answer four questions and get the right cable family for the route you are building.",
-    to: "/tools" as const,
-  },
-];
+const TAB_LABELS = ["Fibre", "Cabling", "Network", "Security"] as const;
+const CAPABILITIES: Capability[] = SOLUTIONS.map((s, i) => ({
+  slug: s.slug,
+  title: s.title,
+  blurb: s.blurb,
+  tab: TAB_LABELS[i] ?? s.title,
+}));
 
-/** Category counts read straight off the catalogue so they can never drift. */
-const CATEGORY_COUNTS = PRODUCT_ROWS.reduce<Record<string, number>>((acc, row) => {
-  acc[row.category] = (acc[row.category] ?? 0) + 1;
-  return acc;
-}, {});
+const METRICS = [
+  { value: 10000, suffix: "+", label: "Customers served" },
+  { value: 5000, suffix: "+", label: "Products stocked" },
+  { value: 47, suffix: "", label: "Counties reached" },
+] as const;
 
-const CATEGORY_RAIL = Object.entries(CATEGORY_COUNTS).sort((a, b) => b[1] - a[1]);
-
-const SHELF_SKUS = ["ECA-022", "ECA-029", "ECA-004", "ECA-027", "ECA-017", "ECA-020"];
-const SHELF_ROWS = SHELF_SKUS.map((sku) => PRODUCT_ROWS.find((r) => r.sku === sku)).filter(
-  (r): r is (typeof PRODUCT_ROWS)[number] => Boolean(r),
-);
+const FEATURED_GUIDE = ARTICLES.find((a) => a.slug === "how-to-start-an-isp-in-kenya") ?? ARTICLES[0];
 
 function Home() {
   return (
@@ -158,512 +149,281 @@ function Home() {
       {/* HERO */}
       <Hero />
 
-      {/* DIRECT ANSWER + TRUST ROW */}
-      <Section className="pt-16 sm:pt-20">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <Eyebrow center>Where to buy networking equipment in Kenya</Eyebrow>
-          <Heading center as="h2" className="mt-4">
-            Genuine fibre and networking gear, stocked in Nairobi and Eldoret
-          </Heading>
-          <Lead center className="mt-5">
-            ECA Networks supplies fibre optic cable, MikroTik and Ubiquiti networking, structured
-            cabling, CCTV and PABX equipment from counters in Nairobi and Eldoret. Order before 2pm
-            and Nairobi deliveries go out the same working day, with courier dispatch to all 47
-            counties.
-          </Lead>
-        </Reveal>
-
-        {/* Staggered asymmetric grid: 5/7 then 7/5 */}
-        <div className="mt-12 grid gap-px bg-foreground/15 lg:grid-cols-12">
-          {TRUST.map((item, i) => {
-            const span = [
-              "lg:col-span-5",
-              "lg:col-span-7",
-              "lg:col-span-7",
-              "lg:col-span-5",
-            ][i];
-            return (
-              <Reveal key={item.title} delay={i * 70} className={`bg-background ${span}`}>
-                <div className="flex h-full items-start gap-5 p-7">
-                  <span className="flex size-11 shrink-0 items-center justify-center border border-primary/30 bg-primary/10 text-primary">
-                    <item.icon className="size-5" strokeWidth={1.6} />
-                  </span>
-                  <div>
-                    <h3 className="text-sm font-bold text-foreground">{item.title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                      {item.body}
-                    </p>
-                  </div>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </Section>
-
-      {/* WHAT WE SUPPLY */}
-      <Section className="pt-20 sm:pt-28">
-        <Reveal className="flex flex-col items-center text-center">
-          <Eyebrow center>What we supply</Eyebrow>
-          <Heading center className="mt-4 max-w-3xl">
-            Four supply lines, one delivery note
-          </Heading>
-          <Lead center className="mt-5 max-w-2xl">
-            Most projects touch more than one of these. Buying them from one counter keeps
-            compatibility, warranty and paperwork in a single place.
-          </Lead>
-        </Reveal>
-
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {SOLUTIONS.map((solution, i) => {
-            const filled = i === 0;
-            return (
-              <Reveal key={solution.slug} delay={i * 80}>
-                <div
-                  className={`group flex h-full flex-col p-8 transition-all duration-300 hover:-translate-y-1 ${
-                    filled
-                      ? "bg-foreground text-background"
-                      : "sheen hover:shadow-md"
-                  }`}
-                >
-                  <span
-                    className={`text-sm font-black tabular-nums tracking-widest ${filled ? "text-primary" : "text-ember"}`}
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className={`mt-3 text-xl font-bold tracking-tight ${filled ? "text-background" : "text-foreground"}`}>
-                    {solution.title}
-                  </h3>
-                  <p className={`mt-3 text-sm leading-relaxed ${filled ? "text-background/75" : "text-muted-foreground"}`}>
-                    {solution.blurb}
-                  </p>
-                  <ul className="mt-5 flex-1 space-y-2.5">
-                    {solution.points.map((point) => (
-                      <li key={point} className={`flex items-start gap-2.5 text-sm ${filled ? "text-background/90" : "text-foreground/85"}`}>
-                        <Check className={`mt-0.5 size-4 shrink-0 ${filled ? "text-primary" : "text-primary"}`} strokeWidth={2.2} />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    to="/solutions/$slug"
-                    params={{ slug: solution.slug }}
-                    className={`mt-7 inline-flex w-fit items-center gap-1.5 text-sm font-bold transition-colors ${
-                      filled ? "text-background hover:text-primary" : "text-primary hover:text-foreground"
-                    }`}
-                  >
-                    View {solution.title.toLowerCase()}
-                    <ArrowUpRight className="size-4" />
-                  </Link>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        <Reveal delay={120}>
-          <CtaBanner className="mt-14">
-            <div className="flex flex-wrap items-center justify-center gap-4 py-4">
-              <QuoteButton label="Request a project quote" />
-              <ShopButton label="Buy stocked items online" medium="supply-section" />
-              <WhatsAppButton />
-            </div>
-          </CtaBanner>
-        </Reveal>
-      </Section>
-
-      {/* HARDWARE ON THE SHELF — spec-forward catalogue cut */}
-      <Section id="hardware" className="scroll-mt-24 pt-20 sm:pt-28">
-        <Reveal>
-          <div className="flex flex-col gap-6 border-b border-foreground/15 pb-8 md:flex-row md:items-end md:justify-between">
-            <div>
-              <Eyebrow>Hardware held in stock</Eyebrow>
-              <Heading as="h2" className="max-w-2xl">
-                {PRODUCT_ROWS.length} line items. On the shelf, not on back-order.
-              </Heading>
-            </div>
-            <Link
-              to="/products"
-              className="inline-flex shrink-0 items-center gap-2 border-b-2 border-primary pb-1 text-sm font-bold text-foreground transition-colors hover:text-primary"
-            >
-              Search the full catalogue
-              <ArrowUpRight className="size-4 text-primary" />
-            </Link>
-          </div>
-        </Reveal>
-
-        <div className="mt-10 grid gap-px bg-foreground/15 lg:grid-cols-[minmax(0,19rem)_minmax(0,1fr)]">
-          {/* Category rail */}
-          <Reveal className="bg-foreground">
-            <div className="flex h-full flex-col p-8">
-              <p className="text-[0.65rem] font-bold uppercase tracking-[0.25em] text-background/50">
-                Supply categories
-              </p>
-              <ul className="mt-6 flex-1 space-y-0">
-                {CATEGORY_RAIL.map(([name, count]) => (
-                  <li
-                    key={name}
-                    className="flex items-baseline justify-between gap-4 border-b border-background/10 py-3.5"
-                  >
-                    <span className="text-sm text-background/85">{name}</span>
-                    <span className="font-mono text-sm tabular-nums text-primary">
-                      {String(count).padStart(2, "0")}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-6 text-xs leading-relaxed text-background/55">
-                Held across the Nairobi and Eldoret counters. Stock is confirmed on the quotation,
-                not assumed.
-              </p>
-            </div>
-          </Reveal>
-
-          {/* SKU grid */}
-          <Reveal delay={90} className="bg-background">
-            <div className="h-full p-8">
-              <div className="flex items-center justify-between border-b border-foreground/15 pb-3">
-                <p className="text-[0.65rem] font-bold uppercase tracking-[0.25em] text-muted-foreground">
-                  Representative lines
-                </p>
-                <p className="hidden text-[0.65rem] font-bold uppercase tracking-[0.25em] text-muted-foreground sm:block">
-                  Unit
-                </p>
-              </div>
-              <ul>
-                {SHELF_ROWS.map((row) => (
-                  <li
-                    key={row.sku}
-                    className="grid grid-cols-[auto_1fr] items-baseline gap-x-5 gap-y-1 border-b border-foreground/10 py-4 sm:grid-cols-[6.5rem_1fr_auto]"
-                  >
-                    <span className="font-mono text-xs tabular-nums text-primary">{row.sku}</span>
-                    <span className="text-sm font-semibold text-foreground">{row.name}</span>
-                    <span className="col-start-2 text-xs text-muted-foreground sm:col-start-3 sm:text-right">
-                      {row.unit}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3">
-                <p className="text-sm text-muted-foreground">
-                  Core counts, span ratings and port counts are printed on every quotation line.
-                </p>
-                <QuoteButton label="Send a bill of materials" />
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </Section>
-
-      {/* WHO WE ARE, TWO COLUMN */}
-      <Section className="pt-20 sm:pt-28">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      {/* POSITIONING STATEMENT */}
+      <section id="intro" className="scroll-mt-32 pb-8 pt-20 md:pb-12 md:pt-28">
+        <div className="mx-auto max-w-[1280px] px-6 sm:px-10">
           <Reveal>
-            <img
-              src={counter}
-              alt="ECA Networks trade counter in Nairobi with fibre reels and switches on the shelf"
-              width={1200}
-              height={900}
-              loading="lazy"
-              className="w-full rounded-2xl object-cover shadow-sm"
-            />
-          </Reveal>
-          <Reveal delay={100}>
-            <Eyebrow>Who you are buying from</Eyebrow>
-            <Heading as="h2" className="mt-4">
-              A counter run by engineers, not a catalogue
-            </Heading>
-            <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-              ECA Networks opened in 2020 and now supplies ISPs, contractors, integrators, schools
-              and county projects. Stock sits in Nairobi and Eldoret, so a corrected bill of
-              materials can be packed the same day it is approved.
+            <p className="statement max-w-[1100px] text-balance">
+              Reliable networks depend on the parts nobody notices. So we stock them in Nairobi and
+              Eldoret, check every bill of materials, and ship to all 47 counties.
             </p>
-            <ul className="mt-6 space-y-3">
-              {[
-                "Brands stocked include MikroTik, Ubiquiti, TP-Link, Hikvision, Dahua and HSGQ",
-                "Warranty claims assessed in Nairobi under the supported brand terms",
-                "Quotations carry the company registration and KRA PIN procurement needs",
-                "Technical desk replies within two business hours",
-              ].map((line) => (
-                <li key={line} className="flex items-start gap-3 text-sm text-foreground/85">
-                  <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={2.2} />
-                  <span>{line}</span>
-                </li>
-              ))}
-            </ul>
-            <Link
-              to="/about"
-              className="mt-8 inline-flex items-center gap-1.5 text-sm font-bold text-primary transition-colors hover:text-foreground"
-            >
-              More about ECA Networks
-              <ArrowUpRight className="size-4" />
-            </Link>
           </Reveal>
         </div>
-      </Section>
+      </section>
 
-      {/* THE LOCAL ADVANTAGE */}
-      <Section className="bg-muted/20 py-20 sm:py-28">
-        <Reveal className="flex flex-col items-center text-center">
-          <Eyebrow center>The local advantage</Eyebrow>
-          <Heading center className="mt-4 max-w-3xl">
-            Why buyers keep coming back to the counter
-          </Heading>
-        </Reveal>
-
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {REASONS.map((reason, i) => (
-            <Reveal key={reason.title} delay={i * 80}>
-              <div className="sheen relative flex h-full flex-col overflow-hidden p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                <span className="absolute -right-4 -top-6 select-none text-[120px] font-black tabular-nums leading-none text-primary/5">
-                  {i + 1}
-                </span>
-                <div className="relative z-10 flex flex-col">
-                  <h3 className="text-lg font-bold leading-tight text-foreground">{reason.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{reason.body}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      {/* WHO WE SERVE */}
-      <Section className="pt-20 sm:pt-28">
-        <Reveal className="flex flex-col items-center text-center">
-          <Eyebrow center>Who we serve</Eyebrow>
-          <Heading center className="mt-4 max-w-3xl">
-            Built around how each buyer actually orders
-          </Heading>
-        </Reveal>
-        
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {INDUSTRIES.map((item, i) => {
-            return (
-              <Reveal key={item.title} delay={i * 70}>
-                <CardContentWrapper>
-                  <div className="sheen flex h-full flex-col p-8">
-                    <h3 className="text-lg font-bold text-foreground">{item.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                      {item.body}
-                    </p>
-                  </div>
-                </CardContentWrapper>
-              </Reveal>
-            );
-          })}
-        </div>
-        
-        <Reveal>
-          <div className="mt-10 text-center">
-            <Link
-              to="/industries"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-primary transition-colors hover:text-foreground"
-            >
-              See the full industry breakdown
-              <ArrowUpRight className="size-4" />
-            </Link>
+      {/* TRUST STRIP */}
+      <section className="px-3 py-10 md:px-4 md:py-14">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+          <Reveal>
+            <div className="flex h-full min-h-[15rem] flex-col justify-between rounded-[28px] bg-[#fafafa] p-8 md:p-10">
+              <p className="mono-label">Brands we stock</p>
+              <h2 className="display-md mt-8">Trusted by thousands across Kenya</h2>
+            </div>
+          </Reveal>
+          <div className="marquee" aria-label="Brands we stock">
+            <div className="marquee-track h-full">
+              {[0, 1].map((group) => (
+                <ul
+                  key={group}
+                  aria-hidden={group === 1}
+                  className="flex shrink-0 gap-4 pr-4"
+                >
+                  {BRANDS.map((brand) => (
+                    <li
+                      key={brand}
+                      className="flex min-h-[15rem] w-44 items-center justify-center rounded-[28px] bg-[#fafafa] px-4 text-center text-[1.35rem] font-semibold tracking-[-0.03em] text-[#0d0d0d]/60 transition-colors hover:text-[#0d0d0d] md:w-52"
+                    >
+                      {brand}
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
           </div>
-        </Reveal>
-      </Section>
+        </div>
+      </section>
 
-      {/* PROOF */}
-      <Section className="bg-muted/20 py-20 sm:py-28">
-        <Reveal className="flex flex-col items-center text-center">
-          <Eyebrow center>Proof of work</Eyebrow>
-          <Heading center className="mt-4 max-w-3xl">
-            Jobs that shipped, with the before and after
-          </Heading>
-          <Lead center className="mt-5 max-w-2xl">
-            Published with client approval. Each one started as a drawing or a photograph sent to
-            the technical desk.
-          </Lead>
-        </Reveal>
-        
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {CASE_STUDIES.map((cs, i) => (
-            <Reveal key={cs.title} delay={i * 80}>
-              <article className="sheen flex h-full flex-col p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                <div className="mb-4 text-center">
-                  <span className="inline-block rounded-full bg-ember/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-ember">
-                    {cs.client}
-                  </span>
-                  <h3 className="mt-4 text-xl font-bold tracking-tight text-foreground">
-                    {cs.title}
-                  </h3>
-                </div>
-                
-                {/* Visual Before/After block */}
-                <dl className="mt-2 mb-6 space-y-4 rounded-xl bg-muted/50 p-5 text-sm">
-                  <div>
-                    <dt className="mb-1 text-xs font-bold uppercase text-foreground/70">Before</dt>
-                    <dd className="leading-relaxed text-muted-foreground">{cs.before}</dd>
-                  </div>
-                  <div className="h-px w-full bg-border/50" />
-                  <div>
-                    <dt className="mb-1 text-xs font-bold uppercase text-primary">After</dt>
-                    <dd className="leading-relaxed text-muted-foreground">{cs.after}</dd>
-                  </div>
-                </dl>
-                
-                <p className="mt-auto text-center text-sm font-bold text-foreground">
-                  <span className="text-primary">Result:</span> {cs.result}
+      {/* PORTFOLIO SHOWCASE */}
+      <section className="py-16 md:py-24">
+        <div className="mx-auto mb-10 flex max-w-[1280px] flex-col gap-6 px-6 sm:px-10 md:mb-14 md:flex-row md:items-end md:justify-between">
+          <Reveal>
+            <p className="mono-label">Featured hardware</p>
+            <h2 className="display-lg mt-5 max-w-[16ch] text-balance">Brands we back, on the shelf</h2>
+          </Reveal>
+          <a
+            href={shopUrl("portfolio-all")}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-outline self-start md:self-auto"
+          >
+            Visit the online store <span className="arrow">→</span>
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 px-3 md:px-4 lg:grid-cols-12">
+          {PORTFOLIO.map((item, i) => (
+            <Reveal key={item.name} delay={i * 80} className={`h-full ${item.span}`}>
+              <article className="group relative flex h-full min-h-[26rem] flex-col justify-between overflow-hidden rounded-[28px] bg-[#172433] md:min-h-[32rem] md:rounded-[40px]">
+                <img
+                  src={item.image}
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-[#172433]/25" aria-hidden="true" />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-[#0b141d] via-[#0b141d]/40 to-transparent"
+                  aria-hidden="true"
+                />
+
+                <p className="relative p-7 font-[family-name:var(--font-display)] text-lg font-light uppercase tracking-[0.02em] text-[#fafafa] md:p-9 md:text-xl">
+                  {item.label}
                 </p>
+
+                <div className="relative p-7 pt-0 md:p-9 md:pt-0">
+                  <p className="mb-6 max-w-md text-[17px] leading-snug text-[#dfe6ef]">{item.desc}</p>
+                  <div className="flex items-center gap-4">
+                    <span className="arrow-badge" aria-hidden="true">
+                      →
+                    </span>
+                    <div className="text-[#fafafa]">
+                      <h3 className="text-lg font-medium leading-tight md:text-xl">{item.name}</h3>
+                      <a
+                        href={shopUrl(item.medium)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[15px] text-[#c2ccda] after:absolute after:inset-0 hover:text-[#fafafa]"
+                      >
+                        Visit {item.label} →
+                      </a>
+                    </div>
+                  </div>
+                </div>
               </article>
             </Reveal>
           ))}
         </div>
-        
-        <Reveal>
-          <div className="mt-10 text-center">
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-primary transition-colors hover:text-foreground"
-            >
-              Read the full case studies
-              <ArrowUpRight className="size-4" />
+      </section>
+
+      {/* MISSION / MANIFESTO (off-white panel) */}
+      <section className="panel-frame panel-white my-8 md:my-14">
+        <div className="mx-auto grid max-w-[1280px] gap-x-12 gap-y-10 px-6 py-16 sm:px-10 md:grid-cols-12 md:py-28">
+          <Reveal className="md:col-span-7">
+            <p className="mono-label">Our approach</p>
+            <h2 className="display-lg mt-5 text-balance">
+              Genuine equipment, held locally, specified by people who read the drawing
+            </h2>
+          </Reveal>
+          <Reveal delay={120} className="md:col-span-5 md:pt-16">
+            <p className="body-lg text-[#4b5a6c]">
+              ECA Networks supplies fibre optic cable, MikroTik and Ubiquiti networking, structured
+              cabling, CCTV and PABX equipment from counters in Nairobi and Eldoret. Orders confirmed
+              before 2pm leave the same working day, courier dispatch reaches all 47 counties, and
+              warranty is assessed in Kenya rather than freighted abroad.
+            </p>
+            <Link to="/about" className="btn-outline mt-8">
+              Explore our approach <span className="arrow">→</span>
             </Link>
-          </div>
-        </Reveal>
-      </Section>
-
-      {/* LOCATIONS */}
-      <Section className="pt-20 sm:pt-28">
-        <Reveal className="flex flex-col items-center text-center">
-          <Eyebrow center>Where to find us</Eyebrow>
-          <Heading center className="mt-4 max-w-3xl">
-            Two counters, one stock position
-          </Heading>
-          <Lead center className="mt-5 max-w-2xl">
-            Walk in with a list in Nairobi or Eldoret. Whatever is not on that shelf is transferred
-            between branches rather than reordered from scratch.
-          </Lead>
-        </Reveal>
-        
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {LOCATIONS.map((loc, i) => (
-            <Reveal key={loc.city} delay={i * 90}>
-              <div className="sheen flex h-full flex-col items-center p-10 text-center transition-all duration-300 hover:shadow-md">
-                <span className="rounded-md bg-ember/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-ember">
-                  {loc.label}
-                </span>
-                <h3 className="mt-5 text-3xl font-black tracking-tight text-foreground">
-                  {loc.city}
-                </h3>
-                
-                <dl className="mt-8 flex flex-col gap-4 text-sm">
-                  <div className="flex items-start justify-center gap-3">
-                    <MapPin className="mt-0.5 size-5 shrink-0 text-primary" strokeWidth={1.5} />
-                    <dd className="max-w-[200px] text-muted-foreground">{loc.address}</dd>
-                  </div>
-                  <div className="flex items-center justify-center gap-3">
-                    <Phone className="size-5 shrink-0 text-primary" strokeWidth={1.5} />
-                    <dd>
-                      <a
-                        href={loc.phoneHref}
-                        className="font-bold text-foreground transition-colors hover:text-primary"
-                      >
-                        {loc.phone}
-                      </a>
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-center gap-3">
-                    <Clock className="size-5 shrink-0 text-primary" strokeWidth={1.5} />
-                    <dd className="text-muted-foreground">{loc.hours}</dd>
-                  </div>
-                </dl>
-                
-                <a
-                  href={loc.maps}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-10 inline-flex items-center gap-1.5 text-sm font-bold text-primary transition-colors hover:text-foreground"
-                >
-                  Open in Google Maps
-                  <ArrowUpRight className="size-4" />
-                </a>
-              </div>
-            </Reveal>
-          ))}
+          </Reveal>
         </div>
-      </Section>
+      </section>
 
-      {/* INTERACTIVE TOOLS */}
-      <Section className="pt-20 sm:pt-28">
-        <Reveal className="flex flex-col items-center text-center">
-          <Eyebrow center>Interactive tools</Eyebrow>
-          <Heading center className="mt-4 max-w-3xl">
-            Cost the job before you call anyone
-          </Heading>
-          <Lead center className="mt-5 max-w-xl">
-            Two calculators built from the questions the sales desk answers every week.
-          </Lead>
+      {/* CLIENT OUTCOMES (navy panel with beams) */}
+      <section className="panel-frame panel-dark my-8 md:my-14">
+        <Beams />
+        <div className="relative mx-auto max-w-[1280px] px-6 py-16 sm:px-10 md:py-28">
+          <Reveal>
+            <p className="mono-label !text-[#9db0ff]">Client outcomes</p>
+            <h2 className="display-lg mt-5 max-w-[14ch] text-balance">Jobs that shipped and held</h2>
+          </Reveal>
+          <div className="mt-14">
+            <OutcomeCarousel items={OUTCOMES} />
+          </div>
+        </div>
+      </section>
+
+      {/* CAPABILITY ACCORDION */}
+      <section className="py-16 md:py-28">
+        <div className="mx-auto mb-10 flex max-w-[1280px] flex-col gap-6 px-6 sm:px-10 md:mb-14 md:flex-row md:items-end md:justify-between">
+          <Reveal>
+            <p className="mono-label">What we supply</p>
+            <h2 className="display-lg mt-5 max-w-[18ch] text-balance">
+              Four supply lines, one delivery note
+            </h2>
+          </Reveal>
+          <Link to="/solutions" className="btn-outline self-start md:self-auto">
+            All solutions <span className="arrow">→</span>
+          </Link>
+        </div>
+        <Reveal className="px-3 md:px-4">
+          <CapabilityAccordion items={CAPABILITIES} />
         </Reveal>
-        
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {TOOLS.map((tool, i) => (
-            <Reveal key={tool.title} delay={i * 80}>
-              <div className="sheen flex h-full flex-col items-center p-10 text-center transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                <div className="mb-6 flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <Calculator className="size-6" strokeWidth={1.5} />
+      </section>
+
+      {/* METRICS */}
+      <section className="mx-auto max-w-[1280px] px-6 py-16 sm:px-10 md:py-24">
+        <div className="grid gap-x-16 gap-y-14 lg:grid-cols-2">
+          <Reveal>
+            <h2 className="display-md max-w-[20ch] text-balance">
+              Stocked for real builds. Measured in projects delivered.
+            </h2>
+            <Link to="/projects" className="btn-outline mt-8">
+              See the projects <span className="arrow">→</span>
+            </Link>
+          </Reveal>
+          <dl className="space-y-14 md:space-y-16">
+            {METRICS.map((m, i) => (
+              <Reveal key={m.label} delay={i * 90}>
+                <dd className="display-numeral">
+                  <CountUp value={m.value} suffix={m.suffix} />
+                </dd>
+                <dt className="mono-label mt-4">{m.label}</dt>
+              </Reveal>
+            ))}
+          </dl>
+          <p className="sr-only">{STATS.map((s) => `${s.value} ${s.label}`).join(", ")}</p>
+        </div>
+      </section>
+
+      {/* THESIS + RESOURCE */}
+      <section className="mx-auto max-w-[1280px] px-3 py-10 sm:px-4 md:py-20">
+        <div className="grid items-center gap-x-16 gap-y-12 lg:grid-cols-2">
+          <Reveal className="px-3 sm:px-6">
+            <h2 className="display-md text-balance">
+              The problem is where the value begins: most delays come from the small parts nobody
+              priced
+            </h2>
+            <p className="body-lg mt-8 max-w-xl text-[#4b5a6c]">
+              Sleeves, span ratings, PoE budgets and part numbers decide whether a rollout finishes
+              on time. So every bill of materials is read by an engineer before it is quoted, not
+              after the crew is standing idle.
+            </p>
+            <Link to="/guides" className="btn-navy mt-8">
+              Explore our guides <span className="arrow">→</span>
+            </Link>
+          </Reveal>
+
+          {FEATURED_GUIDE ? (
+            <Reveal delay={120}>
+              <Link
+                to="/guides/$slug"
+                params={{ slug: FEATURED_GUIDE.slug }}
+                className="group block rounded-[28px] bg-[#fafafa] p-4 md:rounded-[44px] md:p-5"
+              >
+                {/* Cobalt cover graphic */}
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] bg-[#2244e0] md:rounded-[32px]">
+                  <svg
+                    viewBox="0 0 480 300"
+                    className="absolute inset-0 size-full"
+                    fill="none"
+                    stroke="white"
+                    strokeWidth="1.5"
+                    preserveAspectRatio="xMidYMid slice"
+                    aria-hidden="true"
+                  >
+                    <circle cx="360" cy="120" r="150" strokeOpacity=".22" />
+                    <circle cx="360" cy="120" r="108" strokeOpacity=".4" />
+                    <circle cx="360" cy="120" r="66" fill="white" stroke="none" />
+                    <rect x="46" y="176" width="150" height="86" rx="16" fill="white" stroke="none" />
+                    <path d="M46 176 L196 262" stroke="#2244e0" strokeWidth="2" />
+                    <rect x="46" y="40" width="56" height="56" rx="10" strokeOpacity=".8" />
+                    <path d="M-20 320 L520 -30" strokeOpacity=".35" />
+                    <path d="M120 320 L520 60" strokeOpacity=".2" />
+                  </svg>
+                  <div className="halftone absolute inset-0" aria-hidden="true" />
+                  <p className="mono-label absolute left-6 top-6 !text-white">2026 guide</p>
                 </div>
-                <h3 className="text-xl font-bold tracking-tight text-foreground">
-                  {tool.title}
-                </h3>
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">
-                  {tool.desc}
-                </p>
-                <Link
-                  to={tool.to}
-                  className="mt-8 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-5 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
-                >
-                  Open calculator
-                  <ArrowUpRight className="size-4" />
-                </Link>
-              </div>
+                <div className="px-3 pb-3 pt-7 md:px-5 md:pb-4">
+                  <p className="mono-label">
+                    {FEATURED_GUIDE.pillar} · {FEATURED_GUIDE.read}
+                  </p>
+                  <h3 className="mt-4 text-2xl font-medium leading-[1.15] tracking-[-0.02em] text-[#0d0d0d]">
+                    {FEATURED_GUIDE.title}
+                  </h3>
+                  <span className="btn-navy mt-7 group-hover:bg-[#2244e0]">
+                    Read the 2026 Guide <span className="arrow">→</span>
+                  </span>
+                </div>
+              </Link>
             </Reveal>
-          ))}
+          ) : null}
         </div>
-      </Section>
+      </section>
 
-      {/* FAQ */}
-      <Section className="pt-20 sm:pt-28">
-        <Reveal className="flex flex-col items-center text-center">
-          <Eyebrow center>Straight answers</Eyebrow>
-          <Heading center className="mt-4 max-w-3xl">
-            Questions buyers ask before they order
-          </Heading>
-          <Lead center className="mt-5 max-w-xl">
-            Short answers first, then the detail an engineer needs.
-          </Lead>
-        </Reveal>
-        
-        <div className="mx-auto mt-12 w-full max-w-3xl">
-          <FaqList items={FAQS} />
+      {/* FINAL CTA */}
+      <section className="panel-frame panel-dark mt-16 md:mt-24">
+        <Beams />
+        <div className="relative mx-auto flex max-w-[1280px] flex-col gap-10 px-6 py-20 sm:px-10 md:flex-row md:items-center md:justify-between md:py-32">
+          <Reveal className="max-w-3xl">
+            <p className="mono-label !text-[#9db0ff]">Start your project</p>
+            <h2 className="display-lg mt-5 text-balance">
+              Don't let one missing part stall the whole build
+            </h2>
+            <p className="body-lg mt-6 max-w-xl text-[#c2ccda]">
+              Send a drawing, a part list or a site photograph. We check it, confirm stock and
+              return a quotation you can hand to procurement.
+            </p>
+          </Reveal>
+          <Reveal delay={120} className="flex shrink-0 flex-col items-start gap-5">
+            <Link to="/contact" className="btn-glass">
+              Get a Quote <span className="arrow-dot">→</span>
+            </Link>
+            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="arrow-link text-[15px]">
+              Chat with a technician <span className="arrow">→</span>
+            </a>
+          </Reveal>
         </div>
-      </Section>
-
-      {/* CLOSING CTA */}
-      <Section className="py-20 sm:py-28">
-        <Reveal>
-          <div className="gloss relative overflow-hidden rounded-[2.5rem] border border-border/50 bg-muted/30 p-10 shadow-sm sm:p-16 text-center">
-            <div className="relative z-10 flex flex-col items-center">
-              <Heading center className="max-w-3xl">
-                Tell us what the site needs and the list comes back priced
-              </Heading>
-              <Lead center className="mt-6 max-w-2xl text-muted-foreground">
-                Send a drawing, a rough part list or a site photograph. The technical desk checks the
-                specification, confirms stock and returns a quotation you can hand to procurement.
-              </Lead>
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-                <QuoteButton />
-                <ShopButton medium="home-closing" />
-                <WhatsAppButton />
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </Section>
+      </section>
     </>
   );
 }

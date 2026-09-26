@@ -145,7 +145,7 @@ export function ProductTable({ className = "" }: ProductTableProps) {
             className="w-full rounded-xl border border-border bg-background pl-10 pr-4 py-3 text-sm text-foreground transition-all focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
           />
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Filter className="size-4 text-muted-foreground" />
           <select
             value={categoryFilter}
@@ -285,7 +285,7 @@ export function ProductTable({ className = "" }: ProductTableProps) {
                   onClick={() => setCurrentPage(pageNum)}
                   className={`h-10 w-10 rounded-xl text-sm font-medium transition-all ${
                     currentPage === pageNum
-                      ? "bg-primary text-primary-foreground shadow-[0_4px_14px_-4px_rgba(14,165,233,0.5)]"
+                      ? "bg-primary text-primary-foreground "
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                   aria-label={`Page ${pageNum}`}

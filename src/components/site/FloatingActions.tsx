@@ -70,12 +70,7 @@ export function FloatingActions() {
     <div className="fixed bottom-6 right-4 z-40 flex flex-col items-end gap-2.5 pb-[env(safe-area-inset-bottom)] sm:right-6">
       {chatOpen ? (
         <div
-          className="mb-1 flex w-[min(21rem,calc(100vw-2rem))] flex-col overflow-hidden bg-popover/95 text-popover-foreground backdrop-blur-xl"
-          style={{
-            borderRadius: 20,
-            border: "1px solid rgba(0,212,255,0.2)",
-            boxShadow: "0 30px 70px -40px rgba(0,0,0,0.5)",
-          }}
+          className="mb-1 flex w-[min(21rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-black/10 bg-[#fafafa]/95 text-popover-foreground backdrop-blur-xl"
         >
           <div className="flex items-center justify-between px-4 py-3">
             <span className="flex items-center gap-2 text-sm font-semibold">
@@ -90,12 +85,11 @@ export function FloatingActions() {
             {messages.map((m, i) => (
               <p
                 key={i}
-                className={`w-fit max-w-[85%] px-3.5 py-2 text-[13px] leading-relaxed ${
+                className={`w-fit max-w-[85%] rounded-2xl px-3.5 py-2 text-[13px] leading-relaxed ${
                   m.role === "user"
                     ? "ml-auto bg-primary text-primary-foreground"
                     : "bg-muted text-foreground"
                 }`}
-                style={{ borderRadius: 16 }}
               >
                 {m.text}
               </p>
@@ -119,8 +113,7 @@ export function FloatingActions() {
             <button
               type="submit"
               aria-label="Send message"
-              className="flex size-8 items-center justify-center bg-primary text-primary-foreground"
-              style={{ borderRadius: 12 }}
+              className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground"
             >
               <Send className="size-3.5" />
             </button>
@@ -131,8 +124,7 @@ export function FloatingActions() {
       <a
         href={COMPANY.phoneHref}
         aria-label={`Call ${COMPANY.phone}`}
-        className="flex size-11 items-center justify-center bg-foreground text-background shadow-lg"
-        style={{ borderRadius: 24 }}
+        className="flex size-11 items-center justify-center rounded-full border border-black/10 bg-[#fafafa] text-[#172433] hover:bg-[#172433] hover:text-[#fafafa]"
       >
         <Phone className="size-4" />
       </a>
@@ -142,8 +134,7 @@ export function FloatingActions() {
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"
-        className="flex size-11 items-center justify-center bg-[#25D366] text-white shadow-lg"
-        style={{ borderRadius: 24 }}
+        className="flex size-11 items-center justify-center rounded-full border border-black/10 bg-[#fafafa] text-[#172433] hover:bg-[#172433] hover:text-[#fafafa]"
       >
         <MessageCircle className="size-5" />
       </a>
@@ -153,8 +144,7 @@ export function FloatingActions() {
         onClick={() => setChatOpen((v) => !v)}
         aria-label="Open the technical assistant"
         aria-expanded={chatOpen}
-        className="flex size-11 items-center justify-center bg-primary text-primary-foreground shadow-lg"
-        style={{ borderRadius: 24 }}
+        className="flex size-11 items-center justify-center rounded-full bg-[#2244e0] text-white hover:bg-[#2b4bee]"
       >
         <Bot className="size-5" />
       </button>
@@ -163,10 +153,9 @@ export function FloatingActions() {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Back to top"
-        className={`flex size-11 items-center justify-center border border-border bg-background/80 text-foreground backdrop-blur-md transition-all duration-300 ${
+        className={`flex size-11 items-center justify-center rounded-full border border-black/10 bg-[#fafafa]/85 text-[#172433] backdrop-blur-md transition-all duration-300 hover:bg-[#172433] hover:text-[#fafafa] ${
           shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
         }`}
-        style={{ borderRadius: 24 }}
       >
         <ArrowUp className="size-4" />
       </button>
