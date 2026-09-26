@@ -9,6 +9,7 @@ import {
   Section,
   Content,
 } from "@/components/site/primitives";
+import { PageSchema } from "@/components/site/PageSchema";
 
 export const Route = createFileRoute("/tools")({
   head: () => ({
@@ -349,6 +350,7 @@ function CableSelector() {
 function Tools() {
   return (
     <>
+      <PageSchema name="Calculators and tools" path="/tools" type="WebPage" description="Two free B2B tools: estimate a structured cabling bill of materials from outlet counts, and choose the right fibre cable type for an aerial, ducted or indoor route." />
       {/* High-End Editorial Hero Layout */}
       <Section className="pt-20 sm:pt-32 pb-16 border-b border-border/80">
         <Content>

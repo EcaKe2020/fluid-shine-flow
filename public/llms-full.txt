@@ -1,0 +1,1665 @@
+# ECA Networks: full site content
+
+> Complete text of the ECA Networks guides and company information, for AI assistants and answer engines. Canonical pages are at https://ecanetworks.co.ke. Summary index: https://ecanetworks.co.ke/llms.txt.
+
+---
+
+# About ECA Networks
+
+Fibre and network infrastructure, stocked in Nairobi and Eldoret, shipped across Kenya.
+
+- Company: ECA Networks Ltd, founded 2020, Kenya
+- What it sells: fibre optic cable, structured cabling, networking and wireless equipment, CCTV and access control, PABX and IP telephony
+- Brands stocked: MikroTik, HSGQ, Hikvision, Dahua, Ubiquiti, Starlink, TP-Link, Yealink
+- Counters: Nairobi (Gaberone Plaza, 1st Floor, Shop F14); Eldoret (Veecam House, Ground Floor, Shop 5)
+- Delivery: same working day in Nairobi for orders confirmed before 2pm; courier to all 47 counties
+- Warranty: assessed locally in Nairobi under supported brand terms
+- Phone: +254 702 309 309; Email: info@ecanetworks.com
+- Hours: Monday to Friday, 8:00 AM to 5:00 PM
+- Pricing: quotations from the technical desk; live stock and checkout at https://ecanetworks.com
+
+---
+
+# Solutions
+
+## Fibre Optic Solutions
+URL: https://ecanetworks.co.ke/solutions/fibre-optic
+
+ADSS spans, indoor and outdoor cable, splice enclosures, patch panels, pigtails and the fusion and OTDR kit that proves the link.
+
+- ADSS and figure 8 cable
+- Splicing and termination
+- OTDR and power meter testing
+
+## Structured Cabling
+URL: https://ecanetworks.co.ke/solutions/structured-cabling
+
+Copper backbones, CAT6 and CAT6A runs, patching, cabinets and labelling built to a certification report rather than a guess.
+
+- CAT6 and CAT6A channels
+- Racks, trays and containment
+- Certified link testing
+
+## Networking, Wireless and ISP
+URL: https://ecanetworks.co.ke/solutions/networking-wireless
+
+MikroTik routing, PoE switching, point to point radios and Starlink hardware for operators who bill by the uptime hour.
+
+- MikroTik and PoE switching
+- PtP and PtMP wireless
+- Starlink and ISP kit
+
+## CCTV, Security and PABX
+URL: https://ecanetworks.co.ke/solutions/security
+
+IP surveillance, recording and storage sizing, access control and IP telephony that lands on the same cabling you already own.
+
+- IP cameras and NVR sizing
+- Access control
+- IP PABX and handsets
+
+---
+
+# Who ECA Networks serves
+
+- **Internet service providers:** Reel counts, drop cable, splice consumables and radios held locally so a rollout never waits on a customs queue.
+- **Contractors and installers:** Same day pick up in Nairobi, bulk pricing tiers and a technical desk that checks the BOM before it ships.
+- **Corporates and integrators:** Structured cabling, switching and surveillance packaged with warranty paperwork procurement can file.
+- **Schools and institutions:** Campus backbones, lab switching and CCTV specified against budget cycles and tender documentation.
+- **Government and county projects:** Tender ready quotations, delivery notes and compliance documents for public sector procurement.
+- **Data centres and developers:** Rack build outs, patching discipline, riser fibre and containment for new property developments.
+
+---
+
+# Counters
+
+## Nairobi: Head office and main counter
+- Address: Gaberone Plaza, 1st Floor, Shop F14
+- Phone: +254 702 309 309
+- Hours: Monday to Friday, 8:00 AM to 5:00 PM. Saturday, 9:00 AM to 1:00 PM
+- WhatsApp: https://wa.me/254702309309
+- Map: https://www.google.com/maps/search/?api=1&query=Gaberone+Plaza+Moi+Avenue+Nairobi
+
+## Eldoret: Rift Valley branch
+- Address: Veecam House, Ground Floor, Shop 5
+- Phone: +254 720 309 309
+- Hours: Monday to Friday, 8:00 AM to 5:00 PM
+- WhatsApp: https://wa.me/254720309309
+- Map: https://www.google.com/maps/search/?api=1&query=Veecam+House+Eldoret
+
+---
+
+# Frequently asked questions
+
+## What is ADSS fibre cable?
+
+ADSS stands for all dielectric self supporting cable. It carries its own weight between poles with no metal strength member, so it can be strung on power line routes without an earthing path or a separate messenger wire.
+
+Because the sheath and central strength element are entirely dielectric, ADSS is the usual choice for aerial spans that share poles with distribution lines. Span length, sag and tension are set by the cable grade, so confirm the rated span before ordering.
+
+## What is an OTDR used for?
+
+An OTDR sends light pulses down a fibre and measures the reflections that come back. It reports splice loss, connector loss, bend events and the distance to a break, which is how an installer proves a link or finds a fault.
+
+Insertion loss testing with a light source and power meter proves the end to end budget. An OTDR trace adds the location of every event, which matters when a span runs for kilometres and a fault has to be dug up once.
+
+## Which cable should I use for an aerial run between buildings?
+
+Use ADSS or figure 8 outdoor cable rated for the span, never indoor tight buffered cable. Indoor cable lacks the UV protection, water blocking and tensile rating that an aerial route demands.
+
+For very short runs between adjacent structures a figure 8 drop cable with a steel messenger is often the practical answer. For longer poled routes, or where the poles carry power, ADSS is the correct family.
+
+## Do you deliver outside Nairobi?
+
+Yes. Orders ship nationwide across the 47 counties using courier partners, with Nairobi collection available from the counter during working hours.
+
+Delivery timelines depend on the courier route and the size of the consignment. Reel sized fibre and cabinets are quoted with freight included so a project budget holds.
+
+## Can I buy online instead of requesting a quote?
+
+Yes. Stocked items with published pricing are available on the ECA Networks online store, while project volumes, mixed BOMs and tender pricing go through the quotation desk.
+
+The rule of thumb is simple. If you know the part numbers and quantities, order online. If the specification still has open questions, send the drawing or site notes and the technical team will build the list.
+
+## What is PoE and how much power do I need?
+
+Power over Ethernet delivers device power over the same copper as data. 802.3af gives about 15W per port, 802.3at about 30W and 802.3bt up to 90W, so the switch budget must cover every powered device at once.
+
+Size the total switch power budget, not just the per port class. Cameras with heaters, pan tilt zoom domes and outdoor radios draw far more than a desk phone, and long runs lose a little on the way.
+
+## Do the products carry a warranty in Kenya?
+
+Stocked brands are supplied with local warranty support handled in Nairobi, so a faulty unit is assessed here rather than shipped abroad by the buyer.
+
+Warranty terms vary by manufacturer and product family. The exact period and the replacement route are stated on the quotation and the invoice for each line item.
+
+## How do I get the current price list?
+
+The price list lives on a permanent link at the price list page, so printed QR codes and shared documents keep working every time a new revision is published.
+
+Because the address never changes, a code printed on a counter card or a quotation stays valid. Ask the sales desk for the account specific list if you buy at trade volume.
+
+---
+
+# Reference projects
+
+## Aerial fibre through 41 kilometres of poled route
+Client: Regional internet provider, Rift Valley
+
+- Scope: ADSS reels, closures, splitters, drop cable, splice consumables
+- Before: Two suppliers, mismatched span ratings and a crew idling on sleeves and pigtails.
+- After: One staged supply plan per week of build, spans rated above the longest gap, and zero repeat splices on the acceptance trace.
+- Result: 41 km strung, 96 closures populated, handover pack signed on first submission
+
+## Campus backbone and 620 certified outlets
+Client: Private school group, Nairobi
+
+- Scope: Fibre backbone between blocks, CAT6 horizontal, cabinets, patching, testers
+- Before: One overloaded comms cupboard and copper runs well past the 90 metre limit.
+- After: A cabinet per block linked on single mode fibre, every outlet inside the permanent link limit and labelled to a room map.
+- Result: 620 outlets certified, results filed per outlet for the estates team
+
+## Surveillance retrofit sized around a 30 day retention rule
+Client: County facility, Western Kenya
+
+- Scope: IP cameras, NVR and storage sizing, PoE switching, access readers
+- Before: A recorder that filled in eleven days and switches without the PoE budget for night mode.
+- After: Storage calculated from bitrate, camera count and retention, and switch budgets set with headroom for illuminators.
+- Result: 30 day retention held through the first full quarter, no power brownouts logged
+
+---
+
+# Stocked product lines
+
+Pricing is by quotation; live stock is at https://ecanetworks.com.
+
+## Fibre connectivity
+
+- FIBER Sleeves (ECA-001, per each)
+- Adapter Duplex LC UPC (ECA-010, per each)
+- Adapter Sc/apc (ECA-012, per each)
+- Adapter Scupc (ECA-014, per each)
+- Bare Splitter 1 By 16 (ECA-034, per each)
+- Bare Splitter 1 By 2 (ECA-036, per each)
+- Bare Splitter 1 By 4 (ECA-038, per each)
+- Bare Splitter 1 By 8 (ECA-040, per each)
+- Patchcord LC UPC SC APC Duplex 1M (ECA-079, per each)
+- Patchcord LC UPC SC UPC Duplex 1M (ECA-081, per each)
+- Patchcord SC UPC SC APC 1M Simplex (ECA-083, per each)
+- Patchcord SC UPC SC UPC 1M Simplex (ECA-085, per each)
+- Patchcord Sc/upc Sc/upc 2M (ECA-087, per each)
+- Pigtail LC UPC Yellow SM 0.9MM (ECA-091, per each)
+- Pigtail SC APC Yellow SM 0.9MM (ECA-092, per each)
+- Pigtails LC APC Green (ECA-094, per each)
+- Pigtails Lc/apc (ECA-096, per each)
+- Pigtails Sc/upc (ECA-098, per each)
+- RJ45 Connectors (ECA-108, per each)
+- Sc/upc Adapters (ECA-116, per each)
+- Sleeves (ECA-120, per each)
+- Splitter 1 By 16 SC APC (green) With Connectors (ECA-122, per each)
+- Splitter 1 By 16 SC UPC (blue) With Connectors (ECA-124, per each)
+- Fast Connectors SC / APC (ECA-137, per each)
+- Fast Connectors SC / UPC (ECA-139, per each)
+
+## Enclosures and termination
+
+- 4U Cabinet (ECA-002, per each)
+- 6U Cabinet (ECA-006, per each)
+- Adapter Boxes 255BY200BY80 (ECA-008, per each)
+- ATB Empty (ECA-026, per each)
+- ATB Loaded LC UPC (ECA-028, per each)
+- ATB Loaded SC UPC (ECA-030, per each)
+- ODF 12 Core SC UPC Loaded (ECA-063, per each)
+- ODF 24 Core SC UPC (ECA-065, per each)
+- ODF 24C Lc/upc (ECA-067, per each)
+- ODF 24C Sc/upc (ECA-069, per each)
+- ODF 48 Core LC UPC (ECA-071, per each)
+- ODF 48 Core SC UPC (ECA-073, per each)
+- ODF 96 Core LC UPC (ECA-075, per each)
+- Closure Tray (ECA-080, per each)
+- D006 12C Dome Closure - Heatshrink (ECA-086, per each)
+- D008 - 24C Dome Type Closure, Mechanical - Red Ribbon (ECA-088, per each)
+- D008 - 48C Dome Type Closure, Mechanical - Red Ribbon (ECA-090, per each)
+- D008 Dome Closure 48CORE Red Ribbon (ECA-093, per each)
+- D008 Dome Enclosure 24 Core Red Ribbon (ECA-095, per each)
+- Data Cabinet 12U (ECA-097, per each)
+- Dome Closure 24 Core (red Ribbon) (ECA-099, per each)
+- Dome Closure 48 Core (red Ribbon) (ECA-101, per each)
+- Dome Closure 48 Core Onsite (ECA-103, per each)
+- Dome Closure 96 Core (red Ribbon) (ECA-105, per each)
+- Dome Closure D006 12 Core (ECA-107, per each)
+- Single Faceplate With Modules (ECA-118, per each)
+- F102 Dome Closure 48 Core (ECA-127, per each)
+- F102M Dome Closure 24C (ECA-131, per each)
+- F102M Dome Closure 48C (ECA-133, per each)
+- FAT 1 By 16 Core Loaded SC UPC Outdoor (ECA-141, per each)
+- FAT 1 By 16 Empty (ECA-143, per each)
+- FAT 1 By 24 Empty Outdoor With Trays (ECA-145, per each)
+- FAT 1 By 32 With Splitter SC UPC Outdoor Black (ECA-147, per each)
+- FAT 1 By 8 Empty (ECA-149, per each)
+- FAT 1 By 8 Loaded (ECA-151, per each)
+- FAT 1*4 Empty White (ECA-153, per each)
+- FAT 1:32 Loaded Sc/upc (ECA-155, per each)
+- FAT 1BY4 Empty (ECA-157, per each)
+- FAT 24 Core Onsite (ECA-159, per each)
+- FAT 24 Core SC UPC Pigtails Indoor (ECA-161, per each)
+- FAT 24 Core SC UPC Pigtails Outdoor (ECA-163, per each)
+- FAT 24C Empty Outdoor With Trays (ECA-164, per each)
+- FIBER Cabinet 288 Core (ECA-165, per each)
+
+## Tools and consumables
+
+- FIBER Toolkit (ECA-003, per kit)
+- Fibreglass Ladder 12 By 2 Steps (ECA-005, per each)
+- Glk Power Meter (ECA-007, per each)
+- Gm 630 XPON ZTE Dual Band (ECA-009, per each)
+- Hikvision 300MBPS (ECA-015, per each)
+- HSGQ XPON 1 Ge 1GE + 2.4G X100W3 (ECA-031, per each)
+- Banding Tool (ECA-032, per each)
+- HSGQ XPON 1 Ge Onu Bridge (ECA-033, per each)
+- Insulating Tape Windsor 20Y (ECA-035, per each)
+- Laser Pen (ECA-041, per each)
+- Black Tape (ECA-042, per each)
+- Mikrotik RB951 (ECA-047, per each)
+- Mikrotik L009-RM (ECA-049, per each)
+- Mikrotik RB40111 (ECA-051, per each)
+- Cable Clip 9MM (ECA-052, per each)
+- Cable Clip 8MM (ECA-054, per each)
+- Cable Clips 9MM (ECA-056, per each)
+- Mini OTDR NK4000 (ECA-057, per each)
+- Cable Slitter (ECA-058, per each)
+- Cable Stripper (ECA-062, per each)
+- Cable Ties 100MM (ECA-064, per each)
+- Cable Ties 150MM (ECA-066, per each)
+- Cable Ties 250MM (ECA-068, per each)
+- Cleaver S09 (ECA-072, per each)
+- Clipping Tool Green (ECA-076, per each)
+- Optical FIBER Identifier (ECA-077, per each)
+- Clipping Tool Passthrough (ECA-078, per each)
+- Crimping Tool With Tester (ECA-084, per each)
+- PDU 6 Way (ECA-089, per each)
+- Power Metre From Toolkit (ECA-100, per kit)
+- Ruijie 6262G (ECA-110, per each)
+- Safety Harness (ECA-112, per each)
+- Safety Harness 2026 (ECA-114, per each)
+- Dual Band XPON EG8145 (ECA-115, per each)
+- Dual Face Plate With Modules (ECA-117, per each)
+- EAP110 Indoor Access Point (ECA-119, per each)
+- F102M Dome 24CORE (ECA-129, per each)
+- Tenda Aop 1200 (ECA-138, per each)
+- Tenda Extender T10 (ECA-140, per each)
+- Tenda F3 (ECA-142, per each)
+- Tenda F6 (ECA-144, per each)
+- Tenda T10 Range Extender (ECA-150, per each)
+
+## Cables
+
+- 6 Core Drop Cable 2KM (ECA-004, per reel)
+- ADSS 12 Core G652D 60M Span (ECA-016, per each)
+- ADSS 24 Core G652D 60M Span (ECA-018, per each)
+- ADSS 24C 100M Span (ECA-020, per each)
+- ADSS 48 Core G652D 100M Span (ECA-022, per each)
+- ADSS 96C 100M Span (ECA-024, per each)
+- Buffer Tube 20M (ECA-048, per each)
+- Buffer Tube 50M (ECA-050, per each)
+- Mini ADSS 6C 80M Span (ECA-053, per each)
+- Mini ADSS 8 Core 80M Span (ECA-055, per each)
+- CAT 6 Indoor Adl (ECA-070, per each)
+- Drop Cable (2 Core) 1KM (ECA-111, per reel)
+- Drop CABLE(2 Core) 2KM (ECA-113, per reel)
+- ECA CAT 6 Indoor Cable (ECA-123, per each)
+- ECA CAT 6 Outdoor Cable (ECA-125, per each)
+
+## Active networking
+
+- GPON HG8546M Router Single Band (ECA-011, per each)
+- GPON Router EG8145V5 Dual Band (ECA-013, per each)
+- Hioso 4 Port EPON OLT (ECA-017, per each)
+- HSGQ 4GE X400DW Router - Dual Band (ECA-019, per each)
+- HSGQ OLT GPON 1 Port (ECA-021, per each)
+- HSGQ OLT GPON 2 Port (ECA-023, per each)
+- HSGQ OLT GPON 4 Port (ECA-025, per each)
+- HSGQ OLT GPON 8 Port (ECA-027, per each)
+- HSGQ SFP 10G 20KM Pair (ECA-029, per each)
+- Media Converter Base 1000 HSGQ (ECA-043, per each)
+- Mercusys Wireless Router MW306R (ECA-045, per each)
+- Nanostation Ubiquiti M2 (ECA-059, per each)
+- Netis Router Wireless (ECA-061, per each)
+- Reverse POE Switch (ECA-106, per each)
+- EAP110 Outdoor Access Point (ECA-121, per each)
+- F680 ZTE Router GPON Dual Band (ECA-135, per each)
+- Switch 8 Port Tenda (ECA-136, per each)
+- Tenda Switch 5 Port (ECA-146, per each)
+- Tenda Switch 8 Port (ECA-148, per each)
+- XPON HG8546M Router Single Band (ECA-162, per each)
+
+## Aerial hardware
+
+- Jhook Big (10 -15MM) (ECA-037, per each)
+- Jhook SMALL(8-12MM) (ECA-039, per each)
+- Buckle C201 (ECA-044, per each)
+- Buckle Small (ECA-046, per each)
+- Cable Storage Galvanized (ECA-060, per each)
+- Climber Straps (ECA-074, per each)
+- Concrete Climbers With Strap (ECA-082, per each)
+- Preforms 6-7 MM (ECA-102, per each)
+- Preforms 9-10MM (ECA-104, per each)
+- Downlead Clamp With Strap (ECA-109, per each)
+- Steel Strap 30M (ECA-126, per roll)
+- Steel Strap 50M Roll (ECA-128, per roll)
+- Steel Straps 50M Small (ECA-130, per each)
+- Storage Brackets (galvanized) (ECA-132, per each)
+- Straps For Climbers (ECA-134, per each)
+- Tension Clamp PA1500 (ECA-152, per each)
+- Tension Clamp PA2000 (ECA-154, per each)
+- Tension Clamp PA500 (ECA-156, per each)
+- Universal Pole Bracket (UPB) (ECA-158, per each)
+- Wooden Climbers With Straps (ECA-160, per each)
+
+---
+
+# Guides
+
+## How to Start an ISP in Kenya: CAK Licence Types, Costs and Requirements (2026)
+
+URL: https://ecanetworks.co.ke/guides/how-to-start-an-isp-in-kenya
+
+Topic: ISP & WISP Business | Reading time: 9 min read | Last updated: 2026-09-21
+
+**Short answer:** To start an ISP in Kenya you need a Communications Authority of Kenya (CAK) licence, either an ASP licence to sell internet access or an NFP licence if you are also building your own infrastructure, plus core network equipment and enough working capital to run for three to six months before you break even.
+
+Most first-time founders get the equipment budget roughly right and then get caught out by licensing timelines and working capital. Here is the full path, in order, from paperwork to your first paying customer.
+
+### What licence do you actually need?
+
+Kenya splits telecom licensing by what you do, not just that you sell internet.
+
+- ASP (Application Service Provider) licence covers the service of providing internet access to customers. This is the one almost every ISP or WISP needs, whether you own infrastructure or ride on someone else's.
+- NFP (Network Facilities Provider) licence covers building and operating network infrastructure such as towers, fibre and backhaul links. You need this if you are laying your own fibre or running your own wireless network, not just reselling capacity.
+
+### Most small ISPs end up holding both
+
+An ASP licence to serve customers, and an NFP licence, usually Tier 3 and county level, to legally operate the physical network. If you only plan to resell a larger provider's capacity with no infrastructure of your own, the ASP licence alone may be enough to start. Confirm your specific case directly with CAK, since requirements are updated periodically.
+
+### NFP licence tiers: what coverage costs you
+
+The NFP licence is tiered by geographic reach, and the tier you apply for should match where you actually plan to operate. Applying for national coverage before a single site is live is a common and costly first-year mistake.
+
+Fees and specific documentation requirements change from year to year, so treat any figure you see quoted, including here, as a starting estimate. Always confirm current fees directly on the Communications Authority of Kenya's licensing page before budgeting.
+
+| Tier | Coverage | Typical fit |
+| --- | --- | --- |
+| Tier 3 | Single county | Most first-time WISPs, start here |
+| Tier 2 | Regional, multiple counties | Once you have proven demand beyond one county |
+| Tier 1 | National | Established operators scaling infrastructure nationally |
+
+### What CAK will ask for
+
+Across ASP and NFP applications, expect to prepare:
+
+- Certificate of incorporation and company KRA PIN
+- A technical and business plan describing your intended service area, technology and rollout timeline
+- Proof of technical capacity, such as staff qualifications or a technical partner
+- Application and licence fees for your chosen tier
+- Compliance undertakings covering data protection, consumer protection and numbering where applicable
+
+### Equipment you need before your first customer
+
+Licensing runs in parallel with equipment planning. Do not wait for the licence to land before speccing your network, or you will lose months.
+
+- Backhaul: fibre, a microwave or wireless link, or Starlink to reach your upstream provider
+- Core network gear: an OLT if you are building FTTH, or a MikroTik-class router and distribution switch if you are wireless-first
+- Client-side CPEs: ONTs for fibre customers or CPE radios for wireless customers, stocked for your first 20 to 50 signups rather than your five-year target
+- Backup power: grid power in Kenya is not guaranteed uptime, so budget for UPS or solar backup at every active site from day one
+
+### Budgeting realistically
+
+Most new ISPs underestimate one line item specifically: working capital. Licensing and equipment are costs you can plan for precisely. What catches founders out is the three to six months between the network going live and revenue covering costs, during which staff, site rent, bandwidth commitments and support all run regardless of whether you have hit your customer target. Budget for this explicitly, separate from equipment spend.
+
+### A realistic launch timeline
+
+1. Weeks 1 to 4: file ASP or NFP applications, finalise the technical plan, start equipment sourcing in parallel
+2. Weeks 4 to 10: site preparation, backhaul agreement, core equipment installed and tested
+3. Weeks 8 to 12: licence approval (timelines vary, confirm current CAK processing times), first pilot customers connected
+4. Month 3 onward: scale customer acquisition against the equipment and capacity you have already proven works
+
+### Frequently asked questions
+
+**Do I need an NFP licence if I'm just reselling another provider's internet?**
+Not necessarily. If you have no infrastructure of your own and are purely reselling capacity, an ASP licence may cover you. Confirm your specific model with CAK, since the line between reselling and operating facilities depends on exactly what equipment you own and control.
+
+**How much does it cost to start an ISP in Kenya?**
+It depends heavily on scale and whether you are wireless-first or fibre-first, with licensing, equipment and three to six months of working capital as the three main buckets.
+
+**Can I start with a wireless network and add fibre later?**
+Yes. Many Kenyan WISPs start wireless because it is faster and cheaper to deploy, then extend fibre to high-density areas once the customer base justifies the investment.
+
+**How long does CAK take to approve a licence application?**
+Processing times vary by licence type and are set by CAK, not fixed industry wide. Check current timelines on the Communications Authority's licensing page before building a launch date around an assumption.
+
+---
+
+## Network Facilities Provider (NFP) Licence in Kenya: Tier 1, 2 and 3 Fees Explained (2026)
+
+URL: https://ecanetworks.co.ke/guides/nfp-license-kenya-tiers-explained
+
+Topic: ISP & WISP Business | Reading time: 6 min read | Last updated: 2026-09-21
+
+**Short answer:** Kenya's Network Facilities Provider (NFP) licence is split into three tiers by geographic coverage, and the fees rise sharply at each level. A Tier 3 (single-county) licence costs a fraction of Tier 1 (national), which is exactly why most new WISPs should not apply for national coverage on day one.
+
+Coverage tier decides both what you are allowed to build and what CAK charges you for the privilege. Here is the fee structure by tier and what should actually drive the decision.
+
+### Fee structure by tier
+
+Fees are reviewed periodically by CAK. Confirm current figures on the Communications Authority of Kenya's licensing page or application form TL-3.7 before budgeting.
+
+| Tier | Coverage | Application fee | Initial licence fee | Annual operating fee |
+| --- | --- | --- | --- | --- |
+| Tier 3 | Single county | KES 5,000 | KES 200,000 | 0.4% of turnover or KES 160,000, whichever is higher |
+| Tier 2 | Regional, multi-county | KES 5,000 | KES 15,000,000 | 0.4% of turnover or KES 800,000, whichever is higher |
+| Tier 1 | National | KES 5,000 | KES 15,000,000 | 0.4% of turnover or KES 4,000,000, whichever is higher |
+
+### Why the jump from Tier 3 to Tier 2 is so steep
+
+The initial licence fee jumps 75 times between Tier 3 and Tier 2. There is no middle ground. This is the single biggest reason a new WISP should start at Tier 3, prove the model in one county, and only move up once revenue justifies it, rather than licensing for regional coverage speculatively.
+
+### What CAK asks for, across all tiers
+
+- A cover letter on company letterhead
+- The completed CAK application form
+- A sworn affidavit
+- Certificate of Incorporation and CR12
+- Director and shareholder ID documents
+- Tax compliance evidence
+- A business and rollout plan
+- Premises details
+
+### How long approval takes
+
+Applications are processed first-come-first-served and typically take up to roughly 135 days once your documentation is complete. Plan your launch date around that, not around an optimistic best case.
+
+### Frequently asked questions
+
+**Do I need both an NFP and an ASP licence?**
+Most WISPs need both. NFP covers the infrastructure you build, ASP covers selling access to customers.
+
+**Can I upgrade from Tier 3 to Tier 2 later?**
+Yes. This is the normal path once you have proven demand beyond one county.
+
+**What happens if I operate above my licensed tier?**
+You are operating outside your licence terms, which risks enforcement action. Apply for the tier that matches where you actually operate.
+
+**Where do I submit an NFP application?**
+Directly through CAK's licensing portal. See the official licensing procedures page for the current process.
+
+Sources: [Communications Authority of Kenya](https://www.ca.go.ke)
+
+---
+
+## WISP Equipment List: What You Need to Launch a Wireless ISP in Kenya
+
+URL: https://ecanetworks.co.ke/guides/wisp-equipment-list-kenya
+
+Topic: ISP & WISP Business | Reading time: 6 min read | Last updated: 2026-09-21
+
+**Short answer:** A minimum WISP setup in Kenya needs a tower or elevated mounting point, a backhaul link to your upstream provider, a sector antenna for client distribution, a core router, and backup power. Everything else is scale, not a starting requirement.
+
+Most first launches carry too much gear for their customer count, or the wrong gear for their site. Here is the minimum viable stack, and what to add as you grow.
+
+### The minimum viable WISP stack
+
+- Mounting point: tower, mast, or rooftop with line of sight to your target coverage area
+- Backhaul: fibre, microwave link, or Starlink connecting you to your upstream bandwidth
+- Sector antenna(s): distributes signal to client-side radios across your coverage zone
+- Core router: handles routing, bandwidth management and customer authentication
+- Client-side CPEs: one radio per customer, sized to distance and line of sight
+- Backup power: grid power in Kenya is not guaranteed uptime, this is not an optional add-on
+
+### Tower and mounting: buy, lease or rooftop?
+
+A rooftop lease on a tall building is usually the fastest and cheapest way to get elevation in urban areas. A dedicated tower makes sense once you are covering a wider or more rural area and rooftop options run out. Do not over-invest in tower infrastructure before you have proven demand at that site.
+
+### Backhaul options compared
+
+| Option | Best for |
+| --- | --- |
+| Fibre | Highest capacity, most stable, where it is already reachable |
+| Microwave / wireless link | Fast to deploy, good for line-of-sight sites fibre hasn't reached |
+| Starlink | Sites with no fibre or line-of-sight microwave option |
+
+### Client-side CPEs: what to stock for your first 50 customers
+
+Stock for your first 20 to 50 signups, not your five-year target. Match CPE radio range and gain to your typical customer distance from the tower rather than buying one model for every distance band. Mismatched CPEs are the single most common cause of inconsistent client-side speeds in new WISP rollouts.
+
+### Power backup: why this is not optional in Kenya
+
+A tower site that goes dark during a power cut takes every connected customer down with it. Budget backup power into every active site from day one, not as a later upgrade.
+
+### Budget allocation by phase
+
+Rather than fixed figures, since equipment costs shift with currency and supplier, think in proportions.
+
+| Phase | Where the budget concentrates |
+| --- | --- |
+| Pilot (first site, under 50 customers) | Mounting/rooftop lease, one backhaul link, one sector antenna, CPEs for early signups, one backup power unit |
+| Growth (50 to 200 customers) | Additional CPEs, a second sector or site, possible tower upgrade, redundant backhaul |
+| Scale (200+ customers) | Core network hardware upgrades (OLT if moving to fibre), NOC tooling, dedicated backup power per site |
+
+### Getting current pricing
+
+For current equipment pricing at each phase, request a bulk quote. Pricing is matched to your specific site count and rollout plan rather than published as a flat list.
+
+### Frequently asked questions
+
+**Can I start a WISP without owning a tower?**
+Yes. A rooftop lease is the standard way to start, especially in urban areas with existing tall buildings.
+
+**What's the cheapest reliable backhaul option for a new WISP?**
+It depends on what is already reachable at your site: fibre if it is nearby, microwave if you have line of sight to an upstream point, Starlink if neither is available.
+
+**How much backup power capacity do I need per site?**
+Enough to cover your core router, backhaul radio and any active switches through your typical outage length.
+
+**Do I need different equipment for rural vs urban coverage?**
+Yes. Urban sites usually favour shorter-range, higher-density CPEs; rural sites need longer-range radios and more careful line-of-sight planning.
+
+---
+
+## How Much Does It Cost to Start an Internet Business in Kenya? (2026 Budget Framework)
+
+URL: https://ecanetworks.co.ke/guides/cost-to-start-internet-business-kenya
+
+Topic: ISP & WISP Business | Reading time: 5 min read | Last updated: 2026-09-21
+
+**Short answer:** Starting a small ISP or WISP in Kenya needs budget across four categories: CAK licensing, core network equipment, backhaul and bandwidth commitments, and three to six months of working capital. Founders consistently underestimate the last one, not the first three.
+
+Licensing is the one category with a real public number. Everything else scales with your rollout, which is exactly why a flat startup figure is more misleading than useful.
+
+### The four cost categories
+
+Licensing is the one category with real public numbers. A Tier 3 NFP licence, the right starting point for most new WISPs, carries a KES 5,000 application fee and a KES 200,000 initial licence fee, plus an annual fee of 0.4% of turnover or KES 160,000, whichever is higher. See our NFP licence tiers guide for the full breakdown, and confirm current figures on CAK's licensing page before budgeting.
+
+Equipment scales with rollout size, not fixed. Tower and mounting, backhaul, router, CPEs and backup power, see our WISP equipment list, cost vary by supplier, brand tier and site count, so request a bulk quote scoped to your actual rollout plan rather than budgeting off a generic number.
+
+Backhaul and bandwidth commitments are often contractual, not one-time. Most upstream providers require a minimum monthly commitment regardless of how many customers you have signed. Confirm this figure directly with your chosen upstream provider before finalising your launch budget.
+
+Working capital is the category that actually sinks new ISPs. Licensing and equipment are costs you can plan for precisely. What catches founders out is the three to six months between the network going live and revenue covering costs, during which staff, site rent and support run whether or not you have hit your customer target. Budget for this explicitly and separately from your equipment spend.
+
+### A simple way to think about allocation
+
+| Category | Nature of the cost | Where to get a real number |
+| --- | --- | --- |
+| Licensing | Fixed, public | CAK licensing page |
+| Equipment | Variable, quote-based | Request a bulk quote |
+| Backhaul commitment | Recurring, contractual | Your upstream provider |
+| Working capital | Ongoing, easy to underestimate | Your own six-month cash flow plan |
+
+### Frequently asked questions
+
+**What's the minimum realistic budget to launch a small WISP in Kenya?**
+It depends on rollout size and site count more than anything else. Licensing costs are fixed and public, but equipment and working capital scale with how many customers you are launching for. Request a quote scoped to your rollout for an accurate equipment number.
+
+**Can I start with leased equipment to lower upfront cost?**
+Some founders do lease or phase equipment purchases. Ask your supplier whether phased ordering across pilot and growth stages is an option.
+
+**How long until a small ISP typically breaks even?**
+This varies by market and pricing strategy. The three to six month working capital buffer above is a starting assumption to budget against, not a guarantee.
+
+**Do I need a physical office to get licensed?**
+CAK's application requires premises details as part of the licensing documentation. Confirm current requirements on their application form.
+
+Sources: [Communications Authority of Kenya](https://www.ca.go.ke)
+
+---
+
+## Choosing an ADSS span rating without guessing
+
+URL: https://ecanetworks.co.ke/guides/choosing-adss-span-rating
+
+Topic: FTTH & Fibre Optics | Reading time: 4 min read | Last updated: 2026-09-21
+
+**Short answer:** Measure the longest pole to pole distance on the route, then specify the next rating above it. A 100 metre span cable on a 120 metre gap is the wrong cable for that section.
+
+Span rating is a mechanical limit, not a rough description. One long gap can decide the cable and fittings for an entire route.
+
+### Walk the route first
+
+Record every pole position and measure the longest gap. Do not calculate from an average. Corners, road crossings and missing poles are usually where the route changes.
+
+- Measure the longest clear span
+- Note road and river crossings
+- Record sharp direction changes
+- Allow for vegetation and future growth
+
+### Match the hardware
+
+The clamp, preform and bracket must suit the cable diameter and load. Mixing a higher rated cable with light fittings only moves the weak point to the pole hardware.
+
+For uncertain routes, send the pole schedule or clear photographs to the technical desk before ordering.
+
+### Frequently asked questions
+
+**Is ADSS or duct cable cheaper to install?**
+ADSS is usually cheaper for aerial routes since it avoids trenching, but duct cable protects the fibre from weather and vandalism where a route can be buried affordably.
+
+**Does span rating change with cable diameter?**
+Yes. A thicker or heavier cable needs a higher span rating to carry its own weight over the same gap, so span rating and diameter are chosen together, not separately.
+
+---
+
+## Single mode or multimode for a campus backbone
+
+URL: https://ecanetworks.co.ke/guides/single-mode-or-multimode
+
+Topic: FTTH & Fibre Optics | Reading time: 3 min read | Last updated: 2026-09-21
+
+**Short answer:** Use single mode for links leaving a building or likely to be upgraded. Keep multimode for short, fixed internal links where compatible optics already exist.
+
+The cable is rarely the expensive part of a campus backbone. Civil work, access and downtime usually cost more than the fibre itself.
+
+### Choose for the next upgrade
+
+Single mode supports long distances and future speed changes without replacing the buried cable. Current optics have narrowed the old price gap.
+
+- Use OS2 single mode between buildings
+- Match connector polish at both ends
+- Document fibre count and spare cores
+- Protect outdoor joints in the correct closure
+
+### When multimode still fits
+
+Multimode remains practical inside one building when distances are short and the installed switches already use matching transceivers.
+
+### Frequently asked questions
+
+**Can single mode and multimode be mixed on one backbone?**
+Not on the same fibre run. Different buildings can use different types, but a single mode transceiver cannot talk to a multimode one across the same strand.
+
+**Is single mode always more expensive?**
+The cable itself is close in price now. The bigger cost difference is on the optics, and even that gap has narrowed as single mode SFPs have become commodity items.
+
+---
+
+## Consumables that stall installations
+
+URL: https://ecanetworks.co.ke/guides/consumables-that-stall-installations
+
+Topic: FTTH & Fibre Optics | Reading time: 2 min read | Last updated: 2026-09-21
+
+**Short answer:** Order sleeves, cleaning materials, labels, ties, patch cords and spare connectors with the main hardware. Each item is cheap, and each can stop a crew.
+
+A bill of materials can include every major device and still leave installers waiting at the site gate.
+
+### Build a close-out box
+
+Pack the small items by work area rather than sending one mixed carton. Keep a controlled spare quantity for damaged connectors and late changes.
+
+- Splice protection sleeves
+- Lint-free wipes and cleaning fluid
+- Labels and cable ties
+- Patch cords in measured lengths
+- Spare adapters and fast connectors
+
+### Count before dispatch
+
+Have the installer confirm the consumable list before the vehicle leaves. One idle crew day costs more than the full box.
+
+### Frequently asked questions
+
+**How many spare connectors should a crew carry?**
+A common rule is five percent of the planned terminations, rounded up, which covers ordinary breakage without turning into dead stock on a small job.
+
+**Do consumables need to be quoted separately from hardware?**
+They can sit on the same quotation. What matters is that they are itemised and checked off before dispatch, not folded into a vague allowance.
+
+---
+
+## Fiber Optic Cable Buying Guide: ADSS vs Duct, Single-Mode vs Multimode
+
+URL: https://ecanetworks.co.ke/guides/fiber-optic-cable-buying-guide
+
+Topic: FTTH & Fibre Optics | Reading time: 6 min read | Last updated: 2026-09-21
+
+**Short answer:** The right fibre cable for a Kenyan install comes down to two decisions made before you order anything: ADSS or duct construction, and single-mode or multimode core. Get either wrong and you'll be re-pulling cable, not just re-terminating it.
+
+Both decisions are made at the ordering stage, not the installation stage. Here is how to get them right the first time.
+
+### ADSS vs duct cable: what actually differs
+
+ADSS (All-Dielectric Self-Supporting) cable is built to span between poles without a separate messenger wire, which makes it the standard choice for aerial runs along existing pole infrastructure. Duct cable is designed to be pulled or blown through underground conduit and is not built to bear its own weight across a span. Using it aerially strains and eventually damages the cable.
+
+- Use ADSS when running fibre pole-to-pole or building-to-building above ground
+- Use duct cable when the route runs through existing or new underground ducting
+
+### Single-mode vs multimode: which do Kenyan ISPs actually use?
+
+Single-mode fibre is what almost every Kenyan ISP and FTTH deployment uses. It supports the long distances, kilometres, not metres, that access networks need. Multimode is a short-haul, high-bandwidth technology built for data centre and campus runs under a few hundred metres; it is rarely the right choice for last-mile fibre to homes or businesses.
+
+### Core count: matching cable to the job
+
+Over-speccing core count on a drop run wastes money on unused fibre; under-speccing on a trunk route means a costly re-pull later. Size for your network plan's actual splitter and customer count, not a round number.
+
+- 2 to 4 core: drop cable, single customer or small building connections
+- 12 to 24 core: distribution runs feeding a cluster of splitters
+- 48+ core: backbone and trunk routes between exchange points
+
+### Buying by the drum vs buying cut lengths
+
+Full drums bring a meaningfully lower cost per metre than cut lengths for any run of real distance, but only make sense if you have the storage and handling capacity, and a near-term use for the remainder. For a single small job, a cut length remains the more practical choice even at a higher per-metre rate.
+
+### Questions to ask before you order
+
+- Is this route aerial or underground, do I need ADSS or duct?
+- What is my actual core count requirement based on today's splitter plan, not a guess?
+- Am I buying enough at once to justify a full drum, or should this be a cut length?
+
+### Getting current pricing
+
+For current stock, core counts and drum sizes, request a quote or WhatsApp the technical desk. Pricing is matched to core count, construction and order volume rather than published as a flat rate.
+
+### Frequently asked questions
+
+**Is ADSS or duct cable better for a rooftop-to-rooftop run?**
+ADSS. It is built to self-support across a span without a separate support wire, which duct cable is not designed for.
+
+**Can I use multimode fibre for a home FTTH connection?**
+No. Multimode is a short-haul technology; virtually all Kenyan FTTH and access-network deployments use single-mode fibre for its long-distance reach.
+
+**How many metres come on a standard drum?**
+Drum lengths vary by cable type and core count. Confirm exact lengths when you request a quote for your specific order.
+
+**Can I buy fibre cable in small quantities for a single install?**
+Yes. Cut lengths are available for smaller jobs; full drums become cost-effective at higher volumes.
+
+---
+
+## How FTTH Works in Kenya: A Plain-English Guide to Fibre-to-the-Home
+
+URL: https://ecanetworks.co.ke/guides/how-ftth-works-kenya
+
+Topic: FTTH & Fibre Optics | Reading time: 5 min read | Last updated: 2026-09-21
+
+**Short answer:** FTTH (Fibre-to-the-Home) in Kenya works by running fibre cable from an ISP's OLT (Optical Line Terminal) through a splitter network to an ONT box installed at the customer's premises, which converts light signals into a usable internet connection.
+
+Most of what feels like magic in an FTTH connection is five plain steps between the exchange and the wall of the building being served.
+
+### The journey of your internet: OLT to ONT
+
+1. OLT (Optical Line Terminal): sits at the ISP's exchange or point of presence, the origin of the fibre signal
+2. Distribution fibre: runs from the OLT toward the neighbourhood or building being served
+3. Splitter: divides one fibre strand's signal to serve multiple customers
+4. Drop cable: the final short run from the splitter to the customer's premises, typically ADSS for aerial delivery
+5. ONT (Optical Network Terminal): the box on the customer's wall that converts the optical signal into a usable Ethernet or Wi-Fi connection
+
+### GPON: the technology behind most FTTH networks
+
+GPON (Gigabit Passive Optical Network) is the technology most Kenyan FTTH deployments use to share one fibre strand across many customers efficiently through passive, unpowered, splitters, rather than running dedicated fibre to every single home.
+
+### Why FTTH is more reliable than wireless in Nairobi
+
+Fibre is not affected by the interference, line-of-sight requirements or weather sensitivity that wireless links contend with. Once installed correctly, its main vulnerabilities are physical, cable cuts from construction work, rather than environmental.
+
+### What installation day actually looks like
+
+An installer runs or confirms the drop cable to your premises, terminates it, mounts and powers the ONT, and tests the light signal before handing over a working connection. Most straightforward residential installs are completed within a single visit, though building access and internal cable routing can extend more complex jobs.
+
+### Common FTTH installation problems in Kenyan buildings
+
+- No existing conduit to upper floors: often needs a new cable route planned with the installer, not just the ISP
+- Weak or fluctuating signal: usually a bend-radius violation or a dirty or damaged connector, not a fibre going bad
+- Rain-related outages: almost always a compromised aerial splice enclosure or connector, not the fibre itself failing in wet weather
+
+### Frequently asked questions
+
+**How long does an FTTH installation take?**
+Most straightforward residential installs are completed in a single visit; multi-floor buildings or complex internal routing can take longer.
+
+**Why does my fibre sometimes go down during rain?**
+This is typically a compromised splice enclosure or connector letting in moisture, not the fibre cable itself failing, a sign the original installation needs re-sealing, not replacement.
+
+**Can FTTH reach upper floors of an apartment block?**
+Yes, but it depends on whether usable internal cable routing (conduit or riser space) already exists. This should be checked before signup, not discovered on install day.
+
+**What is the difference between FTTH and FTTB?**
+FTTH runs fibre to an individual unit; FTTB (Fibre-to-the-Building) terminates fibre at the building and distributes the final stretch over existing copper or internal cabling.
+
+---
+
+## Fusion Splicer Buying Guide: Core Alignment vs Fixed V-Groove
+
+URL: https://ecanetworks.co.ke/guides/fusion-splicer-buying-guide
+
+Topic: FTTH & Fibre Optics | Reading time: 5 min read | Last updated: 2026-09-21
+
+**Short answer:** The choice between a core-alignment and a fixed V-groove fusion splicer comes down to splice volume and precision requirements, not just upfront cost. A machine that is false economy for a daily-use ISP technician can be exactly right for an installer who splices occasionally.
+
+Both machine types do the same basic job. What separates them is how much precision you need across how many splices.
+
+### What a fusion splicer actually does
+
+It aligns two fibre ends precisely and fuses them with a controlled electric arc, creating a joint with minimal signal loss. The alternative, mechanical connectors, is faster but introduces more loss and is generally reserved for temporary or low-count jobs.
+
+### Core alignment vs fixed V-groove: the real difference
+
+- Fixed V-groove splicers hold both fibre ends in a fixed channel and fuse them without actively aligning the cores: faster and cheaper, with slightly higher typical splice loss
+- Core-alignment splicers actively image and align the fibre cores themselves before fusing: slower per splice but consistently lower loss, which matters more as splice count and network reach grow
+
+### When a cheap machine becomes false economy
+
+An installer splicing occasionally, for small jobs, gets acceptable results and full value from a fixed V-groove machine. A technician doing daily production splicing for a growing ISP network accumulates enough small loss penalties across hundreds of splices that a core-alignment machine's precision pays for itself in fewer callbacks and better long-run network performance.
+
+### Maintenance costs nobody mentions upfront
+
+Every fusion splicer needs periodic electrode replacement, and heavy daily use wears electrodes faster than occasional jobs. Factor this into total cost of ownership, not just the machine's sticker price, when comparing options.
+
+### What Eca Networks recommends for first-time installers
+
+For someone doing their first handful of splices, a reliable fixed V-groove machine is the sensible starting point. Once splice volume and network reach grow to where consistent low loss matters for customer-facing performance, stepping up to core alignment becomes the better investment.
+
+### Getting current pricing
+
+For current model options and stock, request a quote or WhatsApp the technical desk.
+
+### Frequently asked questions
+
+**Do I need a fusion splicer or can I use mechanical connectors?**
+Mechanical connectors work for small or temporary jobs; fusion splicing gives lower, more consistent loss and is the standard for permanent ISP network builds.
+
+**How long do splicer electrodes last?**
+Electrode life depends on usage frequency and splice count. Heavy daily use wears them faster than occasional jobs; check your specific machine's maintenance guidance.
+
+**Can I rent a fusion splicer instead of buying one?**
+Ask your supplier. Rental or short-term access can make sense for a one-off job that does not justify ownership.
+
+**What training do I need to splice fibre safely?**
+Basic fusion splicing training covers cable prep, cleaving, splicer operation and loss testing. Most reputable suppliers can point you to available local training options.
+
+---
+
+## GPON vs GEPON: Which Fibre Network Technology Should Kenyan ISPs Choose in 2026?
+
+URL: https://ecanetworks.co.ke/guides/gpon-vs-gepon-kenya
+
+Topic: FTTH & Fibre Optics | Reading time: 4 min read | Last updated: 2026-09-21
+
+**Short answer:** GPON generally suits Kenyan ISPs planning to scale, thanks to a wider vendor ecosystem and better bandwidth management, while GEPON can be a lower-cost entry point for a small, tightly-controlled network.
+
+Both are passive optical network standards built to do the same job. The difference shows up in ecosystem, bandwidth management and how easily you can expand later.
+
+### What GPON and GEPON actually stand for
+
+Both are passive optical network standards that split one fibre strand across many customers through unpowered splitters. GPON (Gigabit PON) is the ITU-standardised technology most large-scale FTTH deployments worldwide use; GEPON (Gigabit Ethernet PON) is an Ethernet-based alternative with a smaller but often lower-cost vendor ecosystem.
+
+### Bandwidth and oversubscription: what changes?
+
+GPON's standard includes more granular bandwidth allocation tools, which matter more as subscriber count per OLT port grows and you need to manage congestion fairly across customers. GEPON's simpler Ethernet-based approach can be perfectly adequate for a smaller, more predictable subscriber base.
+
+### Which is easier to manage for a small WISP team?
+
+GEPON's simpler architecture can mean a gentler learning curve for a small technical team just starting out. GPON's broader documentation and larger installed base, though, often means more available expertise and troubleshooting resources to draw on as questions come up.
+
+### Vendor lock-in: what happens if you need to expand later?
+
+This is where the two diverge most for a growing operator. GPON's wider multi-vendor ecosystem makes it easier to shop across suppliers as you expand. GEPON deployments can face a narrower field of compatible vendors, which matters more the larger your network grows.
+
+### What Eca Networks sees ISPs actually buying
+
+Newer WISPs planning meaningful growth increasingly default to GPON specifically for the vendor flexibility it preserves down the line. GEPON still has a place for smaller, cost-constrained deployments where that flexibility matters less.
+
+### Frequently asked questions
+
+**Can GPON and GEPON equipment be mixed on one network?**
+No. They are distinct standards; a network is generally built on one or the other, not mixed at the OLT/ONU level.
+
+**Which is easier to start with, GPON or GEPON?**
+GEPON's simpler Ethernet-based approach can be easier to learn initially; GPON offers more room to grow without hitting vendor or bandwidth-management limits.
+
+**Do both support the same splitter ratios (1:8, 1:16, 1:32)?**
+Both technologies support similar splitter ratio ranges. The choice between them is driven more by ecosystem and bandwidth management than splitter compatibility.
+
+**Which is more common among Kenyan WISPs today?**
+GPON has the larger installed base globally and is increasingly the default choice for ISPs planning to scale.
+
+---
+
+## MikroTik Router Configuration for Small Business: Step-by-Step Setup Guide (2026)
+
+URL: https://ecanetworks.co.ke/guides/mikrotik-router-setup-guide
+
+Topic: Networking Gear & MikroTik | Reading time: 5 min read | Last updated: 2026-09-21
+
+**Short answer:** Setting up a MikroTik router for a small office takes five core steps: connect and reset to defaults, configure the WAN connection, set up LAN and Wi-Fi, secure the admin login, then apply basic firewall rules.
+
+Most of the risk in a first MikroTik setup isn't complexity, it's skipping the security step because the network already seems to work.
+
+### What you need before you start
+
+A MikroTik router, a laptop for initial configuration (via Winbox or the web interface), your ISP connection details (PPPoE credentials, static IP, or DHCP), and an ethernet cable for the first connection.
+
+### Step 1: Factory reset and first connection
+
+New units usually ship at defaults, but if you are reconfiguring a used router, hold the reset button during power-up to clear old settings first. Connect via Winbox (MikroTik's configuration tool) or the router's default IP in a browser.
+
+### Step 2: WAN setup
+
+Configure the internet-facing interface based on what your ISP provides:
+
+- PPPoE: enter the username and password your ISP issued
+- Static IP: enter the IP, gateway and DNS your ISP assigned
+- DHCP Client: the router pulls an IP automatically, the simplest option if your ISP supports it
+
+### Step 3: LAN, DHCP server and Wi-Fi
+
+Set up the internal network: enable the DHCP server so devices get IP addresses automatically, and configure your Wi-Fi SSID and password if the model has wireless built in.
+
+### Step 4: Securing the router
+
+Change the default admin username and password immediately. This is the single most skipped step and the most common reason small-office routers get compromised. Disable any remote-management services you do not actually need.
+
+### Step 5: Basic firewall and bandwidth rules
+
+Apply MikroTik's default firewall rule set as a baseline, then add simple bandwidth limits per device or department if congestion is a concern. Full traffic-shaping setup is a deeper topic; the defaults are a safe starting point.
+
+### Common first-setup mistakes
+
+- Leaving the default admin password unchanged
+- Skipping the firewall entirely, assuming it's just a small office
+- Not documenting the configuration, making the next person's job, including future-you, harder
+
+### Frequently asked questions
+
+**What's the default MikroTik admin password?**
+Defaults vary by model and firmware version. Check the label on your specific unit or MikroTik's documentation, and change it immediately regardless.
+
+**Can I configure MikroTik from my phone?**
+Basic configuration is possible via a mobile browser to the router's IP, but Winbox on a laptop gives a much more complete view for anything beyond the basics.
+
+**Do I need Winbox or can I use the web interface?**
+Either works. Winbox offers a fuller feature set and is the more common choice for anyone doing regular MikroTik configuration.
+
+**How do I reset a MikroTik router to factory settings?**
+Hold the reset button during power-up, per your specific model's instructions. Check the model's documentation, as hold-time varies.
+
+---
+
+## Best Router for 50+ Users in a Kenyan Office: MikroTik hAP vs CCR Compared
+
+URL: https://ecanetworks.co.ke/guides/best-router-for-50-users-kenya
+
+Topic: Networking Gear & MikroTik | Reading time: 5 min read | Last updated: 2026-09-21
+
+**Short answer:** For 50+ concurrent users, a home-grade router will bottleneck. Kenyan offices at this size typically need a MikroTik CCR-series router or an hAP paired with a managed switch, sized by concurrent connections rather than headline speed.
+
+Headcount is the wrong number to size a router for. Concurrent load is the right one, and it changes the answer more than most people expect.
+
+### Why "users" isn't the right number to size for
+
+Two people on video calls generate more load than twenty people checking email occasionally. Size hardware for concurrent connections and realistic peak usage, not just a headcount.
+
+### hAP series: where it still works
+
+MikroTik's hAP series handles smaller offices well and remains capable at the lower end of the 50-user range if usage is light, mostly browsing and email rather than heavy concurrent video or large file transfers.
+
+### When you actually need a CCR
+
+Once an office runs consistent heavy concurrent load, video conferencing across many desks, VPN traffic, internal file servers, a CCR-series router's higher processing headroom becomes the safer choice over an hAP pushed past comfortable capacity.
+
+### Pairing a router with a PoE switch for growing offices
+
+The router handles routing and firewall duties; a managed PoE switch handles device distribution and can power access points directly. Splitting these roles cleanly scales better than asking one box to do everything.
+
+### What Eca Networks sees fail at 50+ users
+
+The most common failure pattern is not router capacity, it is under-specced cabling or a single unmanaged switch trying to serve an entire floor. Router sizing matters, but it is one part of a chain that includes cabling and switching.
+
+### Sizing guide by use pattern
+
+| Office profile | Typical fit |
+| --- | --- |
+| Light use, under 50 users, mostly browsing/email | hAP series may be sufficient |
+| Mixed use, 50+ users, regular video calls | CCR series recommended |
+| Heavy use, VPN + internal servers + video | CCR series + managed switching |
+
+### Getting current pricing
+
+For current model options sized to your specific office, request a quote.
+
+### Frequently asked questions
+
+**Can a single hAP router handle a 50-person office?**
+It depends on usage intensity, not just headcount. Light, mostly-browsing usage may be fine; heavy concurrent video or VPN load usually calls for a CCR.
+
+**What's the difference between a router and a switch here?**
+The router manages internet access, firewall and routing; the switch distributes wired connections across the office. Both need to be sized correctly, not just the router.
+
+**Do I need a separate access point for Wi-Fi at this scale?**
+Usually yes. A dedicated access point, or several, generally outperforms a router's built-in Wi-Fi radio once you are covering an office rather than a small home.
+
+**How much bandwidth per user should I budget?**
+This depends heavily on use case, video calls vs browsing vs file transfer. There is no single number; talk through your office's actual usage pattern when sizing.
+
+---
+
+## GPON OLT Buying Guide: Sizing Ports to Subscriber Capacity
+
+URL: https://ecanetworks.co.ke/guides/gpon-olt-buying-guide
+
+Topic: Networking Gear & MikroTik | Reading time: 5 min read | Last updated: 2026-09-21
+
+**Short answer:** An 8-port GPON OLT can typically serve several hundred to over a thousand subscribers depending on your splitter ratio, making it the standard entry point for a WISP scaling past a handful of pilot customers.
+
+Port count alone does not tell you how many customers an OLT can serve. The splitter ratio you choose is what actually sets that number.
+
+### What "port count" actually means for subscriber capacity
+
+Each OLT port feeds a splitter, which divides that one fibre connection across multiple subscribers. An OLT's real subscriber capacity is port count multiplied by your chosen splitter ratio, not the port count alone.
+
+### Splitter ratios explained
+
+| Ratio | Subscribers per port | Trade-off |
+| --- | --- | --- |
+| 1:8 | 8 | Lower subscriber count per port, higher per-subscriber bandwidth headroom |
+| 1:16 | 16 | Balanced choice for many small-to-mid deployments |
+| 1:32 | 32 | Higher subscriber density, more bandwidth sharing per port |
+| 1:64 | 64 | Maximum density, most bandwidth sharing, needs careful capacity planning |
+
+### Standalone vs chassis-based OLTs
+
+A standalone OLT is a fixed-port, lower-complexity unit, a sensible starting point for a first deployment. A chassis-based OLT accepts modular line cards, letting you add capacity as you grow rather than replacing the whole unit, worth the extra planning for an operator confident about scaling past their first site.
+
+### Software and management considerations
+
+Some OLT platforms carry ongoing management or licensing considerations beyond the hardware purchase. Confirm this directly with your supplier before committing, since it affects total cost of ownership over the OLT's life, not just day one.
+
+### Questions to ask a supplier before you buy
+
+- What's the real subscriber capacity at the splitter ratio I'm planning to use?
+- Is this standalone or chassis-based, and does that match my growth plan?
+- Are there ongoing licensing or management costs beyond the hardware?
+- What ONU/ONT models is this OLT confirmed compatible with?
+
+### Getting current pricing
+
+For current OLT models and sizing help matched to your subscriber plan, request a quote or WhatsApp the technical desk. Our team can help size the right port count and splitter ratio to your actual rollout, not just sell you the biggest box.
+
+### Frequently asked questions
+
+**How many customers can one OLT port serve?**
+It depends entirely on your splitter ratio, anywhere from 8 to 64+ subscribers per port depending on the ratio chosen.
+
+**Is a standalone or chassis-based OLT better for a small WISP?**
+Standalone is the simpler, more common starting point; chassis-based suits an operator planning clear near-term growth.
+
+**Does the OLT need ongoing licensing fees?**
+This varies by platform. Confirm directly with your supplier before purchase, as it affects total cost over time.
+
+**Can I start with fewer ports and expand later?**
+Yes, particularly with a chassis-based unit designed for modular expansion. Plan this in from the start if growth is likely.
+
+---
+
+## CAT6 vs CAT6A: Which Structured Cabling Standard Fits Your Office?
+
+URL: https://ecanetworks.co.ke/guides/cat6-vs-cat6a-kenya
+
+Topic: Networking Gear & MikroTik | Reading time: 4 min read | Last updated: 2026-09-21
+
+**Short answer:** CAT6 is enough for most Kenyan offices running gigabit networks today, while CAT6A costs more but future-proofs cabling for 10-gigabit runs and longer cable distances. The choice comes down to run length and how long you plan to keep the cabling in the wall.
+
+Cabling is expensive to redo once it's in the wall, which makes this one of the few equipment choices worth thinking a few years ahead on.
+
+### CAT6 vs CAT6A: the actual technical difference
+
+Both support gigabit speeds over standard run lengths. CAT6A adds improved shielding and construction that supports 10-gigabit speeds over the full standard run length, where CAT6 only supports 10-gigabit over a shorter distance before speed drops.
+
+### When CAT6 is genuinely enough
+
+Most small-to-mid office networks running standard gigabit switches and typical run lengths are well served by CAT6. It is the more cost-effective choice when 10-gigabit is not a near-term requirement.
+
+### When CAT6A earns its higher cost
+
+An office planning 10-gigabit backbone links, longer cable runs between floors, or cabling meant to last well beyond the current network refresh cycle is where CAT6A's extra cost pays off. Cabling is expensive to redo once it is in the wall, so future-proofing has real value there.
+
+### Structured cabling standards worth following
+
+Consistent labelling at both ends of every run, a proper patch panel rather than direct wall-to-device runs, and respecting minimum bend radius during installation all matter more to long-term reliability than the CAT6-vs-CAT6A choice itself.
+
+### Common cabling mistakes that cost more to fix later
+
+- Running cable past its rated bend radius, degrading performance invisibly until it's diagnosed
+- Skipping a patch panel to save a small amount upfront, making later changes far more disruptive
+- Not labelling runs, turning simple troubleshooting into a much longer job
+
+### Frequently asked questions
+
+**Can CAT6 and CAT6A be mixed on the same network?**
+Yes. A network's maximum speed is set by its slowest segment, so mixing works, but the CAT6A investment only pays off on the specific runs where it is used.
+
+**How far can CAT6 cable run before signal drops?**
+CAT6 supports gigabit over the standard maximum run length; 10-gigabit speeds drop off over a shorter distance than that. Check current specifications for exact figures at the speed you need.
+
+**Is CAT6A worth it for a home office?**
+Usually not necessary unless you specifically need 10-gigabit speeds or unusually long runs. CAT6 covers most home office needs.
+
+**What tools do I need to terminate structured cabling?**
+A cable stripper, crimping or punch-down tool depending on termination type, and a cable tester to verify each run. Proper tools make a meaningful difference in reliability versus improvised alternatives.
+
+---
+
+## Sizing a PoE budget so cameras do not brown out
+
+URL: https://ecanetworks.co.ke/guides/sizing-poe-budget
+
+Topic: Security, Power & Structured Cabling | Reading time: 3 min read | Last updated: 2026-09-21
+
+**Short answer:** Add the maximum wattage of every powered device, add twenty percent headroom, then choose a switch whose total PoE budget exceeds that figure.
+
+Port count tells you how many devices connect. The PoE budget tells you whether they stay powered when every camera draws at once.
+
+### Use maximum draw
+
+Read the maximum power figure for each camera or access point. Night illuminators, heaters and motor movement can increase consumption above the daytime figure.
+
+- Total every device at maximum draw
+- Add at least twenty percent headroom
+- Check the per port wattage limit
+- Confirm whether devices use 802.3af, 802.3at or 802.3bt
+
+### Plan for the cable run
+
+Long copper runs and poor terminations add loss. Keep permanent links within 90 metres and use solid copper cable where power delivery matters.
+
+### Frequently asked questions
+
+**What's the difference between 802.3af, at and bt?**
+802.3af delivers about 15W per port, 802.3at about 30W and 802.3bt up to 90W. The camera or radio's datasheet tells you which class it needs, and the switch must support that class on every port you use it on.
+
+**Can one switch's total PoE budget be lower than its per-port maximum times port count?**
+Yes, and it usually is. Most switches cannot power every port at maximum simultaneously, which is exactly why the total budget figure matters more than the per-port number.
+
+---
+
+## Why the 90 metre rule decides your cabinet positions
+
+URL: https://ecanetworks.co.ke/guides/90-metre-cabinet-rule
+
+Topic: Security, Power & Structured Cabling | Reading time: 3 min read | Last updated: 2026-09-21
+
+**Short answer:** Horizontal copper runs stop at 90 metres of permanent link, with 10 metres left for patch cords. Cabinet placement follows that limit.
+
+A convenient cupboard is not always a valid network location. Measure the cable path, including vertical rises and bends, before fixing the cabinet.
+
+### Measure the real route
+
+Floor plan distance is shorter than the installed route. Add risers, tray diversions, service loops and the path into the cabinet.
+
+- Keep the permanent link at or below 90 metres
+- Reserve 10 metres for patch cords
+- Place intermediate cabinets where coverage fails
+- Link cabinets with fibre
+
+### Record each outlet
+
+Label and certify every run. When a port fails later, the result sheet turns a site investigation into a direct lookup.
+
+### Frequently asked questions
+
+**What happens if a run measures just over 90 metres?**
+It fails certification even if the link still works on the day. Either move the cabinet, add an intermediate distribution point, or convert that run to fibre.
+
+**Does the 90 metre rule apply to CAT6A as well as CAT6?**
+Yes, the 90 metre permanent link limit is a copper Ethernet standard, not specific to one cable grade. CAT6A changes performance at that distance, not the distance limit itself.
+
+---
+
+## Calculating recorder storage before buying disks
+
+URL: https://ecanetworks.co.ke/guides/calculate-recorder-storage
+
+Topic: Security, Power & Structured Cabling | Reading time: 4 min read | Last updated: 2026-09-21
+
+**Short answer:** Multiply stream bitrate by camera count, recording hours and retention days. Convert the result to terabytes and add margin for motion and system overhead.
+
+Camera count alone cannot size storage. Resolution, frame rate, codec and retention policy all change the answer.
+
+### Set the recording policy
+
+Decide whether cameras record continuously or on motion, and how many days footage must remain available. Use the main stream bitrate, not the low resolution mobile stream.
+
+- Confirm resolution and frame rate
+- Choose H.265 or H.264 assumptions
+- Set recording hours per day
+- Add capacity for overhead and drive replacement
+
+### Leave operating room
+
+Do not size the array to exactly the calculated number. Motion-heavy scenes and firmware reserves consume space, while usable disk capacity is lower than the label suggests.
+
+### Frequently asked questions
+
+**How much does H.265 actually save over H.264?**
+Roughly forty to fifty percent less storage for comparable image quality, which is why most new NVR deployments default to H.265 where the cameras and recorder both support it.
+
+**How many days of retention is normal for a business premises?**
+Thirty days is a common baseline, though the right figure depends on local guidance and how quickly an incident is typically reported and reviewed.
+
+---
+
+## CCTV System Buying Guide: Analogue vs IP, DVR vs NVR
+
+URL: https://ecanetworks.co.ke/guides/cctv-buying-guide-kenya
+
+Topic: Security, Power & Structured Cabling | Reading time: 5 min read | Last updated: 2026-09-21
+
+**Short answer:** The core CCTV decision is analogue vs IP cameras paired with a DVR or NVR recorder. IP/NVR systems cost more upfront but deliver sharper footage and easier remote viewing, while analogue/DVR systems remain a solid, simpler choice for straightforward coverage needs.
+
+Camera and recorder type is the decision that shapes everything else about a CCTV system, so it is worth getting right before quoting cameras.
+
+### Analogue vs IP cameras: what actually differs
+
+Analogue cameras send video over coaxial cable to a DVR, which handles the digital conversion centrally. IP cameras digitise the video themselves and send it over standard network cabling to an NVR. This generally means sharper resolution options and more flexible placement, using existing network infrastructure, at a higher per-camera cost.
+
+### DVR vs NVR: what you're actually paying for
+
+|  | DVR (with analogue cameras) | NVR (with IP cameras) |
+| --- | --- | --- |
+| Cabling | Coaxial | Standard network cable |
+| Typical resolution ceiling | Lower | Higher |
+| Remote viewing | Usually supported, simpler | Usually more capable |
+| Best for | Straightforward coverage, tighter budgets | Higher-resolution needs, network-integrated setups |
+
+### Cabling and labour: the part most quotes underplay
+
+Camera and recorder cost is only part of the job. Cable runs, mounting, and configuration labour make up a meaningful share of any real installation, and this varies enormously by property layout. Get this scoped specifically for your site rather than assuming it from a per-camera number.
+
+### Sizing a system to your property
+
+- 4 cameras: typical for a small home covering key entry points
+- 8 cameras: common for a small business or larger home covering perimeter and interior
+- 16+ cameras: larger commercial properties needing comprehensive coverage
+
+### Questions to ask before you book an installer
+
+- Is this an analogue or IP system, and does that match what I actually need?
+- What's included in the quote: cameras and recorder only, or cabling and labour too?
+- What's the storage capacity and how many days of footage does that give me?
+- Does the system support remote viewing on my phone?
+
+### Getting current pricing
+
+For current camera and system options matched to your property, request a quote or WhatsApp the technical desk.
+
+### Frequently asked questions
+
+**Is IP CCTV worth the extra cost over analogue?**
+It depends on your resolution and flexibility needs. IP systems generally offer sharper footage and easier network integration; analogue remains a solid, simpler choice for straightforward coverage.
+
+**Does CCTV installation labour cost separately from the equipment?**
+Yes, typically. Cabling and mounting labour is usually quoted separately from camera/recorder hardware, and varies by property layout.
+
+**Do I need internet for my CCTV system to work?**
+Local recording works without internet; remote viewing on your phone requires an internet connection at the property.
+
+**How long do CCTV cameras typically last in Kenya's climate?**
+This varies by camera build quality and whether it is rated for outdoor exposure. Check the IP rating, weatherproofing, on any camera intended for outdoor placement.
+
+---
+
+## Best Power Backup Solutions for Routers and Networking Gear During Load Shedding
+
+URL: https://ecanetworks.co.ke/guides/power-backup-for-routers-kenya
+
+Topic: Security, Power & Structured Cabling | Reading time: 5 min read | Last updated: 2026-09-21
+
+**Short answer:** A small UPS can keep a router, ONT and switch running for 8 to 15 minutes on a basic entry-level unit, or considerably longer on a higher-capacity model. Sizing it correctly means matching backup runtime to your actual load, not just buying the biggest box available.
+
+Networking gear is usually the first thing to drop during a power cut, even when the rest of the building stays lit. Here is how to size backup power for it specifically.
+
+### Why networking gear needs backup power, not just lights
+
+A router, ONT or switch that loses power drops your internet connection instantly, even if everything else in the house or office stays lit by an inverter meant for lighting circuits. Networking gear needs its own dedicated backup path.
+
+### Typical UPS pricing in the Kenyan market (2026)
+
+Bands sourced from current Kenyan retail listings (Afrigadget Labs). Confirm current pricing directly with your chosen supplier, as retail prices shift.
+
+| Capacity | Typical price range | Best for |
+| --- | --- | --- |
+| 650VA–1000VA (entry, offline) | KES 12,500–18,500 | A single router/ONT setup |
+| 1100VA–1500VA (small office) | KES 16,500–65,000 | Router + switch + a few devices |
+| 2000VA+ (online double-conversion) | KES 145,000+ | Demanding, continuous-protection environments |
+
+### How to calculate runtime for your setup
+
+Add up the wattage of everything you need to keep running, router, ONT, switch, checking each device's rated power draw, then check the UPS's runtime rating at that load. Entry-level units are commonly rated for roughly 8 to 15 minutes at typical small-network loads: enough to ride out a brief outage, not an extended one.
+
+### Home router vs small office rack
+
+A single home router and ONT can run comfortably off an entry-level UPS. A small office rack with a router, switch and possibly a PoE-powered access point draws more continuously and needs a higher-capacity unit sized to that combined load.
+
+### Maintenance: why backup batteries fail silently
+
+UPS batteries degrade with age and heat exposure, and a failing battery often shows no symptoms until the exact moment you need it during an outage. Test your UPS periodically, most units have a self-test function, rather than assuming it is ready.
+
+### Frequently asked questions
+
+**How long will a small UPS keep my router running?**
+Entry-level units are commonly rated for roughly 8 to 15 minutes at typical small-network loads: enough for brief outages, not extended ones.
+
+**Can one UPS run my router, ONT and Wi-Fi mesh together?**
+Yes, as long as its rated capacity covers the combined wattage of everything connected. Check each device's power draw against the UPS rating.
+
+**How often should backup batteries be replaced?**
+This varies by usage and heat exposure. Many units last two to three or more years before needing replacement; check your specific unit's documentation and test periodically.
+
+**Is solar backup better than a standard UPS for networking gear?**
+For a single router, a UPS is simpler and cheaper; solar backup makes more sense at scale or for off-grid sites. See our solar vs UPS comparison for the full breakdown.
+
+---
+
+## Solar Power Backup vs UPS for Networking Equipment: Which Is Better in Kenya?
+
+URL: https://ecanetworks.co.ke/guides/solar-vs-ups-networking-kenya
+
+Topic: Security, Power & Structured Cabling | Reading time: 5 min read | Last updated: 2026-09-21
+
+**Short answer:** A standard UPS is cheaper upfront and simpler for a home or office router, while solar backup pays off at remote or off-grid sites, like WISP towers, where grid power is unreliable or absent.
+
+The right answer depends less on which technology is better and more on how unreliable your site's grid power actually is.
+
+### Cost comparison: UPS vs solar backup
+
+UPS bands from Afrigadget Labs; solar bands from Solar Company Kenya, both third-party market sources. Confirm current pricing with your chosen supplier.
+
+| System | Typical starting cost (Kenya, 2026) | Best for |
+| --- | --- | --- |
+| Entry UPS (650–1000VA) | KES 12,500–18,500 | Single router/ONT, brief outages |
+| Small office UPS (1100–1500VA) | KES 16,500–65,000 | Router + switch, office setups |
+| Small solar backup (1kW) | From approximately KES 120,000 | Lights, router, a few sockets, grid-connected sites with frequent outages |
+| Larger solar backup (3kW+) | From approximately KES 350,000 | Off-grid or remote sites needing sustained power |
+
+### Where solar actually pays off
+
+At a grid-connected home or office with brief, occasional outages, a UPS covers the need at a fraction of solar's upfront cost. At a remote WISP tower site with no reliable grid connection, or frequent extended outages, solar's ongoing running cost, essentially free once installed aside from maintenance, starts to outweigh its higher upfront price over a couple of years.
+
+### When a simple UPS is still the right call
+
+If your outages are short and infrequent, and your site has reliable grid power most of the time, a UPS remains the simpler, cheaper, lower-maintenance choice. Solar is solving a problem you may not have.
+
+### Sizing solar for a remote tower site
+
+A remote site's solar backup needs to be sized to the tower's actual continuous load, router, backhaul radio, any switches, plus enough battery capacity to bridge overnight or extended cloudy-day gaps. This is a site-specific calculation, not a one-size answer.
+
+### Frequently asked questions
+
+**Is solar backup overkill for a single home router?**
+Generally yes. A UPS covers that need at a much lower upfront cost; solar makes more sense at larger scale or off-grid.
+
+**How many hours of backup does a small solar setup provide?**
+This depends on battery capacity and your actual load. A 1kW system is typically sized for lights, a router and a few sockets, not extended heavy use.
+
+**Do WISPs typically use solar at tower sites in Kenya?**
+Solar is a common choice for remote or off-grid tower sites specifically because grid reliability cannot be assumed there.
+
+**What's the payback period for solar vs UPS at a remote site?**
+This depends on how frequent and how long your outages are. The more unreliable the grid at your site, the faster solar's running-cost advantage offsets its higher upfront price.
+
+---
+
+## PABX System Buying Guide: Choosing the Right Setup for Your Office
+
+URL: https://ecanetworks.co.ke/guides/pabx-buying-guide-kenya
+
+Topic: Security, Power & Structured Cabling | Reading time: 5 min read | Last updated: 2026-09-21
+
+**Short answer:** Choosing a PABX system for a Kenyan office comes down to two decisions: analogue or IP, and how many extensions you actually need. Most small offices are well served by a modest IP setup that scales more easily than legacy analogue systems as the team grows.
+
+The extension count you plan for today rarely stays the number you need in two years, which is why the scaling question matters as much as the analogue-vs-IP one.
+
+### What is a PABX system and does your business need one?
+
+A PABX (Private Automatic Branch Exchange) manages internal call routing, extensions and shared lines for an office. Worth considering once you have enough staff that separate mobile lines per person become unwieldy or costly to manage.
+
+### Analogue vs IP PABX
+
+Analogue PABX systems use traditional phone lines and are simpler but less flexible. IP PABX systems run over the office network, see our CAT6 vs CAT6A cabling guide and MikroTik router setup guide for the network foundation this depends on, and generally offer easier scaling, remote extensions, and more modern features.
+
+### Sizing by extension count
+
+- 4 to 8 extensions: typical for a small office or branch
+- 10 to 20 extensions: growing team, often the point where IP's easier scaling starts to matter more
+- 20+ extensions: larger offices, where IP PABX's flexibility becomes the clearer choice
+
+### What installation actually involves
+
+Beyond the PABX unit itself, installation involves handset setup per extension, network configuration for IP systems, and testing call routing and shared lines. This is more involved than plugging in a single device, and worth scoping properly rather than assuming a quick job.
+
+### Why Kenyan SMEs switch from mobile-only to PABX
+
+The common trigger is cost and coordination. Managing calls across many separate mobile lines gets expensive and hard to route professionally, no shared reception line, no internal transfers, once a team passes a certain size.
+
+### Getting current pricing
+
+For current PABX and IP phone options sized to your extension count, request a quote or WhatsApp the technical desk.
+
+### Frequently asked questions
+
+**How many extensions does a small business typically need?**
+Most small offices start around 4 to 8 extensions; this scales with headcount and how many staff need a direct line.
+
+**Can a PABX system work over existing office internet?**
+IP PABX systems run over your network connection, yes, provided the network is properly configured to handle voice traffic reliably.
+
+**What's the difference between PABX and a regular office phone line?**
+A PABX manages multiple extensions and internal routing behind shared lines; a regular phone line is a single, unmanaged connection with no internal call handling.
+
+**Do IP phones need special cabling?**
+They run over standard network cabling, the same CAT6 infrastructure as your data network, rather than traditional phone wiring.
+
+---
+
+## Starlink Kenya Price 2026: Kit Cost, Monthly Plans and Is It Worth It for Businesses?
+
+URL: https://ecanetworks.co.ke/guides/starlink-kenya-price-2026
+
+Topic: Starlink & Satellite Connectivity | Reading time: 6 min read | Last updated: 2026-09-21
+
+**Short answer:** Starlink in Kenya requires an upfront hardware kit plus a monthly subscription, with pricing tiers by use case. Residential, Roam and Business plans differ mainly in priority bandwidth, data allowances and permitted commercial use, not just price.
+
+The plan you pick matters more than the headline speed number. Here is what actually changes between tiers, plus a 2026 regulatory shift worth knowing about before committing long-term.
+
+### Plan tiers: what actually changes between them
+
+For current kit and plan pricing, check Starlink's official Kenya pricing directly. Pricing and availability shift, and Starlink sets these numbers, not us.
+
+- Residential: the standard home/office plan, priced for individual premises use, generally not intended for commercial resale or network-sharing
+- Roam: built for mobility (vehicles, temporary sites), typically at a data or priority cost trade-off versus a fixed Residential connection
+- Business/Priority: higher cost, but designed for the commercial, higher-uptime use case that a WISP or business genuinely needs
+
+### 2026's regulatory shift: why this matters for "is it worth it"
+
+Kenya restructured its satellite licensing in 2026. Operators transmitting telecommunications signals into Kenya via satellite infrastructure now need an International Gateway Systems and Services (IGSS) licence, costing KES 15 million for a 15-year term or KES 45 million for a 25-year term, plus an annual fee of 0.4% of turnover with a KES 4 million minimum. A separate Landing Rights Authorisation (LRA) covers any company transmitting signals into Kenya via satellite or submarine cable, at $25,000 for a 15-year licence plus a $500 application fee, and depending on the services offered, an operator may need both.
+
+This applies at the operator level, SpaceX and other satellite providers, not directly to individual subscribers. But it replaces a flat licensing regime that cost roughly KES 1.6 million, a sharp increase that is a real cost pressure worth watching if you are weighing Starlink for a long-term business commitment in Kenya.
+
+### Realistic speeds in Kenya: Nairobi vs rural sites
+
+Speed and latency depend on satellite coverage density and local network congestion, both of which vary by area and time of day. Check current published performance figures for your specific location rather than assuming a single national number.
+
+### Is it worth it compared to fibre or wireless?
+
+Starlink's advantage is reach, it works where fibre and terrestrial wireless cannot. Where fibre is already available, it typically wins on cost-per-month and consistency.
+
+### Frequently asked questions
+
+**Does Starlink work reliably during Kenya's rainy season?**
+Heavy rain can cause brief signal degradation (rain fade) on any satellite connection. Check current published reliability data for realistic expectations in your area.
+
+**Can Starlink replace fibre for a small office?**
+It can, particularly where fibre is not available, but confirm current Business plan terms and pricing directly with Starlink for a commercial use case.
+
+**Is there a contract, or can I cancel anytime?**
+Terms vary by plan. Check Starlink's current official terms before committing.
+
+**Does Starlink need a clear view of the sky to work?**
+Yes. Obstructions such as trees and buildings directly affect performance, a genuine installation consideration, not a minor detail.
+
+Sources: [Tech-ish Kenya: satellite licensing fees explained](https://tech-ish.com/2026/04/13/kenya-satellite-licensing-fees-igss-2026/), [Communications Authority of Kenya](https://www.ca.go.ke)
+
+---
+
+## Starlink vs Fiber Internet in Kenya: Which Is Better for Your Business in 2026?
+
+URL: https://ecanetworks.co.ke/guides/starlink-vs-fiber-kenya
+
+Topic: Starlink & Satellite Connectivity | Reading time: 5 min read | Last updated: 2026-09-21
+
+**Short answer:** Fibre generally beats Starlink on cost-per-month and consistency once it's available at your location, while Starlink wins where fibre can't reach yet. The real decision usually comes down to location, not which technology is "better."
+
+Both technologies do the job well. The honest comparison is about what reaches your address, not a universal winner.
+
+### Speed and latency: what the numbers mean day to day
+
+Fibre offers consistently low latency, well suited to video calls and real-time applications. Satellite connections, including Starlink, carry inherently higher latency than fibre due to the physics of the signal path, noticeable on latency-sensitive tasks even when raw download speed looks comparable.
+
+### Reliability in Kenyan weather and conditions
+
+Fibre's main vulnerability is physical, cable cuts from construction or road work. Starlink's main vulnerability is environmental, signal obstruction and rain fade. Neither is immune to disruption; they fail differently.
+
+### Installation time: days vs weeks
+
+Starlink's self-install kit can typically be up and running within a day of arrival, once you have line of sight. Fibre installation depends on whether infrastructure already reaches your building, if it does, it can be quick; if new fibre has to be run, it takes considerably longer.
+
+### When Starlink is clearly the right call
+
+- Your location has no fibre and no reliable terrestrial wireless option
+- You need connectivity fast, before fibre infrastructure could realistically reach you
+- You are covering a remote or temporary site
+
+### When fibre still wins, even if it takes longer to install
+
+- Fibre is already reachable at your address
+- You need the lowest possible latency for real-time applications
+- You are planning for a fixed, long-term site where the upfront installation wait is a one-time cost against years of lower running cost
+
+### Frequently asked questions
+
+**Can I use Starlink as a backup if my fibre goes down?**
+Yes, this is a common failover setup. Confirm your specific Starlink plan supports this use case.
+
+**Is Starlink faster than fibre in rural Kenya?**
+Where no fibre exists, Starlink is simply the available option, the comparison only matters where both exist.
+
+**Does weather affect Starlink more than fibre?**
+Differently, not necessarily more. Starlink faces rain fade and obstruction issues; fibre faces physical cable damage from construction and road work.
+
+**Which is cheaper long-term for a business?**
+Where fibre is available, it is typically the lower ongoing cost. Check current pricing for both directly since this shifts over time.
+
+---
+
+## How to Set Up Starlink for Your ISP or Resale Business in Kenya
+
+URL: https://ecanetworks.co.ke/guides/starlink-for-isp-business-kenya
+
+Topic: Starlink & Satellite Connectivity | Reading time: 6 min read | Last updated: 2026-09-21
+
+**Short answer:** Whether you can commercially resell a Starlink connection comes down to which plan tier you are on, not a general "is it legal" question. Starlink's Residential plan is generally not intended for commercial resale or network-sharing, while its Business-tier plans are built specifically for that use case.
+
+Confirm current terms directly with Starlink before building a business around either use case. What follows is the framework, not a substitute for that check.
+
+### The plan-tier distinction, not a legal grey area
+
+This is the actual framework to work from: Starlink sets permitted-use terms per plan tier globally, and Kenya is no exception. Running a commercial WISP operation on a Residential-tier connection risks violating Starlink's own terms of service, separate from any Kenyan telecoms licensing question. A Business-tier plan is the correct starting point for anyone building a service around a Starlink connection.
+
+### Starlink as backhaul vs Starlink as a resale product
+
+- As backhaul: you use a Starlink connection to reach your own network's upstream, then distribute your own service over your own equipment to your own customers, a common pattern for reaching sites your existing infrastructure can't
+- As a resale product: you are effectively selling Starlink's connectivity itself, this is the scenario where Starlink's own reseller/retailer terms matter most, and where an official channel, Kenya has had an authorised reseller since at least 2023, may be the correct route rather than an informal resale arrangement
+
+### 2026's regulatory backdrop
+
+Kenya's 2026 telecoms restructuring introduced steep new licensing fees for satellite operators: an International Gateway Systems and Services (IGSS) licence at KES 15 million to KES 45 million depending on term length, plus a Landing Rights Authorisation (LRA) at $25,000 for companies transmitting into Kenya via satellite or submarine cable. This applies at the operator level, but it signals a tightening regulatory environment around satellite connectivity generally, a reasonable prompt to double-check your compliance position directly with CAK and Starlink rather than assume last year's arrangement still holds.
+
+### What to check before you commit
+
+- Which Starlink plan tier you are actually on, and whether it permits your intended use
+- Current CAK licensing requirements for your specific setup, this may differ from standard ASP/NFP requirements given the 2026 changes to satellite regulation
+- Whether Starlink's current authorised reseller/retailer arrangement in Kenya is the correct channel for your plan
+
+### Equipment you'll still need alongside Starlink
+
+A Starlink connection replaces your backhaul link, not your entire network. You still need a core router, client distribution equipment and backup power, exactly as covered in our WISP equipment list.
+
+### Frequently asked questions
+
+**Can I legally resell Starlink internet in Kenya?**
+This depends on your Starlink plan tier and current authorised reseller arrangements. Residential plans generally are not intended for commercial resale; confirm current terms directly with Starlink before building a business on it.
+
+**Is Starlink reliable enough as primary WISP backhaul?**
+It can be, particularly on a Business-tier plan. Weigh this against fibre or microwave backhaul options where those are available.
+
+**Do I need a business account to use Starlink commercially?**
+Generally yes. Confirm current plan requirements directly with Starlink, as terms and tiers are set by them, not by resellers.
+
+**Can Starlink work as an automatic failover for fibre?**
+Yes, this is a common and generally well-supported use case. Confirm your specific plan supports it.
+
+Sources: [Tech-ish Kenya: satellite licensing fees explained](https://tech-ish.com/2026/04/13/kenya-satellite-licensing-fees-igss-2026/), [Communications Authority of Kenya](https://www.ca.go.ke)
+
+---
+
+## Fiber vs Wireless Internet in Kenya: Choosing the Right Connection for Your Business
+
+URL: https://ecanetworks.co.ke/guides/fiber-vs-wireless-internet-kenya
+
+Topic: Starlink & Satellite Connectivity | Reading time: 5 min read | Last updated: 2026-09-21
+
+**Short answer:** The right internet connection in Kenya depends less on which technology is fastest on paper and more on what is actually available at your address: fibre where it reaches, terrestrial wireless as a fast-to-install middle ground, and satellite where nothing else reaches yet.
+
+Three technologies, three different failure modes, and one decision that mostly comes down to what actually serves your address today.
+
+### The three real options
+
+- Fibre: highest consistency and lowest latency, where infrastructure already exists
+- Terrestrial wireless: faster to deploy than new fibre, dependent on line of sight to a tower or access point
+- Satellite (Starlink): works almost anywhere with sky visibility, at the cost of higher latency than fibre
+
+### Installation speed compared
+
+Satellite is typically fastest to get running, self-install, no infrastructure dependency. Terrestrial wireless comes next, depending on line-of-sight availability to an existing tower. New fibre construction takes the longest where it does not already reach.
+
+### Reliability factors specific to Kenya
+
+Power reliability affects all three equally, regardless of which connection type you choose backup power for your networking gear matters just as much.
+
+- Fibre: vulnerable to construction and road-work cable cuts
+- Terrestrial wireless: vulnerable to line-of-sight obstruction and severe weather
+- Satellite: vulnerable to rain fade and sky obstruction
+
+### A simple decision checklist by location type
+
+| Your situation | Best starting point |
+| --- | --- |
+| Fibre already reaches your building | Fibre, almost always |
+| No fibre, but line of sight to a wireless tower | Terrestrial wireless |
+| No fibre, no line-of-sight option, or a remote/temporary site | Satellite |
+| Mission-critical uptime needs | Consider two connection types as primary plus failover |
+
+### How Eca Networks helps you match equipment to the right connection
+
+Whichever connection type fits your location, the equipment behind it, routers, cabling, backup power, needs to be sized correctly to work reliably together. Request a quote scoped to your specific connection type and site.
+
+### Frequently asked questions
+
+**Is wireless internet as reliable as fibre in Kenya?**
+It depends on line-of-sight stability and weather exposure at your specific site. Fibre is generally more consistent where it is available.
+
+**What's the fastest connection type to get installed?**
+Satellite, typically, since it does not depend on existing infrastructure reaching your site.
+
+**Can I combine two connection types for redundancy?**
+Yes. A primary connection with a second type as automatic failover is a common and sensible setup for mission-critical needs.
+
+**How do I know if fibre is available at my location?**
+Check directly with fibre ISPs serving your area. Availability varies block by block, especially in developing parts of Nairobi and other towns.

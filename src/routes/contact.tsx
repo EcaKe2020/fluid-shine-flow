@@ -7,7 +7,6 @@ import { toast } from "sonner";
 import {
   Eyebrow,
   Heading,
-  Jsonld,
   Lead,
   Reveal,
   Section,
@@ -15,6 +14,7 @@ import {
   WhatsAppButton,
   Content,
 } from "@/components/site/primitives";
+import { PageSchema } from "@/components/site/PageSchema";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -115,23 +115,7 @@ function Contact() {
 
   return (
     <>
-      <Jsonld
-        data={{
-          "@context": "https://schema.org",
-          "@type": "LocalBusiness",
-          name: COMPANY.name,
-          telephone: COMPANY.phone,
-          email: COMPANY.email,
-          address: LOCATIONS.map((l) => ({
-            "@type": "PostalAddress",
-            streetAddress: l.address,
-            addressLocality: l.city,
-            addressCountry: "KE",
-          })),
-          openingHours: "Mo-Fr 08:00-17:00",
-          areaServed: "Kenya",
-        }}
-      />
+      <PageSchema name="Contact ECA Networks" path="/contact" type="ContactPage" description="Reach the ECA Networks technical desk at Gaberone Plaza Nairobi or Veecam House Eldoret. Send a request for quotation and get pricing, stock status and specification advice." />
 
       <Section className="pt-28 sm:pt-32">
         <Content>

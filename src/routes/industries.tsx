@@ -7,6 +7,7 @@ import {
   Section,
   Content,
 } from "@/components/site/primitives";
+import { PageSchema } from "@/components/site/PageSchema";
 
 export const Route = createFileRoute("/industries")({
   head: () => ({
@@ -125,6 +126,7 @@ const DEEP = [
 function Industries() {
   return (
     <>
+      <PageSchema name="Industries we serve" path="/industries" type="CollectionPage" description="How ECA Networks supplies internet providers, contractors, integrators, schools, county government projects, data centres and property developers across Kenya." />
       {/* High-End Editorial Hero Layout */}
       <Section className="pt-20 sm:pt-32 pb-16 border-b border-border/80">
         <Content>

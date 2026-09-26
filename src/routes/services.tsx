@@ -14,6 +14,7 @@ import {
   ShopButton,
   WhatsAppButton,
 } from "@/components/site/primitives";
+import { PageSchema } from "@/components/site/PageSchema";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -93,6 +94,7 @@ const FAQS = [
 function Services() {
   return (
     <>
+      <PageSchema name="What we do" path="/services" type="WebPage" description="Specification review, bill of materials checking, equipment configuration guidance, warranty handling and technical training from the ECA Networks desk in Nairobi." />
       <Section className="pt-10 sm:pt-16">
         <div className="rise">
           <Eyebrow>Services and support</Eyebrow>

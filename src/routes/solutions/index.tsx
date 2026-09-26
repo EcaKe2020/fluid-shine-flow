@@ -26,6 +26,7 @@ import {
   CardContentWrapper,
   CtaBanner,
 } from "@/components/site/primitives";
+import { PageSchema } from "@/components/site/PageSchema";
 
 export const Route = createFileRoute("/solutions/")({
   head: () => ({
@@ -76,6 +77,7 @@ const PAGE_FAQS = [
 function SolutionsHub() {
   return (
     <>
+      <PageSchema name="Solutions" path="/solutions" type="CollectionPage" description="Four supply lines from ECA Networks: fibre optic and ADSS, structured cabling, networking and ISP equipment, plus CCTV, security and PABX communications." />
       {/* 1. HERO SECTION - TTI Fiber Industrial Aesthetic */}
       <Section className="relative overflow-hidden border-b border-border/40 pt-10 pb-12 sm:pt-16 sm:pb-16">
 

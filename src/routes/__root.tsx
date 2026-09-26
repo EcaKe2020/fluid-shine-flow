@@ -10,6 +10,8 @@ import {
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import ogImage from "../assets/counter.jpg";
+import { absUrl, ROBOTS_META } from "../lib/seo";
 import { Header } from "../components/site/Header";
 import { Footer } from "../components/site/Footer";
 import { FloatingActions } from "../components/site/FloatingActions";
@@ -86,8 +88,21 @@ export const Route = createRootRoute({
           "ECA Networks supplies fibre optic cable, structured cabling, MikroTik and PoE networking, CCTV and PABX equipment from Nairobi to all 47 counties in Kenya.",
       },
       { name: "author", content: "ECA Networks Ltd" },
+      { name: "robots", content: ROBOTS_META },
+      { name: "googlebot", content: ROBOTS_META },
+      { name: "bingbot", content: ROBOTS_META },
+      { name: "theme-color", content: "#e2e8f0" },
+      { name: "format-detection", content: "telephone=yes" },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "ECA Networks" },
+      { property: "og:locale", content: "en_KE" },
+      { property: "og:image", content: absUrl(ogImage) },
+      {
+        property: "og:image:alt",
+        content: "ECA Networks trade counter in Nairobi with fibre reels and switches on the shelf",
+      },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: absUrl(ogImage) },
     ],
     links: [
       {
@@ -95,6 +110,19 @@ export const Route = createRootRoute({
         href: appCss,
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "sitemap", type: "application/xml", href: "/sitemap.xml" },
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: "ECA Networks guides",
+        href: "/rss.xml",
+      },
+      {
+        rel: "alternate",
+        type: "text/markdown",
+        title: "ECA Networks, summary for AI assistants",
+        href: "/llms.txt",
+      },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -111,7 +139,7 @@ export const Route = createRootRoute({
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-KE">
       <head>
         <HeadContent />
       </head>

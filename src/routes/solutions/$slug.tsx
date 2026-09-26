@@ -8,7 +8,6 @@ import {
   CtaBand,
   Eyebrow,
   Heading,
-  Jsonld,
   Lead,
   Panel,
   QuoteButton,
@@ -20,6 +19,8 @@ import {
   CardContentWrapper,
 } from "@/components/site/primitives";
 import clsx from "clsx";
+import { PageSchema } from "@/components/site/PageSchema";
+import { ORG_ID } from "@/lib/seo";
 
 type Detail = {
   image: string;
@@ -255,15 +256,24 @@ function SolutionPage() {
 
   return (
     <>
-      <Jsonld
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Service",
-          serviceType: solution.title,
-          provider: { "@type": "Organization", name: "ECA Networks Ltd" },
-          areaServed: { "@type": "Country", name: "Kenya" },
-          description: detail.answer,
-        }}
+      <PageSchema
+        name={solution.title}
+        path={`/solutions/${solution.slug}`}
+        description={detail.answer}
+        crumbs={[{ name: "Solutions", path: "/solutions" }]}
+        extra={[
+          {
+            "@type": "Service",
+            "@id": `${SITE_URL}/solutions/${solution.slug}#service`,
+            serviceType: solution.title,
+            name: solution.title,
+            url: `${SITE_URL}/solutions/${solution.slug}`,
+            provider: { "@id": ORG_ID },
+            areaServed: { "@type": "Country", name: "Kenya" },
+            description: detail.answer,
+            audience: { "@type": "Audience", audienceType: "ISPs, contractors, integrators and institutions" },
+          },
+        ]}
       />
 
       <Section className="pt-16 sm:pt-24 content-left">

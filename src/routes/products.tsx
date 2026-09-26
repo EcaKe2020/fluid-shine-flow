@@ -16,6 +16,8 @@ import {
   Content,
   CardContentWrapper,
 } from "@/components/site/primitives";
+import { PageSchema } from "@/components/site/PageSchema";
+import { PRODUCT_ROWS } from "@/lib/products";
 
 export const Route = createFileRoute("/products")({
   head: () => ({
@@ -89,6 +91,25 @@ const PRODUCT_HIGHLIGHTS = [
 function ProductsPage() {
   return (
     <>
+      <PageSchema name="Product catalogue" path="/products" type="CollectionPage" description="Browse our complete product catalogue of networking equipment and cabling products. Download the catalogue or request a quotation."
+        extra={[
+          {
+            "@type": "ItemList",
+            name: "ECA Networks product catalogue",
+            numberOfItems: PRODUCT_ROWS.length,
+            itemListElement: PRODUCT_ROWS.map((row, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              item: {
+                "@type": "Product",
+                name: row.name,
+                sku: row.sku,
+                category: row.category,
+              },
+            })),
+          },
+        ]}
+      />
       {/* Hero Section */}
       <Section className="pt-16 sm:pt-24">
         <Content>

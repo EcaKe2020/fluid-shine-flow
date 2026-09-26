@@ -6,13 +6,13 @@ import {
   CtaBand,
   Eyebrow,
   Heading,
-  Jsonld,
   Lead,
   Panel,
   Reveal,
   Section,
   Content,
 } from "@/components/site/primitives";
+import { PageSchema } from "@/components/site/PageSchema";
 
 const ELDORET = LOCATIONS.find((l) => l.city === "Eldoret")!;
 
@@ -60,23 +60,11 @@ const FAQS = [
 function EldoretLocation() {
   return (
     <>
-      <Jsonld
-        data={{
-          "@context": "https://schema.org",
-          "@type": "LocalBusiness",
-          name: `${COMPANY.short} Eldoret`,
-          url: `${SITE_URL}/locations/eldoret`,
-          telephone: ELDORET.phone,
-          email: COMPANY.email,
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: ELDORET.address,
-            addressLocality: "Eldoret",
-            addressCountry: "KE",
-          },
-          openingHours: "Mo-Fr 08:00-17:00",
-          hasMap: ELDORET.maps,
-        }}
+      <PageSchema
+        name="Eldoret counter"
+        path="/locations/eldoret"
+        aboutId={`${SITE_URL}/#eldoret`}
+        description="Eldoret counter of ECA Networks: address, opening hours, phone and stock for fibre, networking, CCTV and power equipment."
       />
 
       <Section className="pt-20 sm:pt-32">

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ECA Networks Guides</title>
+    <link>https://ecanetworks.co.ke/guides</link>
+    <atom:link href="https://ecanetworks.co.ke/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Answer-first fibre, networking, ISP business, security and Starlink guides for Kenya from the ECA Networks technical desk.</description>
+    <language>en-ke</language>
+    <lastBuildDate>Mon, 21 Sep 2026 05:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How to Start an ISP in Kenya: CAK Licence Types, Costs and Requirements (2026)</title>
+      <link>https://ecanetworks.co.ke/guides/how-to-start-an-isp-in-kenya</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/how-to-start-an-isp-in-kenya</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>ISP &amp; WISP Business</category>
+      <description>To start an ISP in Kenya you need a Communications Authority of Kenya (CAK) licence, either an ASP licence to sell internet access or an NFP licence if you are also building your own infrastructure, plus core network equipment and enough working capital to run for three to six months before you break even.</description>
+    </item>
+    <item>
+      <title>Network Facilities Provider (NFP) Licence in Kenya: Tier 1, 2 and 3 Fees Explained (2026)</title>
+      <link>https://ecanetworks.co.ke/guides/nfp-license-kenya-tiers-explained</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/nfp-license-kenya-tiers-explained</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>ISP &amp; WISP Business</category>
+      <description>Kenya's Network Facilities Provider (NFP) licence is split into three tiers by geographic coverage, and the fees rise sharply at each level. A Tier 3 (single-county) licence costs a fraction of Tier 1 (national), which is exactly why most new WISPs should not apply for national coverage on day one.</description>
+    </item>
+    <item>
+      <title>WISP Equipment List: What You Need to Launch a Wireless ISP in Kenya</title>
+      <link>https://ecanetworks.co.ke/guides/wisp-equipment-list-kenya</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/wisp-equipment-list-kenya</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>ISP &amp; WISP Business</category>
+      <description>A minimum WISP setup in Kenya needs a tower or elevated mounting point, a backhaul link to your upstream provider, a sector antenna for client distribution, a core router, and backup power. Everything else is scale, not a starting requirement.</description>
+    </item>
+    <item>
+      <title>How Much Does It Cost to Start an Internet Business in Kenya? (2026 Budget Framework)</title>
+      <link>https://ecanetworks.co.ke/guides/cost-to-start-internet-business-kenya</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/cost-to-start-internet-business-kenya</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>ISP &amp; WISP Business</category>
+      <description>Starting a small ISP or WISP in Kenya needs budget across four categories: CAK licensing, core network equipment, backhaul and bandwidth commitments, and three to six months of working capital. Founders consistently underestimate the last one, not the first three.</description>
+    </item>
+    <item>
+      <title>Choosing an ADSS span rating without guessing</title>
+      <link>https://ecanetworks.co.ke/guides/choosing-adss-span-rating</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/choosing-adss-span-rating</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>FTTH &amp; Fibre Optics</category>
+      <description>Measure the longest pole to pole distance on the route, then specify the next rating above it. A 100 metre span cable on a 120 metre gap is the wrong cable for that section.</description>
+    </item>
+    <item>
+      <title>Single mode or multimode for a campus backbone</title>
+      <link>https://ecanetworks.co.ke/guides/single-mode-or-multimode</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/single-mode-or-multimode</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>FTTH &amp; Fibre Optics</category>
+      <description>Use single mode for links leaving a building or likely to be upgraded. Keep multimode for short, fixed internal links where compatible optics already exist.</description>
+    </item>
+    <item>
+      <title>Consumables that stall installations</title>
+      <link>https://ecanetworks.co.ke/guides/consumables-that-stall-installations</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/consumables-that-stall-installations</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>FTTH &amp; Fibre Optics</category>
+      <description>Order sleeves, cleaning materials, labels, ties, patch cords and spare connectors with the main hardware. Each item is cheap, and each can stop a crew.</description>
+    </item>
+    <item>
+      <title>Fiber Optic Cable Buying Guide: ADSS vs Duct, Single-Mode vs Multimode</title>
+      <link>https://ecanetworks.co.ke/guides/fiber-optic-cable-buying-guide</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/fiber-optic-cable-buying-guide</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>FTTH &amp; Fibre Optics</category>
+      <description>The right fibre cable for a Kenyan install comes down to two decisions made before you order anything: ADSS or duct construction, and single-mode or multimode core. Get either wrong and you'll be re-pulling cable, not just re-terminating it.</description>
+    </item>
+    <item>
+      <title>How FTTH Works in Kenya: A Plain-English Guide to Fibre-to-the-Home</title>
+      <link>https://ecanetworks.co.ke/guides/how-ftth-works-kenya</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/how-ftth-works-kenya</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>FTTH &amp; Fibre Optics</category>
+      <description>FTTH (Fibre-to-the-Home) in Kenya works by running fibre cable from an ISP's OLT (Optical Line Terminal) through a splitter network to an ONT box installed at the customer's premises, which converts light signals into a usable internet connection.</description>
+    </item>
+    <item>
+      <title>Fusion Splicer Buying Guide: Core Alignment vs Fixed V-Groove</title>
+      <link>https://ecanetworks.co.ke/guides/fusion-splicer-buying-guide</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/fusion-splicer-buying-guide</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>FTTH &amp; Fibre Optics</category>
+      <description>The choice between a core-alignment and a fixed V-groove fusion splicer comes down to splice volume and precision requirements, not just upfront cost. A machine that is false economy for a daily-use ISP technician can be exactly right for an installer who splices occasionally.</description>
+    </item>
+    <item>
+      <title>GPON vs GEPON: Which Fibre Network Technology Should Kenyan ISPs Choose in 2026?</title>
+      <link>https://ecanetworks.co.ke/guides/gpon-vs-gepon-kenya</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/gpon-vs-gepon-kenya</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>FTTH &amp; Fibre Optics</category>
+      <description>GPON generally suits Kenyan ISPs planning to scale, thanks to a wider vendor ecosystem and better bandwidth management, while GEPON can be a lower-cost entry point for a small, tightly-controlled network.</description>
+    </item>
+    <item>
+      <title>MikroTik Router Configuration for Small Business: Step-by-Step Setup Guide (2026)</title>
+      <link>https://ecanetworks.co.ke/guides/mikrotik-router-setup-guide</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/mikrotik-router-setup-guide</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>Networking Gear &amp; MikroTik</category>
+      <description>Setting up a MikroTik router for a small office takes five core steps: connect and reset to defaults, configure the WAN connection, set up LAN and Wi-Fi, secure the admin login, then apply basic firewall rules.</description>
+    </item>
+    <item>
+      <title>Best Router for 50+ Users in a Kenyan Office: MikroTik hAP vs CCR Compared</title>
+      <link>https://ecanetworks.co.ke/guides/best-router-for-50-users-kenya</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/best-router-for-50-users-kenya</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>Networking Gear &amp; MikroTik</category>
+      <description>For 50+ concurrent users, a home-grade router will bottleneck. Kenyan offices at this size typically need a MikroTik CCR-series router or an hAP paired with a managed switch, sized by concurrent connections rather than headline speed.</description>
+    </item>
+    <item>
+      <title>GPON OLT Buying Guide: Sizing Ports to Subscriber Capacity</title>
+      <link>https://ecanetworks.co.ke/guides/gpon-olt-buying-guide</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/gpon-olt-buying-guide</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>Networking Gear &amp; MikroTik</category>
+      <description>An 8-port GPON OLT can typically serve several hundred to over a thousand subscribers depending on your splitter ratio, making it the standard entry point for a WISP scaling past a handful of pilot customers.</description>
+    </item>
+    <item>
+      <title>CAT6 vs CAT6A: Which Structured Cabling Standard Fits Your Office?</title>
+      <link>https://ecanetworks.co.ke/guides/cat6-vs-cat6a-kenya</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/cat6-vs-cat6a-kenya</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>Networking Gear &amp; MikroTik</category>
+      <description>CAT6 is enough for most Kenyan offices running gigabit networks today, while CAT6A costs more but future-proofs cabling for 10-gigabit runs and longer cable distances. The choice comes down to run length and how long you plan to keep the cabling in the wall.</description>
+    </item>
+    <item>
+      <title>Sizing a PoE budget so cameras do not brown out</title>
+      <link>https://ecanetworks.co.ke/guides/sizing-poe-budget</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/sizing-poe-budget</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>Security, Power &amp; Structured Cabling</category>
+      <description>Add the maximum wattage of every powered device, add twenty percent headroom, then choose a switch whose total PoE budget exceeds that figure.</description>
+    </item>
+    <item>
+      <title>Why the 90 metre rule decides your cabinet positions</title>
+      <link>https://ecanetworks.co.ke/guides/90-metre-cabinet-rule</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/90-metre-cabinet-rule</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>Security, Power &amp; Structured Cabling</category>
+      <description>Horizontal copper runs stop at 90 metres of permanent link, with 10 metres left for patch cords. Cabinet placement follows that limit.</description>
+    </item>
+    <item>
+      <title>Calculating recorder storage before buying disks</title>
+      <link>https://ecanetworks.co.ke/guides/calculate-recorder-storage</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/calculate-recorder-storage</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>Security, Power &amp; Structured Cabling</category>
+      <description>Multiply stream bitrate by camera count, recording hours and retention days. Convert the result to terabytes and add margin for motion and system overhead.</description>
+    </item>
+    <item>
+      <title>CCTV System Buying Guide: Analogue vs IP, DVR vs NVR</title>
+      <link>https://ecanetworks.co.ke/guides/cctv-buying-guide-kenya</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/cctv-buying-guide-kenya</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>Security, Power &amp; Structured Cabling</category>
+      <description>The core CCTV decision is analogue vs IP cameras paired with a DVR or NVR recorder. IP/NVR systems cost more upfront but deliver sharper footage and easier remote viewing, while analogue/DVR systems remain a solid, simpler choice for straightforward coverage needs.</description>
+    </item>
+    <item>
+      <title>Best Power Backup Solutions for Routers and Networking Gear During Load Shedding</title>
+      <link>https://ecanetworks.co.ke/guides/power-backup-for-routers-kenya</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/power-backup-for-routers-kenya</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>Security, Power &amp; Structured Cabling</category>
+      <description>A small UPS can keep a router, ONT and switch running for 8 to 15 minutes on a basic entry-level unit, or considerably longer on a higher-capacity model. Sizing it correctly means matching backup runtime to your actual load, not just buying the biggest box available.</description>
+    </item>
+    <item>
+      <title>Solar Power Backup vs UPS for Networking Equipment: Which Is Better in Kenya?</title>
+      <link>https://ecanetworks.co.ke/guides/solar-vs-ups-networking-kenya</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/solar-vs-ups-networking-kenya</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>Security, Power &amp; Structured Cabling</category>
+      <description>A standard UPS is cheaper upfront and simpler for a home or office router, while solar backup pays off at remote or off-grid sites, like WISP towers, where grid power is unreliable or absent.</description>
+    </item>
+    <item>
+      <title>PABX System Buying Guide: Choosing the Right Setup for Your Office</title>
+      <link>https://ecanetworks.co.ke/guides/pabx-buying-guide-kenya</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/pabx-buying-guide-kenya</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>Security, Power &amp; Structured Cabling</category>
+      <description>Choosing a PABX system for a Kenyan office comes down to two decisions: analogue or IP, and how many extensions you actually need. Most small offices are well served by a modest IP setup that scales more easily than legacy analogue systems as the team grows.</description>
+    </item>
+    <item>
+      <title>Starlink Kenya Price 2026: Kit Cost, Monthly Plans and Is It Worth It for Businesses?</title>
+      <link>https://ecanetworks.co.ke/guides/starlink-kenya-price-2026</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/starlink-kenya-price-2026</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>Starlink &amp; Satellite Connectivity</category>
+      <description>Starlink in Kenya requires an upfront hardware kit plus a monthly subscription, with pricing tiers by use case. Residential, Roam and Business plans differ mainly in priority bandwidth, data allowances and permitted commercial use, not just price.</description>
+    </item>
+    <item>
+      <title>Starlink vs Fiber Internet in Kenya: Which Is Better for Your Business in 2026?</title>
+      <link>https://ecanetworks.co.ke/guides/starlink-vs-fiber-kenya</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/starlink-vs-fiber-kenya</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>Starlink &amp; Satellite Connectivity</category>
+      <description>Fibre generally beats Starlink on cost-per-month and consistency once it's available at your location, while Starlink wins where fibre can't reach yet. The real decision usually comes down to location, not which technology is &quot;better.&quot;</description>
+    </item>
+    <item>
+      <title>How to Set Up Starlink for Your ISP or Resale Business in Kenya</title>
+      <link>https://ecanetworks.co.ke/guides/starlink-for-isp-business-kenya</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/starlink-for-isp-business-kenya</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>Starlink &amp; Satellite Connectivity</category>
+      <description>Whether you can commercially resell a Starlink connection comes down to which plan tier you are on, not a general &quot;is it legal&quot; question. Starlink's Residential plan is generally not intended for commercial resale or network-sharing, while its Business-tier plans are built specifically for that use case.</description>
+    </item>
+    <item>
+      <title>Fiber vs Wireless Internet in Kenya: Choosing the Right Connection for Your Business</title>
+      <link>https://ecanetworks.co.ke/guides/fiber-vs-wireless-internet-kenya</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/fiber-vs-wireless-internet-kenya</guid>
+      <pubDate>Mon, 21 Sep 2026 05:00:00 GMT</pubDate>
+      <category>Starlink &amp; Satellite Connectivity</category>
+      <description>The right internet connection in Kenya depends less on which technology is fastest on paper and more on what is actually available at your address: fibre where it reaches, terrestrial wireless as a fast-to-install middle ground, and satellite where nothing else reaches yet.</description>
+    </item>
+  </channel>
+</rss>

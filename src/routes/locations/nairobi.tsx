@@ -6,13 +6,13 @@ import {
   CtaBand,
   Eyebrow,
   Heading,
-  Jsonld,
   Lead,
   Panel,
   Reveal,
   Section,
   Content,
 } from "@/components/site/primitives";
+import { PageSchema } from "@/components/site/PageSchema";
 
 const NAIROBI = LOCATIONS.find((l) => l.city === "Nairobi")!;
 
@@ -60,23 +60,11 @@ const FAQS = [
 function NairobiLocation() {
   return (
     <>
-      <Jsonld
-        data={{
-          "@context": "https://schema.org",
-          "@type": "LocalBusiness",
-          name: `${COMPANY.short} Nairobi`,
-          url: `${SITE_URL}/locations/nairobi`,
-          telephone: NAIROBI.phone,
-          email: COMPANY.email,
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: NAIROBI.address,
-            addressLocality: "Nairobi",
-            addressCountry: "KE",
-          },
-          openingHours: "Mo-Fr 08:00-17:00, Sa 09:00-13:00",
-          hasMap: NAIROBI.maps,
-        }}
+      <PageSchema
+        name="Nairobi counter"
+        path="/locations/nairobi"
+        aboutId={`${SITE_URL}/#nairobi`}
+        description="Nairobi counter of ECA Networks: address, opening hours, phone and stock for fibre, networking, CCTV and power equipment."
       />
 
       <Section className="pt-20 sm:pt-32">

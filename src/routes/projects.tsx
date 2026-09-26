@@ -9,6 +9,7 @@ import {
   Section,
   Content,
 } from "@/components/site/primitives";
+import { PageSchema } from "@/components/site/PageSchema";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -105,6 +106,7 @@ const FLOW = [
 function Projects() {
   return (
     <>
+      <PageSchema name="Reference projects" path="/projects" type="CollectionPage" description="How ECA Networks supports fibre rollouts, campus cabling, surveillance and rack build outs in Kenya, with the supply workflow behind each project type." />
       {/* High-End Editorial Hero Layout */}
       <Section className="pt-20 sm:pt-32 pb-16 border-b border-border/80">
         <Content>

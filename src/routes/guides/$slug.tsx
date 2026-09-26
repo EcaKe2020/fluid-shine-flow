@@ -2,6 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { ARTICLES, getArticle } from "@/lib/articles";
 import { SITE_URL } from "@/lib/eca";
+import { guideImage } from "@/lib/guide-images";
+import { absUrl, breadcrumbLd, graph, ORG_ID, seoTitle, snippet, toIsoDate, WEBSITE_ID } from "@/lib/seo";
 import { Button } from "@/components/ui/button";
 import { FaqList } from "@/components/site/Faq";
 import { CtaBand, Jsonld, Section, ShopButton } from "@/components/site/primitives";
@@ -14,12 +16,19 @@ export const Route = createFileRoute("/guides/$slug")({
   },
   head: ({ loaderData }) => ({
     meta: loaderData ? [
-      { title: `${loaderData.title} | ECA Networks` },
-      { name: "description", content: loaderData.answer },
-      { property: "og:title", content: `${loaderData.title} | ECA Networks` },
-      { property: "og:description", content: loaderData.answer },
+      { title: `${seoTitle(loaderData.slug, loaderData.title)} | ECA Networks` },
+      { name: "description", content: snippet(loaderData.answer) },
+      { property: "og:title", content: seoTitle(loaderData.slug, loaderData.title) },
+      { property: "og:description", content: snippet(loaderData.answer) },
       { property: "og:type", content: "article" },
+      { property: "og:url", content: `${SITE_URL}/guides/${loaderData.slug}` },
+      { property: "og:image", content: absUrl(guideImage(loaderData.slug, loaderData.pillar).src) },
+      { property: "og:image:alt", content: guideImage(loaderData.slug, loaderData.pillar).alt },
+      { property: "article:section", content: loaderData.pillar },
+      { property: "article:modified_time", content: toIsoDate(loaderData.updated) },
+      { property: "article:published_time", content: toIsoDate(loaderData.updated) },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: absUrl(guideImage(loaderData.slug, loaderData.pillar).src) },
     ] : [],
     links: loaderData ? [{ rel: "canonical", href: `${SITE_URL}/guides/${loaderData.slug}` }] : [],
   }),
@@ -34,26 +43,50 @@ function ArticlePage() {
 
   return (
     <>
-      <Jsonld data={{
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline: article.title,
-        description: article.answer,
-        author: { "@type": "Organization", name: "ECA Networks Ltd" },
-        publisher: { "@type": "Organization", name: "ECA Networks Ltd" },
-        dateModified: article.updated,
-        mainEntityOfPage: `${SITE_URL}/guides/${article.slug}`,
-      }} />
+      <Jsonld
+        data={graph(
+          {
+            "@type": "BlogPosting",
+            "@id": `${SITE_URL}/guides/${article.slug}#article`,
+            headline: article.title,
+            description: article.answer,
+            abstract: article.answer,
+            articleSection: article.pillar,
+            inLanguage: "en-KE",
+            image: absUrl(guideImage(article.slug, article.pillar).src),
+            author: { "@id": ORG_ID },
+            publisher: { "@id": ORG_ID },
+            isPartOf: { "@id": WEBSITE_ID },
+            datePublished: toIsoDate(article.updated),
+            dateModified: toIsoDate(article.updated),
+            wordCount: article.sections
+              .flatMap((s) => s.paragraphs)
+              .join(" ")
+              .split(/s+/).length,
+            mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/guides/${article.slug}` },
+            speakable: {
+              "@type": "SpeakableSpecification",
+              cssSelector: ["[data-speakable]"],
+            },
+            citation: (article.citations ?? []).map((c) => ({ "@type": "CreativeWork", name: c.label, url: c.href })),
+          },
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Guides", path: "/guides" },
+            { name: article.title, path: `/guides/${article.slug}` },
+          ]),
+        )}
+      />
       <Section className="page-pad pb-12 pt-28 sm:pt-36">
         <div className="mx-auto max-w-4xl">
           <Link to="/guides" className="inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft className="size-4" /> All guides</Link>
           <p className="mt-12 text-xs font-bold uppercase tracking-[0.18em] text-primary">{article.pillar} · {article.read}</p>
-          <h1 className="mt-5 font-display text-[clamp(2.2rem,4.4vw,3.75rem)] font-bold leading-[1.05] tracking-[-0.02em] text-foreground">{article.title}</h1>
+          <h1 data-speakable className="mt-5 text-[clamp(1.6rem,3.4vw,2.9rem)] leading-[1.1] tracking-[-0.02em] text-foreground">{article.title}</h1>
           <p className="mt-6 text-sm text-muted-foreground">By the ECA Networks technical desk · Last updated {article.updated}</p>
           <p className="mt-7 max-w-3xl text-lg leading-relaxed text-muted-foreground">{article.intro}</p>
           <div className="mt-10 bg-primary p-6 text-primary-foreground sm:p-8">
             <p className="text-xs font-bold uppercase tracking-[0.16em] opacity-75">Short answer</p>
-            <p className="mt-3 text-lg font-semibold leading-relaxed sm:text-xl">{article.answer}</p>
+            <p data-speakable className="mt-3 text-lg font-semibold leading-relaxed sm:text-xl">{article.answer}</p>
           </div>
         </div>
       </Section>
@@ -61,7 +94,7 @@ function ArticlePage() {
         <article className="mx-auto max-w-3xl space-y-12">
           {article.sections.map((section) => (
             <section key={section.heading}>
-              <h2 className="text-2xl font-bold text-foreground sm:text-3xl">{section.heading}</h2>
+              <h2 className="font-[family-name:var(--font-sans)] text-2xl !font-semibold normal-case tracking-[-0.02em] text-foreground sm:text-3xl">{section.heading}</h2>
               <div className="mt-5 space-y-4 text-base leading-8 text-muted-foreground">
                 {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
@@ -134,7 +167,7 @@ function ArticlePage() {
 
       <Section className="py-10 sm:py-16 bg-muted/20">
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-2xl font-bold text-foreground sm:text-3xl">Frequently asked questions</h2>
+          <h2 className="font-[family-name:var(--font-sans)] text-2xl !font-semibold normal-case tracking-[-0.02em] text-foreground sm:text-3xl">Frequently asked questions</h2>
           <div className="mt-6">
             <FaqList items={article.faqs} />
           </div>

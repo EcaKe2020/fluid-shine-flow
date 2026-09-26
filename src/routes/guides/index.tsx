@@ -14,6 +14,8 @@ import type { ComponentType } from "react";
 import { FaqList } from "@/components/site/Faq";
 import { ARTICLES, getArticle, PILLARS, articlesByPillar, type Pillar } from "@/lib/articles";
 import { SITE_URL } from "@/lib/eca";
+import { guideImage } from "@/lib/guide-images";
+import { absUrl, breadcrumbLd, graph, ORG_ID, toIsoDate } from "@/lib/seo";
 import { CtaBand, Jsonld, Section, Content } from "@/components/site/primitives";
 
 export const Route = createFileRoute("/guides/")({
@@ -70,19 +72,33 @@ function Guides() {
   return (
     <>
       <Jsonld
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Blog",
-          name: "ECA Networks Guides",
-          description:
-            "Answer-first fibre, networking, ISP business, security and Starlink guidance for Kenya.",
-          blogPost: ARTICLES.map((a) => ({
-            "@type": "BlogPosting",
-            headline: a.title,
-            description: a.answer,
-            author: { "@type": "Organization", name: "ECA Networks Ltd" },
-          })),
-        }}
+        data={graph(
+          {
+            "@type": "Blog",
+            "@id": `${SITE_URL}/guides#blog`,
+            url: `${SITE_URL}/guides`,
+            name: "ECA Networks Guides",
+            inLanguage: "en-KE",
+            publisher: { "@id": ORG_ID },
+            description:
+              "Answer-first fibre, networking, ISP business, security and Starlink guidance for Kenya.",
+            blogPost: ARTICLES.map((a) => ({
+              "@type": "BlogPosting",
+              "@id": `${SITE_URL}/guides/${a.slug}#article`,
+              url: `${SITE_URL}/guides/${a.slug}`,
+              headline: a.title,
+              description: a.answer,
+              image: absUrl(guideImage(a.slug, a.pillar).src),
+              datePublished: toIsoDate(a.updated),
+              dateModified: toIsoDate(a.updated),
+              author: { "@id": ORG_ID },
+            })),
+          },
+          breadcrumbLd([
+            { name: "Home", path: "/" },
+            { name: "Guides", path: "/guides" },
+          ]),
+        )}
       />
 
       <Section className="pt-20 sm:pt-32 pb-14">
@@ -138,22 +154,28 @@ function Guides() {
             <Link
               to="/guides/$slug"
               params={{ slug: featured.slug }}
-              className="group grid overflow-hidden border-l-2 border-primary bg-foreground text-background lg:grid-cols-12"
+              className="group grid overflow-hidden rounded-3xl bg-[#172433] text-[#fafafa] lg:grid-cols-12"
             >
               <div className="flex flex-col justify-center p-10 sm:p-14 lg:col-span-7">
-                <span className="inline-flex w-fit items-center gap-2 border border-primary/40 px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary">
+                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#9db0ff]/40 px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#9db0ff]">
                   Featured &bull; {featured.pillar}
                 </span>
-                <h2 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight text-background sm:text-4xl">
+                <h2 className="mt-5 font-[family-name:var(--font-sans)] text-2xl !font-semibold normal-case leading-tight tracking-[-0.02em] text-[#fafafa] sm:text-3xl lg:text-4xl">
                   {featured.title}
                 </h2>
-                <p className="mt-4 max-w-xl text-background/75">{featured.answer}</p>
-                <span className="mt-7 inline-flex w-fit items-center gap-2 text-sm font-bold text-primary transition-transform group-hover:translate-x-1">
+                <p className="mt-4 max-w-xl text-[#c2ccda]">{featured.answer}</p>
+                <span className="mt-7 inline-flex w-fit items-center gap-2 text-sm font-bold text-[#9db0ff] transition-transform group-hover:translate-x-1">
                   Read the full guide <ArrowUpRight className="size-4" />
                 </span>
               </div>
-              <div className="hidden items-center justify-center border-l border-background/10 bg-background/5 p-10 lg:col-span-5 lg:flex">
-                <Signal className="size-28 text-primary/40" strokeWidth={1} />
+              <div className="relative hidden min-h-[18rem] lg:col-span-5 lg:block">
+                <img
+                  src={guideImage(featured.slug, featured.pillar).src}
+                  alt={guideImage(featured.slug, featured.pillar).alt}
+                  width={800}
+                  height={600}
+                  className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
               </div>
             </Link>
           </Content>
@@ -187,8 +209,19 @@ function Guides() {
                     key={a.slug}
                     to="/guides/$slug"
                     params={{ slug: a.slug }}
-                    className="group flex h-full flex-col border border-border border-l-2 border-l-transparent bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-l-primary hover:shadow-md"
+                    className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/50"
                   >
+                    <div className="relative h-40 shrink-0 overflow-hidden bg-muted sm:h-44">
+                      <img
+                        src={guideImage(a.slug, a.pillar).src}
+                        alt={guideImage(a.slug, a.pillar).alt}
+                        width={640}
+                        height={352}
+                        loading="lazy"
+                        className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-6">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold uppercase tracking-wider text-primary">
                         {a.pillar}
@@ -202,6 +235,7 @@ function Guides() {
                     <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary transition-transform group-hover:translate-x-1">
                       Read guide <ArrowRight className="size-4" />
                     </span>
+                    </div>
                   </Link>
                 ))}
               </div>

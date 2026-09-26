@@ -1,0 +1,10 @@
+/* TEAM */
+Company: ECA Networks Ltd
+Site: https://ecanetworks.co.ke
+Contact: info@ecanetworks.com
+Location: Nairobi and Eldoret, Kenya
+
+/* SITE */
+Language: English (en-KE)
+Standards: HTML5, CSS3, JSON-LD (schema.org), llms.txt, sitemaps.org, RSS 2.0
+Built with: React, TanStack Start, Tailwind CSS, statically prerendered

@@ -10,8 +10,7 @@ import { ARTICLES } from "@/lib/articles";
 import {
   BRANDS,
   CASE_STUDIES,
-  COMPANY,
-  LOCATIONS,
+  FAQS,
   SITE_URL,
   shopUrl,
   SOLUTIONS,
@@ -23,7 +22,9 @@ import { Beams } from "@/components/site/Beams";
 import { CapabilityAccordion, type Capability } from "@/components/site/CapabilityAccordion";
 import { Hero } from "@/components/site/Hero";
 import { OutcomeCarousel, type Outcome } from "@/components/site/OutcomeCarousel";
+import { FaqList } from "@/components/site/Faq";
 import { CountUp, Jsonld, Reveal } from "@/components/site/primitives";
+import { absUrl, graph, ORG_ID, WEBSITE_ID } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Buy fibre optic cable, MikroTik, Ubiquiti, TP-Link, CCTV and structured cabling in Nairobi. Genuine stock, local warranty, same day Nairobi delivery, courier to all 47 counties.",
+          "Fibre optic cable, MikroTik, Ubiquiti, TP-Link, CCTV and structured cabling in Nairobi. Genuine stock, local warranty, same-day delivery, courier to 47 counties.",
       },
       {
         property: "og:title",
@@ -122,28 +123,18 @@ function Home() {
   return (
     <>
       <Jsonld
-        data={{
-          "@context": "https://schema.org",
-          "@type": ["Organization", "LocalBusiness"],
-          name: COMPANY.name,
-          alternateName: "ECA Networks",
+        data={graph({
+          "@type": "WebPage",
+          "@id": `${SITE_URL}/#webpage`,
+          url: SITE_URL,
+          name: "Networking Equipment & Fibre Optics Nairobi | ECA Networks",
           description:
-            "Supplier of fibre optic, structured cabling, networking, CCTV and PABX infrastructure with counters in Nairobi and Eldoret, Kenya.",
-          telephone: COMPANY.phone,
-          email: COMPANY.email,
-          address: LOCATIONS.map((l) => ({
-            "@type": "PostalAddress",
-            streetAddress: l.address,
-            addressLocality: l.city,
-            addressCountry: "KE",
-          })),
-          areaServed: { "@type": "Country", name: "Kenya" },
-          openingHours: "Mo-Fr 08:00-17:00",
-          foundingDate: String(COMPANY.founded),
-          priceRange: "KSh",
-          brand: BRANDS.map((b) => ({ "@type": "Brand", name: b })),
-          sameAs: ["https://ecanetworks.com"],
-        }}
+            "Genuine fibre optic cable, MikroTik, Ubiquiti, TP-Link, CCTV and structured cabling stocked in Nairobi and Eldoret with courier delivery to all 47 counties.",
+          inLanguage: "en-KE",
+          isPartOf: { "@id": WEBSITE_ID },
+          about: { "@id": ORG_ID },
+          primaryImageOfPage: absUrl(rack),
+        })}
       />
 
       {/* HERO */}
@@ -397,6 +388,22 @@ function Home() {
               </Link>
             </Reveal>
           ) : null}
+        </div>
+      </section>
+
+      {/* STRAIGHT ANSWERS (visible Q&A, mirrored in FAQPage schema) */}
+      <section className="mx-auto max-w-[1280px] px-3 py-10 sm:px-4 md:py-20">
+        <div className="grid gap-x-16 gap-y-10 rounded-[28px] bg-[#fafafa] p-6 sm:p-10 md:rounded-[44px] lg:grid-cols-12 lg:p-14">
+          <Reveal className="lg:col-span-4">
+            <p className="mono-label">Straight answers</p>
+            <h2 className="display-md mt-5 text-balance">Questions buyers ask before they order</h2>
+            <p className="mt-6 max-w-sm text-[#4b5a6c]">
+              Short answers first, then the detail an engineer needs.
+            </p>
+          </Reveal>
+          <Reveal delay={100} className="lg:col-span-8">
+            <FaqList items={FAQS} />
+          </Reveal>
         </div>
       </section>
 

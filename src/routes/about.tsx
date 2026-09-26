@@ -10,6 +10,7 @@ import logistics from "@/assets/logistics.jpg";
 import { BRANDS, CAREERS, CERTIFICATIONS, COMPANY, SITE_URL, STATS } from "@/lib/eca";
 import { CtaBand, Section, Content } from "@/components/site/primitives";
 import { FaqList } from "@/components/site/Faq";
+import { PageSchema } from "@/components/site/PageSchema";
 
 const ABOUT_FAQS = [
   {
@@ -49,7 +50,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "ECA Networks is a Nairobi supplier of genuine networking equipment serving ISPs, contractors, SMEs and county projects across Kenya since 2020. Brands stocked, warranty terms and team.",
+          "ECA Networks is a Nairobi supplier of genuine networking equipment serving ISPs, contractors, SMEs and county projects across Kenya since 2020. Brands, warranty and team.",
       },
       {
         property: "og:title",
@@ -115,6 +116,7 @@ const PRINCIPLES = [
 function About() {
   return (
     <>
+      <PageSchema name="About ECA Networks" path="/about" type="AboutPage" description="ECA Networks is a Nairobi supplier of genuine networking equipment serving ISPs, contractors, SMEs and county projects across Kenya since 2020. Brands, warranty and team." />
       <Section className="pt-20 sm:pt-32 pb-12">
         <Content>
           {/* High-End Editorial Hero Layout */}

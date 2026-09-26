@@ -12,6 +12,7 @@ import {
   Reveal,
   Section,
 } from "@/components/site/primitives";
+import { PageSchema } from "@/components/site/PageSchema";
 
 export const Route = createFileRoute("/esg")({
   head: () => ({
@@ -86,6 +87,7 @@ const FAQS = [
 function Esg() {
   return (
     <>
+      <PageSchema name="ESG and compliance" path="/esg" type="WebPage" description="How ECA Networks approaches environmental responsibility, ethical sourcing, worker safety and the compliance documents procurement teams request for tenders in Kenya." />
       <Section className="pt-10 sm:pt-16">
         <div className="rise">
           <Eyebrow>ESG and compliance</Eyebrow>

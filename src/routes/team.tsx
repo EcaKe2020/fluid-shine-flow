@@ -13,6 +13,7 @@ import {
   CardContentWrapper,
 } from "@/components/site/primitives";
 import { Award, Zap, Briefcase, UserCheck, MapPin, Phone } from "lucide-react";
+import { PageSchema } from "@/components/site/PageSchema";
 
 export const Route = createFileRoute("/team")({
   head: () => ({
@@ -78,11 +79,12 @@ function ValueCard({ value, delay = 0 }: { value: (typeof VALUES)[0]; delay?: nu
 function Team() {
   return (
     <>
+      <PageSchema name="Engineering team" path="/team" type="WebPage" description="ECA Networks is guided by a robust team across sales, technical support and warehouse operations." />
       <Section className="pt-16 sm:pt-20 lg:pt-24 content-left">
         <Content>
           <Reveal>
             <Eyebrow>Team</Eyebrow>
-            <Heading center className="mb-6">
+            <Heading as="h1" center className="mb-6">
               ECA Networks is <span className="ink-text">guided by a robust team</span>
             </Heading>
             <Lead center className="max-w-2xl">
