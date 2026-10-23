@@ -4,6 +4,7 @@ import { ARTICLES, getArticle } from "@/lib/articles";
 import { SITE_URL } from "@/lib/eca";
 import { guideImage } from "@/lib/guide-images";
 import { absUrl, breadcrumbLd, graph, ORG_ID, seoTitle, snippet, toIsoDate, WEBSITE_ID } from "@/lib/seo";
+import { SHOP_CATEGORIES, shopCategoryUrl } from "@/lib/shop";
 import { Button } from "@/components/ui/button";
 import { FaqList } from "@/components/site/Faq";
 import { CtaBand, Jsonld, Section, ShopButton } from "@/components/site/primitives";
@@ -62,7 +63,7 @@ function ArticlePage() {
             wordCount: article.sections
               .flatMap((s) => s.paragraphs)
               .join(" ")
-              .split(/s+/).length,
+              .split(/\s+/).length,
             mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/guides/${article.slug}` },
             speakable: {
               "@type": "SpeakableSpecification",
@@ -88,6 +89,20 @@ function ArticlePage() {
             <p className="text-xs font-bold uppercase tracking-[0.16em] opacity-75">Short answer</p>
             <p data-speakable className="mt-3 text-lg font-semibold leading-relaxed sm:text-xl">{article.answer}</p>
           </div>
+          {article.buyCategory ? (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border p-5 sm:p-6">
+              <p className="text-sm text-muted-foreground">
+                This hardware is stocked under{" "}
+                <span className="font-semibold text-foreground">{SHOP_CATEGORIES[article.buyCategory].label}</span>{" "}
+                on the ECA Networks online store, with live pricing and stock.
+              </p>
+              <ShopButton
+                label={`Shop ${SHOP_CATEGORIES[article.buyCategory].label}`}
+                href={shopCategoryUrl(article.buyCategory, `guide-${article.slug}`)}
+                className="btn-radius inline-flex shrink-0 items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
+              />
+            </div>
+          ) : null}
         </div>
       </Section>
       <Section className="py-10 sm:py-16">

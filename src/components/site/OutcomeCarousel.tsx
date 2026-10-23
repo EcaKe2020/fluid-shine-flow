@@ -114,6 +114,8 @@ export function OutcomeCarousel({ items }: { items: readonly Outcome[] }) {
             key={item.image}
             src={item.image}
             alt={item.alt}
+            width={1200}
+            height={900}
             loading="lazy"
             className={`absolute inset-0 size-full object-cover transition-opacity duration-[1200ms] ${
               i === active ? "opacity-100" : "opacity-0"

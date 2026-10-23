@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE_URL } from "@/lib/eca";
 import { FaqBlock } from "@/components/site/FaqBlock";
-import { Download, FileText, ShoppingCart, Truck, Warehouse } from "lucide-react";
+import { ArrowUpRight, Download, FileText, ShoppingCart, Truck, Warehouse } from "lucide-react";
 import { ProductTable } from "@/components/site/ProductTable";
 import {
   CtaBand,
@@ -17,7 +17,8 @@ import {
   CardContentWrapper,
 } from "@/components/site/primitives";
 import { PageSchema } from "@/components/site/PageSchema";
-import { PRODUCT_ROWS } from "@/lib/products";
+import { PRODUCT_ROWS, type ProductRow } from "@/lib/products";
+import { SHOP_CATEGORIES, shopCategoryUrl, type ShopCategoryKey } from "@/lib/shop";
 
 export const Route = createFileRoute("/products")({
   head: () => ({
@@ -65,6 +66,101 @@ const PAGE_FAQS = [
   },
 ] as const;
 
+/** Pick up to `n` real stocked names matching `test`, read live off PRODUCT_ROWS so this list
+ * can never claim a product we don't actually carry. */
+function pickStock(test: (row: ProductRow) => boolean, n = 4) {
+  return PRODUCT_ROWS.filter(test)
+    .map((r) => r.name)
+    .slice(0, n);
+}
+
+type ShopBlogPost = {
+  category: ShopCategoryKey;
+  blurb: string;
+  /** Real stocked examples (from PRODUCT_ROWS) or, where we don't carry row-level SKUs for this
+   * line yet, the brands we supply it under. Never invented. */
+  examples: string[];
+  examplesAreBrands?: boolean;
+  medium: string;
+};
+
+const SHOP_BLOG: ShopBlogPost[] = [
+  {
+    category: "fibreOptics",
+    blurb:
+      "Splicing, splitting and termination consumables for FTTH and backbone builds: splitters, patchcords, pigtails, adapters and the fusion and OTDR kit that proves the link before handover.",
+    examples: pickStock(
+      (r) =>
+        r.category === "Fibre connectivity" ||
+        /ODF|Closure|FAT\b/i.test(r.name) ||
+        /Cleaver|OTDR|Splicer/i.test(r.name),
+      5,
+    ),
+    medium: "products-category-fibre",
+  },
+  {
+    category: "adss",
+    blurb:
+      "Aerial fibre cable rated by span, from short building-to-building drops to full pole routes shared with power lines.",
+    examples: pickStock((r) => /ADSS/i.test(r.name), 5),
+    medium: "products-category-adss",
+  },
+  {
+    category: "structuredCabling",
+    blurb:
+      "Cabinets, CAT6 runs and the patching hardware that turns a server room into something a certification report will pass.",
+    examples: pickStock((r) => /Cabinet|CAT ?6|Faceplate/i.test(r.name), 5),
+    medium: "products-category-cabling",
+  },
+  {
+    category: "routers",
+    blurb:
+      "RouterOS and GPON/XPON routers for offices, ISPs and FTTH customer premises, alongside the PoE switches that power access points and cameras.",
+    examples: pickStock(
+      (r) => !/^HSGQ/i.test(r.name) && /Router|Mikrotik|Switch/i.test(r.name),
+      5,
+    ),
+    medium: "products-category-routers",
+  },
+  {
+    category: "wireless",
+    blurb:
+      "Point to point and point to multipoint radios and indoor or outdoor access points for campus Wi-Fi and WISP links.",
+    examples: pickStock((r) => /Nanostation|EAP110|Tenda (Aop|Extender|F3)/i.test(r.name), 5),
+    medium: "products-category-wireless",
+  },
+  {
+    category: "hsgq",
+    blurb:
+      "HSGQ GPON and EPON OLTs, ONUs and SFP transceivers, the active hardware behind most of the FTTH rollouts we supply.",
+    examples: pickStock((r) => /^HSGQ/i.test(r.name), 5),
+    medium: "products-category-hsgq",
+  },
+  {
+    category: "security",
+    blurb:
+      "IP CCTV cameras, NVRs and access control under the Hikvision and Dahua lines, sized to the storage and PoE budget the site actually needs.",
+    examples: ["Hikvision", "Dahua"],
+    examplesAreBrands: true,
+    medium: "products-category-security",
+  },
+  {
+    category: "power",
+    blurb:
+      "UPS and solar backup kits sized to keep routers, ONTs and switches running through load shedding, specified by runtime rather than guesswork.",
+    examples: [],
+    medium: "products-category-power",
+  },
+  {
+    category: "pabx",
+    blurb:
+      "IP PABX systems and Yealink handsets for offices that want extensions, voicemail and call routing on the same cabling as the network.",
+    examples: ["Yealink"],
+    examplesAreBrands: true,
+    medium: "products-category-pabx",
+  },
+];
+
 const PRODUCT_HIGHLIGHTS = [
   {
     icon: Warehouse,
@@ -100,12 +196,7 @@ function ProductsPage() {
             itemListElement: PRODUCT_ROWS.map((row, i) => ({
               "@type": "ListItem",
               position: i + 1,
-              item: {
-                "@type": "Product",
-                name: row.name,
-                sku: row.sku,
-                category: row.category,
-              },
+              name: row.name,
             })),
           },
         ]}
@@ -161,6 +252,58 @@ function ProductsPage() {
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                       {item.body}
                     </p>
+                  </Panel>
+                </CardContentWrapper>
+              </Reveal>
+            );
+          })}
+        </div>
+      </Section>
+
+      {/* Shop By Category — what each line is, who stocks it, where to buy it */}
+      <Section className="pt-16 sm:pt-24">
+        <Reveal className="flex flex-col items-center text-center">
+          <Eyebrow>Shop by category</Eyebrow>
+          <Heading center className="mt-4">
+            What each product line is, and where to buy it
+          </Heading>
+          <Lead center className="mt-6 max-w-3xl">
+            The quotation desk handles project volumes and mixed bills of materials. For a single
+            item at the published price, each line below opens straight to its category on the
+            ECA Networks online store.
+          </Lead>
+        </Reveal>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {SHOP_BLOG.map((post, i) => {
+            const meta = SHOP_CATEGORIES[post.category];
+            return (
+              <Reveal key={post.category} delay={i * 60}>
+                <CardContentWrapper>
+                  <Panel className="flex h-full flex-col p-6">
+                    <h3 className="text-lg font-bold tracking-tight text-foreground">
+                      {meta.label}
+                    </h3>
+                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
+                      {post.blurb}
+                    </p>
+                    {post.examples.length > 0 ? (
+                      <p className="mt-4 text-xs text-muted-foreground">
+                        <span className="font-bold text-foreground">
+                          {post.examplesAreBrands ? "Brands: " : "Stocked: "}
+                        </span>
+                        {post.examples.join(", ")}
+                      </p>
+                    ) : null}
+                    <a
+                      href={shopCategoryUrl(post.category, post.medium)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-primary transition-colors hover:text-primary/80"
+                    >
+                      Shop {meta.label}
+                      <ArrowUpRight className="size-3.5" />
+                    </a>
                   </Panel>
                 </CardContentWrapper>
               </Reveal>

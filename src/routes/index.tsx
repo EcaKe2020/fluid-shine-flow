@@ -25,6 +25,7 @@ import { OutcomeCarousel, type Outcome } from "@/components/site/OutcomeCarousel
 import { FaqList } from "@/components/site/Faq";
 import { CountUp, Jsonld, Reveal } from "@/components/site/primitives";
 import { absUrl, graph, ORG_ID, WEBSITE_ID } from "@/lib/seo";
+import { shopCategoryUrl, type ShopCategoryKey } from "@/lib/shop";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -61,6 +62,7 @@ const PORTFOLIO = [
     desc: "RouterOS routers and PoE switches for ISPs, offices and campuses.",
     image: productRouter,
     medium: "portfolio-mikrotik",
+    category: "routers",
     span: "lg:col-span-7",
   },
   {
@@ -69,6 +71,7 @@ const PORTFOLIO = [
     desc: "Multi-port OLTs and ONUs for FTTH rollouts, sized to subscriber count.",
     image: productSwitch,
     medium: "portfolio-olt",
+    category: "hsgq",
     span: "lg:col-span-5",
   },
   {
@@ -77,6 +80,7 @@ const PORTFOLIO = [
     desc: "Splicing, cleaving and test kit that proves every link before handover.",
     image: productSplicer,
     medium: "portfolio-splicers",
+    category: "fibreOptics",
     span: "lg:col-span-5",
   },
   {
@@ -85,9 +89,10 @@ const PORTFOLIO = [
     desc: "Aerial and drop reels rated by span and held on the shelf in Nairobi.",
     image: productSpool,
     medium: "portfolio-cable",
+    category: "adss",
     span: "lg:col-span-7",
   },
-] as const;
+] as const satisfies readonly { category: ShopCategoryKey; [k: string]: unknown }[];
 
 const OUTCOME_PHOTOS = [
   { image: aerial, alt: "Technicians installing an aerial fibre route" },
@@ -230,7 +235,7 @@ function Home() {
                     <div className="text-[#fafafa]">
                       <h3 className="text-lg font-medium leading-tight md:text-xl">{item.name}</h3>
                       <a
-                        href={shopUrl(item.medium)}
+                        href={shopCategoryUrl(item.category, item.medium)}
                         target="_blank"
                         rel="noreferrer"
                         className="text-[15px] text-[#c2ccda] after:absolute after:inset-0 hover:text-[#fafafa]"

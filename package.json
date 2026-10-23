@@ -6,8 +6,11 @@
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
+    "postbuild": "node scripts/seo-audit.mjs",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
+    "seo:check": "node scripts/seo-audit.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "lint": "eslint .",
     "format": "prettier --write ."
   },

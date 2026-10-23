@@ -253,12 +253,21 @@ function llmsFull() {
   return `${sections.join("\n\n---\n\n")}\n`;
 }
 
+/**
+ * IndexNow verification key. Bing (and anyone else supporting the protocol) checks that
+ * https://ecanetworks.co.ke/<key>.txt returns exactly this string before accepting a
+ * submission under it. Keep this in sync with INDEXNOW_KEY in scripts/indexnow.mjs — it
+ * must stay constant once anything has been submitted under it.
+ */
+export const INDEXNOW_KEY = "fc2719dfcb55c9e9fc0acef70905ef02";
+
 export function generateSeoFiles(root: string) {
   const files: Record<string, string> = {
     "sitemap.xml": sitemap(),
     "rss.xml": rss(),
     "llms.txt": llms(),
     "llms-full.txt": llmsFull(),
+    [`${INDEXNOW_KEY}.txt`]: INDEXNOW_KEY,
   };
   for (const [name, content] of Object.entries(files)) {
     const target = path.join(root, "public", name);

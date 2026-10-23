@@ -1,3 +1,5 @@
+import type { ShopCategoryKey } from "./shop";
+
 export type Pillar =
   | "FTTH & Fibre Optics"
   | "Networking Gear & MikroTik"
@@ -49,6 +51,8 @@ export type Article = {
   /** Third-party sources (government fee, manufacturer price, market report) cited
    * for figures that aren't Eca's own pricing. Rendered with rel="nofollow". */
   citations?: { label: string; href: string }[];
+  /** Shop category this guide's hardware is stocked under on ecanetworks.com, if there is a clean match. */
+  buyCategory?: ShopCategoryKey;
 };
 
 export const ARTICLES: Article[] = [
@@ -229,6 +233,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "wisp-equipment-list-kenya",
     pillar: "ISP & WISP Business",
+    buyCategory: "routers",
     title: "WISP Equipment List: What You Need to Launch a Wireless ISP in Kenya",
     read: "6 min read",
     updated: "21 September 2026",
@@ -376,6 +381,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "choosing-adss-span-rating",
     pillar: "FTTH & Fibre Optics",
+    buyCategory: "adss",
     title: "Choosing an ADSS span rating without guessing",
     read: "4 min read",
     updated: "21 September 2026",
@@ -418,6 +424,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "single-mode-or-multimode",
     pillar: "FTTH & Fibre Optics",
+    buyCategory: "fibreOptics",
     title: "Single mode or multimode for a campus backbone",
     read: "3 min read",
     updated: "21 September 2026",
@@ -459,6 +466,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "consumables-that-stall-installations",
     pillar: "FTTH & Fibre Optics",
+    buyCategory: "fibreOptics",
     title: "Consumables that stall installations",
     read: "2 min read",
     updated: "21 September 2026",
@@ -501,6 +509,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "fiber-optic-cable-buying-guide",
     pillar: "FTTH & Fibre Optics",
+    buyCategory: "fibreOptics",
     title: "Fiber Optic Cable Buying Guide: ADSS vs Duct, Single-Mode vs Multimode",
     read: "6 min read",
     updated: "21 September 2026",
@@ -580,6 +589,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "how-ftth-works-kenya",
     pillar: "FTTH & Fibre Optics",
+    buyCategory: "fibreOptics",
     title: "How FTTH Works in Kenya: A Plain-English Guide to Fibre-to-the-Home",
     read: "5 min read",
     updated: "21 September 2026",
@@ -650,6 +660,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "fusion-splicer-buying-guide",
     pillar: "FTTH & Fibre Optics",
+    buyCategory: "fibreOptics",
     title: "Fusion Splicer Buying Guide: Core Alignment vs Fixed V-Groove",
     read: "5 min read",
     updated: "21 September 2026",
@@ -719,6 +730,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "gpon-vs-gepon-kenya",
     pillar: "FTTH & Fibre Optics",
+    buyCategory: "hsgq",
     title: "GPON vs GEPON: Which Fibre Network Technology Should Kenyan ISPs Choose in 2026?",
     read: "4 min read",
     updated: "21 September 2026",
@@ -780,6 +792,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "mikrotik-router-setup-guide",
     pillar: "Networking Gear & MikroTik",
+    buyCategory: "routers",
     title: "MikroTik Router Configuration for Small Business: Step-by-Step Setup Guide (2026)",
     read: "5 min read",
     updated: "21 September 2026",
@@ -861,6 +874,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "best-router-for-50-users-kenya",
     pillar: "Networking Gear & MikroTik",
+    buyCategory: "routers",
     title: "Best Router for 50+ Users in a Kenyan Office: MikroTik hAP vs CCR Compared",
     read: "5 min read",
     updated: "21 September 2026",
@@ -940,6 +954,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "gpon-olt-buying-guide",
     pillar: "Networking Gear & MikroTik",
+    buyCategory: "hsgq",
     title: "GPON OLT Buying Guide: Sizing Ports to Subscriber Capacity",
     read: "5 min read",
     updated: "21 September 2026",
@@ -1018,6 +1033,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "cat6-vs-cat6a-kenya",
     pillar: "Networking Gear & MikroTik",
+    buyCategory: "structuredCabling",
     title: "CAT6 vs CAT6A: Which Structured Cabling Standard Fits Your Office?",
     read: "4 min read",
     updated: "21 September 2026",
@@ -1082,6 +1098,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "sizing-poe-budget",
     pillar: "Security, Power & Structured Cabling",
+    buyCategory: "routers",
     title: "Sizing a PoE budget so cameras do not brown out",
     read: "3 min read",
     updated: "21 September 2026",
@@ -1123,6 +1140,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "90-metre-cabinet-rule",
     pillar: "Security, Power & Structured Cabling",
+    buyCategory: "structuredCabling",
     title: "Why the 90 metre rule decides your cabinet positions",
     read: "3 min read",
     updated: "21 September 2026",
@@ -1164,6 +1182,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "calculate-recorder-storage",
     pillar: "Security, Power & Structured Cabling",
+    buyCategory: "security",
     title: "Calculating recorder storage before buying disks",
     read: "4 min read",
     updated: "21 September 2026",
@@ -1205,6 +1224,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "cctv-buying-guide-kenya",
     pillar: "Security, Power & Structured Cabling",
+    buyCategory: "security",
     title: "CCTV System Buying Guide: Analogue vs IP, DVR vs NVR",
     read: "5 min read",
     updated: "21 September 2026",
@@ -1286,6 +1306,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "power-backup-for-routers-kenya",
     pillar: "Security, Power & Structured Cabling",
+    buyCategory: "power",
     title: "Best Power Backup Solutions for Routers and Networking Gear During Load Shedding",
     read: "5 min read",
     updated: "21 September 2026",
@@ -1355,6 +1376,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "solar-vs-ups-networking-kenya",
     pillar: "Security, Power & Structured Cabling",
+    buyCategory: "power",
     title: "Solar Power Backup vs UPS for Networking Equipment: Which Is Better in Kenya?",
     read: "5 min read",
     updated: "21 September 2026",
@@ -1419,6 +1441,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "pabx-buying-guide-kenya",
     pillar: "Security, Power & Structured Cabling",
+    buyCategory: "pabx",
     title: "PABX System Buying Guide: Choosing the Right Setup for Your Office",
     read: "5 min read",
     updated: "21 September 2026",

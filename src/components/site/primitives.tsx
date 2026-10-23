@@ -314,16 +314,21 @@ export function FormField({
 export function ShopButton({
   label = "Shop online",
   medium = "body-button",
+  href,
+  className = "btn-outline",
 }: {
   label?: string;
   medium?: string;
+  /** Deep link (e.g. a shop category page). Falls back to the shop homepage tagged with `medium`. */
+  href?: string;
+  className?: string;
 }) {
   return (
     <a
-      href={shopUrl(medium)}
+      href={href ?? shopUrl(medium)}
       target="_blank"
       rel="noreferrer"
-      className="btn-outline"
+      className={className}
     >
       {label}
       <ArrowUpRight className="size-4" />
@@ -412,6 +417,8 @@ export function TeamCard({ member, delay = 0 }: TeamCardProps) {
           <img
             src={member.image}
             alt={member.name}
+            width={600}
+            height={600}
             loading="lazy"
             className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
