@@ -19,6 +19,7 @@ import {
   INDUSTRIES,
   LOCATIONS,
   SHOP_URL,
+  TZ_URL,
   SITE_URL,
   SOLUTIONS,
 } from "../src/lib/eca";
@@ -119,6 +120,7 @@ const COMPANY_FACTS = () => [
   `- Phone: ${COMPANY.phone}; Email: ${COMPANY.email}`,
   `- Hours: ${COMPANY.hours}`,
   `- Pricing: quotations from the technical desk; live stock and checkout at ${SHOP_URL}`,
+  `- Tanzania: Dar es Salaam and the rest of Tanzania are served by our sister company E.A. Networks Ltd at ${TZ_URL}`,
 ];
 
 function llms() {

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import logo from "@/assets/logo.png";
-import { COMPANY, LOCATIONS, shopUrl, SOLUTIONS, WHATSAPP_URL, WHATSAPP_URL_ELDORET } from "@/lib/eca";
+import { COMPANY, LOCATIONS, shopUrl, SOLUTIONS, TZ_URL, WHATSAPP_URL, WHATSAPP_URL_ELDORET } from "@/lib/eca";
 
 const COMPANY_LINKS = [
   { to: "/about", label: "About ECA Networks" },
@@ -125,7 +125,7 @@ export function Footer() {
           </div>
 
           {/* Company info */}
-          <div className="mt-16 grid gap-10 border-t border-black/10 pt-10 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-10 border-t border-black/10 pt-10 md:grid-cols-2 lg:grid-cols-5">
             {LOCATIONS.map((loc) => (
               <address key={loc.city} className="not-italic">
                 <p className="mono-label !text-[#4b5a6c]">{loc.city} counter</p>
@@ -145,6 +145,18 @@ export function Footer() {
                 </p>
               </address>
             ))}
+            <div>
+              <p className="mono-label !text-[#4b5a6c]">Tanzania store</p>
+              <p className="mt-4 text-[16px] leading-relaxed">
+                Dar es Salaam and the rest of Tanzania are served by E.A. Networks Ltd, our
+                sister company, from a dedicated local store.
+              </p>
+              <p className="mt-2 text-[16px]">
+                <a href={TZ_URL} target="_blank" rel="noreferrer" className={LINK}>
+                  ecanetworks.co.tz ↗
+                </a>
+              </p>
+            </div>
             <div className="md:col-span-2">
               <p className="mono-label !text-[#4b5a6c]">Registered supplier</p>
               <p className="mt-4 max-w-md text-[16px] leading-relaxed text-[#4b5a6c]">

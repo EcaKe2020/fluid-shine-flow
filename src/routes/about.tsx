@@ -6,8 +6,9 @@ import deskRouter from "@/assets/about3.webp";
 import handRouter from "@/assets/about6.webp";
 import aerial from "@/assets/aerial.jpg";
 import logistics from "@/assets/logistics.jpg";
+import tanzaniaShop from "@/assets/tanzania-shop.jpg";
 
-import { BRANDS, CAREERS, CERTIFICATIONS, COMPANY, SITE_URL, STATS } from "@/lib/eca";
+import { BRANDS, CAREERS, CERTIFICATIONS, COMPANY, SITE_URL, STATS, TZ_URL } from "@/lib/eca";
 import { CtaBand, Section, Content } from "@/components/site/primitives";
 import { FaqList } from "@/components/site/Faq";
 import { PageSchema } from "@/components/site/PageSchema";
@@ -136,7 +137,17 @@ function About() {
                   serving ISPs, contractors, SMEs, schools and county projects across Kenya since{" "}
                   {COMPANY.founded}. The counter at Gaberone Plaza, the store and the technical desk
                   sit together, so a corrected bill of materials turns into a packed consignment the
-                  same day. A second counter in Eldoret covers the Rift Valley corridor.
+                  same day. A second counter in Eldoret covers the Rift Valley corridor. Across the
+                  border, our sister company{" "}
+                  <a
+                    href={TZ_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-semibold text-foreground underline decoration-primary/40 underline-offset-2 hover:text-primary"
+                  >
+                    E.A. Networks Ltd
+                  </a>{" "}
+                  runs a dedicated store for Dar es Salaam and the rest of Tanzania.
                 </p>
               </div>
             </div>
@@ -149,6 +160,7 @@ function About() {
             <img src={deskRouter} alt="Technical desk reviewing a router configuration in the Nairobi office" className="w-full rounded bg-muted object-cover aspect-square" loading="lazy" width={900} height={900} />
             <img src={padlock} alt="Router hardware with a padlock, representing secured network configuration" className="w-full rounded bg-muted object-cover aspect-[4/5]" loading="lazy" width={900} height={1125} />
             <img src={handRouter} alt="Technician connecting a cable to a router at the counter" className="w-full rounded bg-muted object-cover aspect-[2/3]" loading="lazy" width={900} height={1350} />
+            <img src={tanzaniaShop} alt="E.A. Networks Ltd signage at the ECA Networks sister store in Tanzania" className="w-full rounded bg-muted object-cover aspect-[3/4]" loading="lazy" width={1200} height={1600} />
           </div>
 
           {/* Stat row, ruled rather than boxed */}

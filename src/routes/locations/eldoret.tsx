@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Clock, MapPin, Phone, Truck } from "lucide-react";
+import eldoretShop from "@/assets/eldoret-shop.jpg";
 import { COMPANY, LOCATIONS, SITE_URL } from "@/lib/eca";
 import { FaqList } from "@/components/site/Faq";
 import {
@@ -77,6 +78,17 @@ function EldoretLocation() {
               customers who would otherwise wait on shipments from Nairobi, with the same
               technical desk backing every order.
             </Lead>
+          </Reveal>
+
+          <Reveal>
+            <img
+              src={eldoretShop}
+              alt="ECA Networks signage at the Eldoret branch, Veecam House"
+              className="mt-10 w-full max-w-sm rounded bg-muted object-cover"
+              loading="lazy"
+              width={1204}
+              height={1600}
+            />
           </Reveal>
 
           <div className="mt-12 grid gap-5 sm:grid-cols-3">

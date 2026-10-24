@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, Clock, Mail, MapPin, Paperclip, Phone, CheckCircle2, Copy } from "lucide-react";
-import { COMPANY, LOCATIONS, SITE_URL, SOLUTIONS } from "@/lib/eca";
+import { COMPANY, LOCATIONS, SITE_URL, SOLUTIONS, TZ_URL } from "@/lib/eca";
 import { FaqList } from "@/components/site/Faq";
 import { toast } from "sonner";
 import {
@@ -175,6 +175,29 @@ function Contact() {
                     </div>
                   </div>
                 ))}
+                <div className="sheen p-6 flex flex-col justify-between">
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-[0.18em] text-ember">
+                      Sister store
+                    </p>
+                    <h2 className="mt-2 text-xl font-bold text-foreground">Tanzania</h2>
+                    <p className="mt-4 text-sm text-muted-foreground">
+                      Dar es Salaam and the rest of Tanzania are served by E.A. Networks Ltd,
+                      our sister company, from a dedicated local store.
+                    </p>
+                  </div>
+                  <div className="mt-6 flex items-center gap-5 border-t border-border/60 pt-4">
+                    <a
+                      href={TZ_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                    >
+                      Visit ecanetworks.co.tz
+                      <ArrowUpRight className="size-3.5" />
+                    </a>
+                  </div>
+                </div>
               </div>
 
               <div className="mt-8 flex items-center gap-2.5 text-sm">
