@@ -19,6 +19,7 @@ import { absUrl, ROBOTS_META } from "../lib/seo";
 import { Header } from "../components/site/Header";
 import { Footer } from "../components/site/Footer";
 import { FloatingActions } from "../components/site/FloatingActions";
+import { ConsentBanner } from "../components/site/ConsentBanner";
 import { AnnouncementBar } from "../components/site/AnnouncementBar";
 import { BusinessSchema } from "../components/site/BusinessSchema";
 import { Toaster } from "../components/ui/sonner";
@@ -163,6 +164,7 @@ function RootComponent() {
       </main>
       <Footer />
       <FloatingActions />
+      <ConsentBanner />
       <BusinessSchema />
       <Toaster />
     </div>

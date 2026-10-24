@@ -7,6 +7,12 @@ export const AGENCY = {
   name: "Ela Digitals",
   url: "https://elatech.co.ke",
 } as const;
+/** Official social profiles. Rendered in the footer and listed as sameAs in the Organization schema. */
+export const SOCIAL = [
+  { name: "Facebook", url: "https://www.facebook.com/ecanetwork" },
+  { name: "Instagram", url: "https://www.instagram.com/eca_networks/" },
+  { name: "TikTok", url: "https://www.tiktok.com/@eca.networks" },
+] as const;
 export const WHATSAPP_URL = "https://wa.me/254702309309";
 export const WHATSAPP_URL_ELDORET = "https://wa.me/254720309309";
 export const MAPS_URL =

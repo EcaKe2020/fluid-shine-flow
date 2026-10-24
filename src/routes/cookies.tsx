@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { COMPANY } from "@/lib/eca";
 import { Eyebrow, Heading, Lead, Panel, Reveal, Section } from "@/components/site/primitives";
+import { ChangeConsentButton } from "@/components/site/ConsentBanner";
 import { pageUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/cookies")({
@@ -10,7 +11,7 @@ export const Route = createFileRoute("/cookies")({
       {
         name: "description",
         content:
-          "What ECA Networks stores in your browser, how store referral tags work and how to clear or block cookies.",
+          "What ECA Networks stores in your browser, how Google Analytics runs only with your consent, and how to change your choice or clear cookies.",
       },
       { property: "og:title", content: "Cookie Policy | ECA Networks" },
       {
@@ -29,7 +30,11 @@ export const Route = createFileRoute("/cookies")({
 const ITEMS = [
   {
     title: "What we set",
-    body: "This brochure and quotation site does not set an advertising profile or use browser storage to identify you across other websites.",
+    body: "One entry in your browser remembers whether you accepted or declined analytics, so we only ask once. Nothing else is stored until you accept.",
+  },
+  {
+    title: "Google Analytics, only if you accept",
+    body: "With your consent we load Google Analytics 4 to count visits and see which pages help buyers. It sets first-party cookies (_ga and _ga_*) that last up to two years. Advertising features stay off, and nothing from Google loads before you say yes. Decline, or change your mind later, and those cookies are deleted.",
   },
   {
     title: "Referral tags to the store",
@@ -37,7 +42,7 @@ const ITEMS = [
   },
   {
     title: "Third party storage",
-    body: "Fonts load from Google. Embedded maps and the WhatsApp handoff are operated by their providers and may set their own cookies once you interact with them, under their policies rather than ours.",
+    body: "Fonts are served from this site, not from Google. Map links and the WhatsApp handoff open services run by their providers, which may set their own cookies once you use them, under their policies rather than ours.",
   },
   {
     title: "No advertising trackers",
@@ -59,7 +64,7 @@ function Cookies() {
       <div className="rise max-w-3xl">
         <Eyebrow>Cookie policy</Eyebrow>
         <Heading as="h1">
-          One preference stored, <span className="ink-text">nothing followed around</span>
+          One preference stored, <span className="ink-text">analytics only if you agree</span>
         </Heading>
         <Lead className="mt-5">
           {COMPANY.name} runs a brochure and quotation site, not an advertising network, so the
@@ -76,6 +81,10 @@ function Cookies() {
             </Panel>
           </Reveal>
         ))}
+      </div>
+
+      <div className="mt-10">
+        <ChangeConsentButton />
       </div>
 
       <div className="mt-10 flex flex-wrap gap-5 text-sm font-semibold">

@@ -8,6 +8,7 @@ import {
   COMPANY,
   LOCATIONS,
   shopUrl,
+  SOCIAL,
   SOLUTIONS,
   TZ_URL,
   WHATSAPP_URL,
@@ -138,6 +139,24 @@ export function Footer() {
                 Get stock alerts and buying guides in your inbox.
               </p>
               <Newsletter />
+              <div className="mt-10">
+                <p className="mono-label !text-[#4b5a6c]">Follow us</p>
+                <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                  {SOCIAL.map((s) => (
+                    <li key={s.name}>
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noreferrer me"
+                        className={LINK}
+                        aria-label={`ECA Networks on ${s.name}`}
+                      >
+                        {s.name} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
 

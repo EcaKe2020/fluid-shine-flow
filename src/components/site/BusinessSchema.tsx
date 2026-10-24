@@ -1,5 +1,5 @@
 import logo from "@/assets/logo.png";
-import { BRANDS, COMPANY, LOCATIONS, SHOP_URL, SITE_URL as SITE, SOLUTIONS } from "@/lib/eca";
+import { BRANDS, COMPANY, LOCATIONS, SHOP_URL, SITE_URL as SITE, SOCIAL, SOLUTIONS } from "@/lib/eca";
 import { absUrl, ORG_ID, WEBSITE_ID, pageUrl } from "@/lib/seo";
 
 /** Machine-readable opening hours per counter (the display strings in eca.ts are prose). */
@@ -41,7 +41,7 @@ export function BusinessSchema() {
         telephone: COMPANY.phone,
         description: COMPANY.tagline,
         slogan: "Fibre and network infrastructure, stocked in Kenya.",
-        sameAs: [SHOP_URL],
+        sameAs: [SHOP_URL, ...SOCIAL.map((s) => s.url)],
         knowsAbout: [
           "fibre optic cable supply",
           "ADSS and aerial fibre",

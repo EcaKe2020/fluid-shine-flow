@@ -41,7 +41,7 @@ const SECTIONS = [
   },
   {
     title: "Cookies and analytics",
-    body: "The site uses basic browser storage and aggregate traffic data only where needed to operate and improve the service. No advertising profiles are built from your visit.",
+    body: "If you accept analytics, Google Analytics 4 records how pages are used (pages viewed, approximate location, device and browser) so we can improve the site, and Google processes that data for us. Nothing is collected if you decline, advertising features are off, and no advertising profiles are built from your visit. The cookie policy page lets you change your choice.",
   },
   {
     title: "Data retention and access",
