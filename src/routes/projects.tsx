@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { ArrowRight, FolderGit2, GitCommitHorizontal, CheckCircle2 } from "lucide-react";
-import { CASE_STUDIES, SITE_URL } from "@/lib/eca";
+import { CASE_STUDIES } from "@/lib/eca";
 import rack from "@/assets/rack.jpg";
 import splicing from "@/assets/splicing.jpg";
 import {
@@ -10,6 +10,7 @@ import {
   Content,
 } from "@/components/site/primitives";
 import { PageSchema } from "@/components/site/PageSchema";
+import { pageUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/projects")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/projects` }],
+    links: [{ rel: "canonical", href: pageUrl(`/projects`) }],
   }),
   component: Projects,
 });
@@ -127,7 +128,7 @@ function Projects() {
               </p>
               <div className="mt-8 flex items-center gap-6">
                 <a
-                  href="/contact"
+                  href="/contact/"
                   className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-primary hover:text-primary/80 transition-colors"
                 >
                   Discuss your project <ArrowRight className="size-4" />

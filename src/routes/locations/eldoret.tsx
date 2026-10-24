@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Clock, MapPin, Phone, Truck } from "lucide-react";
 import eldoretShop from "@/assets/eldoret-shop.jpg";
-import { COMPANY, LOCATIONS, SITE_URL } from "@/lib/eca";
+import { COMPANY, LOCATIONS } from "@/lib/eca";
 import { FaqList } from "@/components/site/Faq";
 import {
   CtaBand,
@@ -14,6 +14,7 @@ import {
   Content,
 } from "@/components/site/primitives";
 import { PageSchema } from "@/components/site/PageSchema";
+import { pageUrl } from "@/lib/seo";
 
 const ELDORET = LOCATIONS.find((l) => l.city === "Eldoret")!;
 
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/locations/eldoret")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/locations/eldoret` }],
+    links: [{ rel: "canonical", href: pageUrl(`/locations/eldoret`) }],
   }),
   component: EldoretLocation,
 });
@@ -64,7 +65,7 @@ function EldoretLocation() {
       <PageSchema
         name="Eldoret counter"
         path="/locations/eldoret"
-        aboutId={`${SITE_URL}/#eldoret`}
+        aboutId={`${pageUrl(`/`)}#eldoret`}
         description="Eldoret counter of ECA Networks: address, opening hours, phone and stock for fibre, networking, CCTV and power equipment."
       />
 

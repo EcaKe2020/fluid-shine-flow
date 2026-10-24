@@ -87,11 +87,15 @@ for (const file of htmlFiles) {
       errors.push(`${routePath}: canonical is not an absolute ${SITE_URL} URL (${canon})`);
     } else {
       const canonPath = canon.slice(SITE_URL.length) || "/";
-      if (canonPath !== routePath) {
-        errors.push(`${routePath}: canonical points elsewhere (${canonPath})`);
+      // Pages are folders (about/index.html); the server 301s /about to /about/, so the
+      // canonical must be the slash form or it points at a redirect.
+      const expected = routePath === "/" ? "/" : `${routePath}/`;
+      if (canonPath !== expected) {
+        errors.push(`${routePath}: canonical is ${canonPath}, expected ${expected}`);
       }
-      if (canonPath !== "/" && canonPath.endsWith("/")) {
-        errors.push(`${routePath}: canonical has a trailing slash (${canonPath}), .htaccess policy is no trailing slash`);
+      const ogUrl = (html.match(/property="og:url" content="([^"]+)"/) || [])[1];
+      if (ogUrl && unescapeHtml(ogUrl) !== canon) {
+        warnings.push(`${routePath}: og:url (${ogUrl}) differs from canonical (${canon})`);
       }
       const prior = canonicals.get(canon);
       if (prior && prior !== routePath) warnings.push(`duplicate canonical "${canon}": ${prior} and ${routePath}`);
@@ -105,9 +109,10 @@ for (const file of htmlFiles) {
   else if (title.length > 70) warnings.push(`${routePath}: title is ${title.length} chars ("${title}")`);
   titles.set(title, [...(titles.get(title) ?? []), routePath]);
 
-  const desc = (html.match(/name="description" content="([^"]*)"/) || [])[1];
+  const rawDesc = (html.match(/name="description" content="([^"]*)"/) || [])[1];
+  const desc = rawDesc && unescapeHtml(rawDesc);
   if (!desc) errors.push(`${routePath}: missing meta description`);
-  else if (desc.length > 175) warnings.push(`${routePath}: description is ${desc.length} chars`);
+  else if (desc.length > 160) warnings.push(`${routePath}: description is ${desc.length} chars (aim for 120-160)`);
 
   // --- headings ---
   const h1Count = (html.match(/<h1[ >]/g) || []).length;
@@ -116,13 +121,42 @@ for (const file of htmlFiles) {
   // --- og:image ---
   if (!/property="og:image"/.test(html)) warnings.push(`${routePath}: missing og:image`);
 
-  // --- internal links: trailing slash + broken target ---
-  for (const m of html.matchAll(/<a\s[^>]*href="(\/[^"#]*)[^"]*"/g)) {
+  // --- images: every <img> needs an alt attribute ---
+  for (const m of html.matchAll(/<img\b[^>]*>/g)) {
+    if (!/\salt="/.test(m[0])) {
+      const src = (m[0].match(/src="([^"]+)"/) || [])[1];
+      warnings.push(`${routePath}: image without alt attribute (${src})`);
+    }
+  }
+
+  // --- internal links: must resolve, and page links must carry the trailing slash ---
+  for (const m of html.matchAll(/<a\s[^>]*href="(\/[^"#?]*)[^"]*"/g)) {
     const href = unescapeHtml(m[1]);
-    if (href === "/") continue;
-    if (href.endsWith("/")) warnings.push(`${routePath}: internal link with trailing slash (${href})`);
+    if (href === "/" || href === "") continue;
+    const isFile = /\.[a-z0-9]+$/i.test(href);
+    if (!isFile && !href.endsWith("/")) {
+      errors.push(`${routePath}: internal link ${href} has no trailing slash (costs a 301 hop)`);
+    }
     if (!pathExists(href)) errors.push(`${routePath}: broken internal link to ${href}`);
   }
+}
+
+// --- sitemap: every URL must be a real page, in its canonical (slash) form ---
+const sitemapPath = path.join(DIST, "sitemap.xml");
+if (fs.existsSync(sitemapPath)) {
+  const locs = [...fs.readFileSync(sitemapPath, "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  for (const loc of locs) {
+    if (!loc.startsWith(`${SITE_URL}/`)) {
+      errors.push(`sitemap: ${loc} is not on ${SITE_URL}`);
+      continue;
+    }
+    const p = loc.slice(SITE_URL.length);
+    if (!p.endsWith("/")) errors.push(`sitemap: ${loc} has no trailing slash (it 301s)`);
+    if (!pathExists(p)) errors.push(`sitemap: ${loc} has no matching page`);
+    if (canonicals.size && !canonicals.has(loc)) errors.push(`sitemap: ${loc} is not any page's canonical`);
+  }
+} else {
+  errors.push("sitemap.xml missing from the build");
 }
 
 for (const [title, pages] of titles) {

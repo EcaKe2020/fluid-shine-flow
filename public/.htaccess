@@ -1,36 +1,25 @@
 ErrorDocument 404 /404.html
 
-# ---- Canonical host, in two clean hops at most ----
-# Every URL on this site (canonical tags, sitemap, internal links) is written as
-# https://ecanetworks.co.ke/path with NO trailing slash. These rules make the server agree,
-# so a crawler never meets a page whose canonical points at a URL that itself redirects
-# (the #1 cause of "Redirect error" in Search Console).
+# ---- One canonical URL per page ----
+# Every page URL (canonical tags, sitemap, internal links) is written as
+# https://ecanetworks.co.ke/path/ WITH a trailing slash. Each route is a folder holding
+# index.html, and the server itself 301s /path to /path/, so the slash form is the one that
+# answers 200. We deliberately don't fight that with a slash-stripping rule: on this host it
+# would loop against the server's own redirect.
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # 1) force https and the apex host (no www) in a single redirect
+  # https and the apex host (no www), in a single redirect
   RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^www\.ecanetworks\.co\.ke$ [NC]
   RewriteRule ^(.*)$ https://ecanetworks.co.ke/$1 [L,R=301]
 
   # Old price-list URL: a real 301 rather than relying on the client-side router redirect,
   # which a non-JS crawler fetching this path directly would never see.
-  RewriteRule ^price-list/?$ /products [L,R=301]
-
-  # 2) once on the right host, strip a trailing slash on any route folder
-  #    (prerender writes about/index.html, so /about/ and /about both resolve;
-  #    this makes /about the one real URL and /about/ a single 301 to it)
-  RewriteCond %{REQUEST_FILENAME} -d
-  RewriteCond %{REQUEST_URI} ^/(.+)/$
-  RewriteRule ^(.+)/$ /$1 [L,R=301]
+  RewriteRule ^price-list/?$ /products/ [L,R=301]
 </IfModule>
 
-# Static prerendered site: each route is a folder with an index.html.
-# DirectorySlash off stops Apache's own implicit redirect from fighting rule (2) above.
 DirectoryIndex index.html
-<IfModule mod_dir.c>
-  DirectorySlash Off
-</IfModule>
 
 # Correct types for the machine-readable files (llms.txt must be plain text, no auth wall)
 <IfModule mod_mime.c>

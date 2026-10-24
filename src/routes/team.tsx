@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { COMPANY, SITE_URL } from "@/lib/eca";
+import { COMPANY } from "@/lib/eca";
 import {
   CtaBand,
   Eyebrow,
@@ -14,6 +14,7 @@ import {
 } from "@/components/site/primitives";
 import { Award, Zap, Briefcase, UserCheck, MapPin, Phone } from "lucide-react";
 import { PageSchema } from "@/components/site/PageSchema";
+import { pageUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/team")({
   head: () => ({
@@ -33,7 +34,7 @@ export const Route = createFileRoute("/team")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/team` }],
+    links: [{ rel: "canonical", href: pageUrl(`/team`) }],
   }),
   component: Team,
 });

@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import adss1 from "@/assets/hero-reels-adss-1.jpg";
-import adss2 from "@/assets/hero-reels-adss-2.jpg";
-import asu1 from "@/assets/hero-reels-asu-1.jpg";
-import asu2 from "@/assets/hero-reels-asu-2.jpg";
+import adss1 from "@/assets/hero-reels-adss-1.webp";
+import adss2 from "@/assets/hero-reels-adss-2.webp";
+import asu1 from "@/assets/hero-reels-asu-1.webp";
+import asu2 from "@/assets/hero-reels-asu-2.webp";
 
 const SLIDE_MS = 6500;
 
@@ -88,24 +88,15 @@ export function Hero() {
         ))}
       </div>
 
-      {/* Navy tint, legibility gradients, cobalt glow and grain keep the panel on-brand */}
-      <div className="absolute inset-0 bg-[#172433]/55" aria-hidden="true" />
-      <div
-        className="absolute inset-0 bg-gradient-to-t from-[#0f1a26] via-[#0f1a26]/45 to-transparent"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-r from-[#0f1a26]/80 via-[#0f1a26]/30 to-transparent"
-        aria-hidden="true"
-      />
-      <div className="hero-glow absolute inset-0" aria-hidden="true" />
+      {/* One navy fade: dense behind the copy (bottom left), clear toward the top right */}
+      <div className="hero-fade absolute inset-0" aria-hidden="true" />
       <div className="grain absolute inset-0" aria-hidden="true" />
 
       <div className="relative z-10 px-6 pb-12 pt-32 sm:px-10 md:px-16 md:pb-20">
         <p className="mono-label hero-copy-in !text-[#9db0ff]">Fibre · Networking · Surveillance</p>
         <h1
           id="hero-title"
-          className="display-xl hero-copy-in mt-6 max-w-[16ch] text-balance lg:max-w-[13ch]"
+          className="display-xl hero-copy-in mt-6 max-w-[16ch] text-balance xl:max-w-[13ch]"
           style={{ animationDelay: "80ms" }}
         >
           Build networks that never let you down
@@ -114,7 +105,7 @@ export function Hero() {
           className="hero-copy-in mt-8 flex max-w-4xl flex-col gap-8 md:flex-row md:items-center md:gap-10"
           style={{ animationDelay: "220ms" }}
         >
-          <Link to="/contact" className="btn-cobalt shrink-0 self-start">
+          <Link to="/contact/" className="btn-cobalt shrink-0 self-start">
             Get a Quote <span className="arrow">→</span>
           </Link>
           <p className="max-w-md text-lg leading-snug text-[#d4dbe6]">
@@ -124,7 +115,7 @@ export function Hero() {
         </div>
 
         {/* Slide caption + controls */}
-        <div className="mt-12 flex flex-col gap-4 lg:absolute lg:right-24 lg:top-32 lg:mt-0 lg:w-72">
+        <div className="mt-12 flex max-w-sm flex-col gap-4 xl:absolute xl:right-16 xl:top-28 xl:mt-0 xl:w-80 xl:max-w-none xl:rounded-2xl xl:bg-[#0f1a26]/55 xl:px-5 xl:pb-3 xl:pt-4 xl:backdrop-blur-md">
           <p key={active} className="mono-label hero-copy-in !text-[#fafafa]/85">
             {slide.caption}
           </p>

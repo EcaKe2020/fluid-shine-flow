@@ -13,7 +13,6 @@ User-agent: Applebot
 User-agent: YandexBot
 User-agent: Baiduspider
 User-agent: Slurp
-User-agent: Sogou web spider
 User-agent: PetalBot
 User-agent: Seznambot
 Allow: /
@@ -55,7 +54,6 @@ User-agent: Omgilibot
 User-agent: Timpibot
 User-agent: AI2Bot
 User-agent: Ai2Bot-Dolma
-User-agent: Kangaroo Bot
 User-agent: Webzio-Extended
 Allow: /
 
@@ -72,6 +70,5 @@ Allow: /
 # ---- Everyone else ----
 User-agent: *
 Allow: /
-Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 Sitemap: https://ecanetworks.co.ke/sitemap.xml

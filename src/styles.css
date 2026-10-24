@@ -1,9 +1,15 @@
 @import "tailwindcss" source(none);
+/* Self-hosted fonts: served from our own domain with the CSS, so there's no render-blocking
+   request to Google Fonts. Each file only downloads for the characters a page uses. */
+@import "@fontsource-variable/archivo/wght.css";
+@import "@fontsource-variable/unbounded/wght.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
 @source "../src";
 
 @theme inline {
-  --font-display: "Unbounded", "Archivo", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded Variable", "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --radius-xs: 6px;
@@ -1012,4 +1018,31 @@ h2 {
   /* fade the artwork out toward the top, where the link columns sit */
   mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.3) 35%, rgba(0, 0, 0, 0.78) 75%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.3) 35%, rgba(0, 0, 0, 0.78) 75%);
+}
+
+/* Hero photo fade: densest navy at the bottom-left corner where the headline sits,
+   easing out to fully clear toward the top right so the photo shows through. */
+.hero-fade {
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 135% 125% at 0% 100%,
+      rgba(12, 20, 31, 0.94) 0%,
+      rgba(12, 20, 31, 0.86) 28%,
+      rgba(12, 20, 31, 0.55) 52%,
+      rgba(12, 20, 31, 0.18) 72%,
+      rgba(12, 20, 31, 0) 88%
+    );
+}
+/* Phones and small tablets: the copy fills most of the panel, so carry the density further */
+@media (max-width: 767px) {
+  .hero-fade {
+    background: linear-gradient(
+      to top,
+      rgba(12, 20, 31, 0.94) 0%,
+      rgba(12, 20, 31, 0.84) 45%,
+      rgba(12, 20, 31, 0.45) 72%,
+      rgba(12, 20, 31, 0.1) 100%
+    );
+  }
 }

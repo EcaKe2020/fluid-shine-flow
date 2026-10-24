@@ -26,7 +26,9 @@ import {
 import { PRODUCT_ROWS } from "../src/lib/products";
 import { toIsoDate } from "../src/lib/seo";
 
-const url = (p: string) => `${SITE_URL}${p}`;
+/** Absolute URL. Pages end in a slash (matching the server and canonicals); files keep their name. */
+const url = (p: string) =>
+  /\.[a-z0-9]+$/i.test(p) || p.endsWith("/") ? `${SITE_URL}${p}` : `${SITE_URL}${p}/`;
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -99,7 +101,7 @@ function rss() {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>ECA Networks Guides</title>
-    <link>${SITE_URL}/guides</link>
+    <link>${url("/guides")}</link>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
     <description>Answer-first fibre, networking, ISP business, security and Starlink guides for Kenya from the ECA Networks technical desk.</description>
     <language>en-ke</language>

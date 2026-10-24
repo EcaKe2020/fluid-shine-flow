@@ -11,7 +11,7 @@ import {
   Boxes
 } from "lucide-react";
 import rack from "@/assets/rack.jpg";
-import { SITE_URL, SOLUTIONS } from "@/lib/eca";
+import { SOLUTIONS } from "@/lib/eca";
 import {
   CtaBand,
   Eyebrow,
@@ -27,6 +27,7 @@ import {
   CtaBanner,
 } from "@/components/site/primitives";
 import { PageSchema } from "@/components/site/PageSchema";
+import { pageUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/solutions/")({
   head: () => ({
@@ -46,7 +47,7 @@ export const Route = createFileRoute("/solutions/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/solutions` }],
+    links: [{ rel: "canonical", href: pageUrl(`/solutions`) }],
   }),
   component: SolutionsHub,
 });
@@ -170,7 +171,7 @@ function SolutionsHub() {
                 <Reveal key={s.slug} delay={i * 80}>
                   <CardContentWrapper>
                     <Link 
-                      to="/solutions/$slug" 
+                      to="/solutions/$slug/" 
                       params={{ slug: s.slug }} 
                       className="group block h-full"
                     >

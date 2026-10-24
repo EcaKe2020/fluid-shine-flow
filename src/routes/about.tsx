@@ -8,10 +8,11 @@ import aerial from "@/assets/aerial.jpg";
 import logistics from "@/assets/logistics.jpg";
 import tanzaniaShop from "@/assets/tanzania-shop.jpg";
 
-import { BRANDS, CAREERS, CERTIFICATIONS, COMPANY, SITE_URL, STATS, TZ_URL } from "@/lib/eca";
+import { BRANDS, CAREERS, CERTIFICATIONS, COMPANY, STATS, TZ_URL } from "@/lib/eca";
 import { CtaBand, Section, Content } from "@/components/site/primitives";
 import { FaqList } from "@/components/site/Faq";
 import { PageSchema } from "@/components/site/PageSchema";
+import { pageUrl } from "@/lib/seo";
 
 const ABOUT_FAQS = [
   {
@@ -51,7 +52,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "ECA Networks is a Nairobi supplier of genuine networking equipment serving ISPs, contractors, SMEs and county projects across Kenya since 2020. Brands, warranty and team.",
+          "Nairobi supplier of genuine networking equipment for ISPs, contractors, SMEs and county projects across Kenya since 2020: brands we stock, warranty and team.",
       },
       {
         property: "og:title",
@@ -63,10 +64,10 @@ export const Route = createFileRoute("/about")({
           "A Nairobi counter run by engineers. Genuine stock, local warranty and quotations procurement can file, serving Kenya since 2020.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: `${SITE_URL}/about` },
+      { property: "og:url", content: pageUrl(`/about`) },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/about` }],
+    links: [{ rel: "canonical", href: pageUrl(`/about`) }],
   }),
   component: About,
 });
@@ -117,7 +118,7 @@ const PRINCIPLES = [
 function About() {
   return (
     <>
-      <PageSchema name="About ECA Networks" path="/about" type="AboutPage" description="ECA Networks is a Nairobi supplier of genuine networking equipment serving ISPs, contractors, SMEs and county projects across Kenya since 2020. Brands, warranty and team." />
+      <PageSchema name="About ECA Networks" path="/about" type="AboutPage" description="Nairobi supplier of genuine networking equipment for ISPs, contractors, SMEs and county projects across Kenya since 2020: brands we stock, warranty and team." />
       <Section className="pt-20 sm:pt-32 pb-12">
         <Content>
           {/* High-End Editorial Hero Layout */}

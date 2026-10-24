@@ -189,7 +189,7 @@ export function Lead({
 
 export function QuoteButton({ label = "Get a Quote" }: { label?: string }) {
   return (
-    <Link to="/contact" className="btn-cobalt">
+    <Link to="/contact/" className="btn-cobalt">
       {label}
       <span className="arrow" aria-hidden="true">
         →

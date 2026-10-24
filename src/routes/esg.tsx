@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FileCheck2, Leaf, Recycle, ShieldCheck, Users } from "lucide-react";
-import { SITE_URL } from "@/lib/eca";
+
 import { FaqList } from "@/components/site/Faq";
 import {
   CtaBand,
@@ -13,6 +13,7 @@ import {
   Section,
 } from "@/components/site/primitives";
 import { PageSchema } from "@/components/site/PageSchema";
+import { pageUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/esg")({
   head: () => ({
@@ -21,7 +22,7 @@ export const Route = createFileRoute("/esg")({
       {
         name: "description",
         content:
-          "How ECA Networks approaches environmental responsibility, ethical sourcing, worker safety and the compliance documents procurement teams request for tenders in Kenya.",
+          "How ECA Networks handles environmental responsibility, ethical sourcing, worker safety and the compliance documents Kenyan tenders ask for.",
       },
       { property: "og:title", content: "ESG and Compliance | ECA Networks" },
       {
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/esg")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/esg` }],
+    links: [{ rel: "canonical", href: pageUrl(`/esg`) }],
   }),
   component: Esg,
 });
@@ -87,7 +88,7 @@ const FAQS = [
 function Esg() {
   return (
     <>
-      <PageSchema name="ESG and compliance" path="/esg" type="WebPage" description="How ECA Networks approaches environmental responsibility, ethical sourcing, worker safety and the compliance documents procurement teams request for tenders in Kenya." />
+      <PageSchema name="ESG and compliance" path="/esg" type="WebPage" description="How ECA Networks handles environmental responsibility, ethical sourcing, worker safety and the compliance documents Kenyan tenders ask for." />
       <Section className="pt-10 sm:pt-16">
         <div className="rise">
           <Eyebrow>ESG and compliance</Eyebrow>

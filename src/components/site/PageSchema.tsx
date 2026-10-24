@@ -1,5 +1,4 @@
-import { SITE_URL } from "@/lib/eca";
-import { breadcrumbLd, graph, ORG_ID, WEBSITE_ID } from "@/lib/seo";
+import { breadcrumbLd, graph, ORG_ID, pageUrl, WEBSITE_ID } from "@/lib/seo";
 import { Jsonld } from "./primitives";
 
 type PageType = "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
@@ -28,7 +27,7 @@ export function PageSchema({
   /** @id of the entity the page is about. Defaults to the organisation. */
   aboutId?: string;
 }) {
-  const url = `${SITE_URL}${path}`;
+  const url = pageUrl(path);
   return (
     <Jsonld
       data={graph(

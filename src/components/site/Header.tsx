@@ -1,29 +1,29 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.webp";
 import { COMPANY, SOLUTIONS } from "@/lib/eca";
 import { ANNOUNCEMENT_HEIGHT } from "./AnnouncementBar";
 import { Beams } from "./Beams";
 
 const NAV = [
-  { to: "/solutions", label: "Solutions", dropdown: true },
-  { to: "/products", label: "Products", dropdown: false },
-  { to: "/projects", label: "Projects", dropdown: false },
-  { to: "/guides", label: "Guides", dropdown: false },
-  { to: "/about", label: "About", dropdown: false },
+  { to: "/solutions/", label: "Solutions", dropdown: true },
+  { to: "/products/", label: "Products", dropdown: false },
+  { to: "/projects/", label: "Projects", dropdown: false },
+  { to: "/guides/", label: "Guides", dropdown: false },
+  { to: "/about/", label: "About", dropdown: false },
 ] as const;
 
 const MOBILE_NAV = [
-  { to: "/solutions", label: "Solutions" },
-  { to: "/products", label: "Products" },
-  { to: "/services", label: "What we do" },
-  { to: "/industries", label: "Industries" },
-  { to: "/projects", label: "Projects" },
-  { to: "/tools", label: "Tools" },
-  { to: "/guides", label: "Guides" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
+  { to: "/solutions/", label: "Solutions" },
+  { to: "/products/", label: "Products" },
+  { to: "/services/", label: "What we do" },
+  { to: "/industries/", label: "Industries" },
+  { to: "/projects/", label: "Projects" },
+  { to: "/tools/", label: "Tools" },
+  { to: "/guides/", label: "Guides" },
+  { to: "/about/", label: "About" },
+  { to: "/contact/", label: "Contact" },
 ] as const;
 
 /** Gap between the viewport edge (or announcement bar) and the floating nav pill. */
@@ -105,7 +105,7 @@ export function Header() {
                       {SOLUTIONS.map((s) => (
                         <Link
                           key={s.slug}
-                          to="/solutions/$slug"
+                          to="/solutions/$slug/"
                           params={{ slug: s.slug }}
                           className="group/item block rounded-2xl px-4 py-3 transition-colors hover:bg-[#e2e8f0]"
                         >
@@ -136,12 +136,12 @@ export function Header() {
 
           <div className="ml-auto hidden items-center gap-3 lg:ml-0 lg:flex">
             <Link
-              to="/industries"
+              to="/industries/"
               className="btn-outline hidden !px-5 !py-3.5 !text-[0.75rem] xl:inline-flex"
             >
               For Contractors
             </Link>
-            <Link to="/contact" className="btn-cobalt !px-6 !py-3.5 !text-[0.75rem]">
+            <Link to="/contact/" className="btn-cobalt !px-6 !py-3.5 !text-[0.75rem]">
               Get a Quote
             </Link>
           </div>
@@ -206,10 +206,10 @@ export function Header() {
             </ul>
           </nav>
           <div className="container-x relative grid gap-3 pb-8 pt-4">
-            <Link to="/contact" onClick={() => setOpen(false)} className="btn-cobalt">
+            <Link to="/contact/" onClick={() => setOpen(false)} className="btn-cobalt">
               Get a Quote <span className="arrow">→</span>
             </Link>
-            <Link to="/industries" onClick={() => setOpen(false)} className="btn-outline">
+            <Link to="/industries/" onClick={() => setOpen(false)} className="btn-outline">
               For Contractors
             </Link>
           </div>

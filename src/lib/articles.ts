@@ -1797,14 +1797,14 @@ export const ARTICLES: Article[] = [
     read: "6 min read",
     updated: "24 October 2026",
     answer:
-      "We rebuilt ecanetworks.co.ke as prerendered HTML so search engines and AI assistants can read every page without running scripts, added structured data and answer-first guides, and published machine-readable files such as a sitemap and llms.txt. The work was done with Ela Digitals, the Nairobi agency that builds and maintains this site.",
+      "We rebuilt ecanetworks.co.ke as prerendered HTML so search engines and AI assistants can read every page without running scripts, added structured data and answer-first guides, and published machine-readable files such as a sitemap and llms.txt. We did the work alongside our SEO partners, including Ela Digitals, a Nairobi digital agency.",
     intro:
       "Buyers no longer only search for a supplier. They ask an AI assistant which one to call. This is what we changed so our answers get found and quoted, written up so ISPs and installers can apply the same steps to their own sites.",
     partner: {
       name: "Ela Digitals",
       url: "https://elatech.co.ke",
       relationship:
-        "Ela Digitals builds and maintains this website for ECA Networks. This guide describes our own project with them; it is not an independent review.",
+        "Ela Digitals is one of the SEO partners ECA Networks works with. This guide describes our own project; it is not an independent review.",
     },
     sections: [
       {
@@ -1848,9 +1848,9 @@ export const ARTICLES: Article[] = [
         ],
       },
       {
-        heading: "Who built it: Ela Digitals",
+        heading: "Who we work with: Ela Digitals",
         paragraphs: [
-          "Ela Digitals, online at elatech.co.ke, is a Nairobi digital agency. It built and maintains this website for us, and we name it here because a guide about our site would be incomplete without saying who did the work.",
+          "The site was rebuilt by a small team of web designers and SEO specialists rather than a single vendor. One of our SEO partners is Ela Digitals, a Nairobi digital agency online at elatech.co.ke, and we name it here because a write-up of this project would be incomplete without crediting who we worked with.",
           "Its published services cover web and app development, branding and photography, business email, SEO, answer engine optimisation (AEO) and generative engine optimisation (GEO), Google Ads, social media, AI integration and analytics. It also commits to handing clients every account, credential and file, with no lock-in, which is what we would ask of any supplier.",
         ],
       },
@@ -1872,8 +1872,8 @@ export const ARTICLES: Article[] = [
     ],
     faqs: [
       {
-        q: "Who built the ECA Networks website?",
-        a: "Ela Digitals, a Nairobi digital agency at elatech.co.ke, builds and maintains the site for ECA Networks.",
+        q: "Who does ECA Networks work with on SEO?",
+        a: "A small team of web designers and SEO specialists, including Ela Digitals, a Nairobi digital agency at elatech.co.ke.",
       },
       {
         q: "Can AI assistants like ChatGPT read this website?",
@@ -1881,7 +1881,7 @@ export const ARTICLES: Article[] = [
       },
       {
         q: "Does ECA Networks build websites for ISPs?",
-        a: "No. We supply network equipment. For a website, we can point you to Ela Digitals, the agency behind this one.",
+        a: "No. We supply network equipment. For a website or SEO work, we can point you to Ela Digitals, one of the partners we work with.",
       },
       {
         q: "What is the cheapest step that makes the biggest difference?",

@@ -13,9 +13,9 @@ import {
 import type { ComponentType } from "react";
 import { FaqList } from "@/components/site/Faq";
 import { ARTICLES, getArticle, PILLARS, articlesByPillar, type Pillar } from "@/lib/articles";
-import { SITE_URL } from "@/lib/eca";
+
 import { guideImage } from "@/lib/guide-images";
-import { absUrl, breadcrumbLd, graph, ORG_ID, toIsoDate } from "@/lib/seo";
+import { absUrl, breadcrumbLd, graph, ORG_ID, toIsoDate, pageUrl } from "@/lib/seo";
 import { CtaBand, Jsonld, Section, Content } from "@/components/site/primitives";
 
 export const Route = createFileRoute("/guides/")({
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/guides/")({
       {
         name: "description",
         content:
-          "Answer-first guides on fibre pricing, MikroTik setup, starting an ISP, CCTV costs and Starlink in Kenya, written from what the ECA Networks technical desk sees in the field.",
+          "Answer-first guides on fibre pricing, MikroTik setup, starting an ISP, CCTV costs and Starlink in Kenya, from the ECA Networks technical desk.",
       },
       { property: "og:title", content: "Fibre, Networking and ISP Guides for Kenya | ECA Networks" },
       {
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/guides/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/guides` }],
+    links: [{ rel: "canonical", href: pageUrl(`/guides`) }],
   }),
   component: Guides,
 });
@@ -75,8 +75,8 @@ function Guides() {
         data={graph(
           {
             "@type": "Blog",
-            "@id": `${SITE_URL}/guides#blog`,
-            url: `${SITE_URL}/guides`,
+            "@id": `${pageUrl(`/guides`)}#blog`,
+            url: pageUrl(`/guides`),
             name: "ECA Networks Guides",
             inLanguage: "en-KE",
             publisher: { "@id": ORG_ID },
@@ -84,8 +84,8 @@ function Guides() {
               "Answer-first fibre, networking, ISP business, security and Starlink guidance for Kenya.",
             blogPost: ARTICLES.map((a) => ({
               "@type": "BlogPosting",
-              "@id": `${SITE_URL}/guides/${a.slug}#article`,
-              url: `${SITE_URL}/guides/${a.slug}`,
+              "@id": `${pageUrl(`/guides/${a.slug}`)}#article`,
+              url: pageUrl(`/guides/${a.slug}`),
               headline: a.title,
               description: a.answer,
               image: absUrl(guideImage(a.slug, a.pillar).src),
@@ -119,7 +119,7 @@ function Guides() {
               </p>
               <div className="mt-8 flex items-center gap-6">
                 <Link
-                  to="/tools"
+                  to="/tools/"
                   className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-primary hover:text-primary/80 transition-colors"
                 >
                   Try the calculators <ArrowRight className="size-4" />
@@ -152,7 +152,7 @@ function Guides() {
         <Section className="pb-20">
           <Content>
             <Link
-              to="/guides/$slug"
+              to="/guides/$slug/"
               params={{ slug: featured.slug }}
               className="group grid overflow-hidden rounded-3xl bg-[#172433] text-[#fafafa] lg:grid-cols-12"
             >
@@ -207,7 +207,7 @@ function Guides() {
                 {items.map((a) => (
                   <Link
                     key={a.slug}
-                    to="/guides/$slug"
+                    to="/guides/$slug/"
                     params={{ slug: a.slug }}
                     className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/50"
                   >

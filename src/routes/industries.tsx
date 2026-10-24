@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { CheckCircle2, Building2, ArrowRight } from "lucide-react";
-import { INDUSTRIES, SITE_URL } from "@/lib/eca";
+import { INDUSTRIES } from "@/lib/eca";
 import {
   CtaBand,
   Section,
   Content,
 } from "@/components/site/primitives";
 import { PageSchema } from "@/components/site/PageSchema";
+import { pageUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/industries")({
   head: () => ({
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/industries")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/industries` }],
+    links: [{ rel: "canonical", href: pageUrl(`/industries`) }],
   }),
   component: Industries,
 });
@@ -147,7 +148,7 @@ function Industries() {
               </p>
               <div className="mt-8 flex items-center gap-6">
                 <a 
-                  href="/contact" 
+                  href="/contact/" 
                   className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-primary hover:text-primary/80 transition-colors"
                 >
                   Request Procurement Quote <ArrowRight className="size-4" />

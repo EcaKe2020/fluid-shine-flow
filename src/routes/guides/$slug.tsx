@@ -1,9 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { ARTICLES, getArticle } from "@/lib/articles";
-import { SITE_URL } from "@/lib/eca";
+
 import { guideImage } from "@/lib/guide-images";
-import { absUrl, breadcrumbLd, graph, ORG_ID, seoTitle, snippet, toIsoDate, WEBSITE_ID } from "@/lib/seo";
+import { absUrl, breadcrumbLd, graph, ORG_ID, seoTitle, snippet, toIsoDate, WEBSITE_ID, pageUrl } from "@/lib/seo";
 import { SHOP_CATEGORIES, shopCategoryUrl } from "@/lib/shop";
 import { Button } from "@/components/ui/button";
 import { FaqList } from "@/components/site/Faq";
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/guides/$slug")({
       { property: "og:title", content: seoTitle(loaderData.slug, loaderData.title) },
       { property: "og:description", content: snippet(loaderData.answer) },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: `${SITE_URL}/guides/${loaderData.slug}` },
+      { property: "og:url", content: pageUrl(`/guides/${loaderData.slug}`) },
       { property: "og:image", content: absUrl(guideImage(loaderData.slug, loaderData.pillar).src) },
       { property: "og:image:alt", content: guideImage(loaderData.slug, loaderData.pillar).alt },
       { property: "article:section", content: loaderData.pillar },
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/guides/$slug")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: absUrl(guideImage(loaderData.slug, loaderData.pillar).src) },
     ] : [],
-    links: loaderData ? [{ rel: "canonical", href: `${SITE_URL}/guides/${loaderData.slug}` }] : [],
+    links: loaderData ? [{ rel: "canonical", href: pageUrl(`/guides/${loaderData.slug}`) }] : [],
   }),
   component: ArticlePage,
 });
@@ -48,7 +48,7 @@ function ArticlePage() {
         data={graph(
           {
             "@type": "BlogPosting",
-            "@id": `${SITE_URL}/guides/${article.slug}#article`,
+            "@id": `${pageUrl(`/guides/${article.slug}`)}#article`,
             headline: article.title,
             description: article.answer,
             abstract: article.answer,
@@ -64,7 +64,7 @@ function ArticlePage() {
               .flatMap((s) => s.paragraphs)
               .join(" ")
               .split(/\s+/).length,
-            mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/guides/${article.slug}` },
+            mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl(`/guides/${article.slug}`) },
             speakable: {
               "@type": "SpeakableSpecification",
               cssSelector: ["[data-speakable]"],
@@ -80,7 +80,7 @@ function ArticlePage() {
       />
       <Section className="page-pad pb-12 pt-28 sm:pt-36">
         <div className="mx-auto max-w-4xl">
-          <Link to="/guides" className="inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft className="size-4" /> All guides</Link>
+          <Link to="/guides/" className="inline-flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft className="size-4" /> All guides</Link>
           <p className="mt-12 text-xs font-bold uppercase tracking-[0.18em] text-primary">{article.pillar} · {article.read}</p>
           <h1 data-speakable className="mt-5 text-[clamp(1.6rem,3.4vw,2.9rem)] leading-[1.1] tracking-[-0.02em] text-foreground">{article.title}</h1>
           <p className="mt-6 text-sm text-muted-foreground">By the ECA Networks technical desk · Last updated {article.updated}</p>
@@ -219,7 +219,7 @@ function ArticlePage() {
       <Section className="py-16">
         <div className="mx-auto max-w-5xl">
           <h2 className="text-center text-3xl font-bold text-foreground">Related reading</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-3">{related.map((item) => <article key={item.slug} className="sheen flex h-full flex-col p-6"><p className="text-xs font-bold uppercase text-primary">{item.pillar}</p><h3 className="mt-3 text-lg font-bold text-foreground">{item.title}</h3><Button asChild variant="link" className="mt-5 h-auto justify-start p-0"><Link to="/guides/$slug" params={{ slug: item.slug }}>Read guide <ArrowRight /></Link></Button></article>)}</div>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">{related.map((item) => <article key={item.slug} className="sheen flex h-full flex-col p-6"><p className="text-xs font-bold uppercase text-primary">{item.pillar}</p><h3 className="mt-3 text-lg font-bold text-foreground">{item.title}</h3><Button asChild variant="link" className="mt-5 h-auto justify-start p-0"><Link to="/guides/$slug/" params={{ slug: item.slug }}>Read guide <ArrowRight /></Link></Button></article>)}</div>
         </div>
       </Section>
       <CtaBand title="Need help with the specification?" body="Send the drawing, quantities or site notes. The technical desk will check the parts before you order." />

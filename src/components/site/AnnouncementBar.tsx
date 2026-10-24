@@ -10,7 +10,7 @@ const MESSAGES = [
   {
     text: "Orders confirmed before 2pm leave Nairobi the same working day.",
     label: "Get a quote",
-    to: "/contact",
+    to: "/contact/",
   },
   {
     text: "Live stock and trade pricing are on the ECA Networks online store.",
@@ -20,7 +20,7 @@ const MESSAGES = [
   {
     text: "Two counters, one stock position: Nairobi and Eldoret.",
     label: "Find a counter",
-    to: "/locations/nairobi",
+    to: "/locations/nairobi/",
   },
 ] as const;
 

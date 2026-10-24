@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SITE_URL } from "@/lib/eca";
+
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { ArrowUpRight, Download, FileText, ShoppingCart, Truck, Warehouse } from "lucide-react";
 import { ProductTable } from "@/components/site/ProductTable";
@@ -19,6 +19,7 @@ import {
 import { PageSchema } from "@/components/site/PageSchema";
 import { PRODUCT_ROWS, type ProductRow } from "@/lib/products";
 import { SHOP_CATEGORIES, shopCategoryUrl, type ShopCategoryKey } from "@/lib/shop";
+import { pageUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/products")({
   head: () => ({
@@ -38,7 +39,7 @@ export const Route = createFileRoute("/products")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/products` }],
+    links: [{ rel: "canonical", href: pageUrl(`/products`) }],
   }),
   component: ProductsPage,
 });

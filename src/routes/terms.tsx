@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { COMPANY, SITE_URL } from "@/lib/eca";
+import { COMPANY } from "@/lib/eca";
 import { Eyebrow, Heading, Lead, Panel, Reveal, Section } from "@/components/site/primitives";
+import { pageUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
@@ -9,7 +10,7 @@ export const Route = createFileRoute("/terms")({
       {
         name: "description",
         content:
-          "Trading terms for ECA Networks Ltd: quotations, pricing and VAT, payment, delivery and risk, warranty claims, returns and liability for supplied network equipment.",
+          "Trading terms for ECA Networks Ltd: quotations, pricing and VAT, payment, delivery, warranty claims, returns and liability for network equipment.",
       },
       { property: "og:title", content: "Terms and Conditions | ECA Networks" },
       {
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/terms")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/terms` }],
+    links: [{ rel: "canonical", href: pageUrl(`/terms`) }],
   }),
   component: Terms,
 });
@@ -90,10 +91,10 @@ function Terms() {
       </div>
 
       <div className="mt-10 flex flex-wrap gap-5 text-sm font-semibold">
-        <Link to="/privacy" className="text-primary hover:underline">
+        <Link to="/privacy/" className="text-primary hover:underline">
           Privacy policy
         </Link>
-        <Link to="/cookies" className="text-primary hover:underline">
+        <Link to="/cookies/" className="text-primary hover:underline">
           Cookie policy
         </Link>
       </div>

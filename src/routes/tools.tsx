@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { shopUrl, SITE_URL } from "@/lib/eca";
+import { shopUrl } from "@/lib/eca";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { useMemo, useState } from "react";
 import { Cable, Calculator, Copy, ArrowRight, Wrench } from "lucide-react";
@@ -10,6 +10,7 @@ import {
   Content,
 } from "@/components/site/primitives";
 import { PageSchema } from "@/components/site/PageSchema";
+import { pageUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/tools")({
   head: () => ({
@@ -18,7 +19,7 @@ export const Route = createFileRoute("/tools")({
       {
         name: "description",
         content:
-          "Two free B2B tools: estimate a structured cabling bill of materials from outlet counts, and choose the right fibre cable type for an aerial, ducted or indoor route.",
+          "Free tools: estimate a structured cabling bill of materials from outlet counts, and pick the right fibre cable for an aerial, ducted or indoor route.",
       },
       { property: "og:title", content: "Interactive Tools | ECA Networks" },
       {
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/tools")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/tools` }],
+    links: [{ rel: "canonical", href: pageUrl(`/tools`) }],
   }),
   component: Tools,
 });
@@ -196,7 +197,7 @@ function BomCalculator() {
           <span>Copy the list</span>
         </button>
         <a
-          href="/contact"
+          href="/contact/"
           className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-primary hover:text-primary/80 transition-colors"
         >
           Request availability <ArrowRight className="size-4" />
@@ -329,7 +330,7 @@ function CableSelector() {
 
       <div className="mt-8 pt-6 border-t border-border/60 flex flex-wrap gap-6 items-center">
         <a
-          href="/contact"
+          href="/contact/"
           className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-primary hover:text-primary/80 transition-colors"
         >
           Confirm with an engineer <ArrowRight className="size-4" />
@@ -350,7 +351,7 @@ function CableSelector() {
 function Tools() {
   return (
     <>
-      <PageSchema name="Calculators and tools" path="/tools" type="WebPage" description="Two free B2B tools: estimate a structured cabling bill of materials from outlet counts, and choose the right fibre cable type for an aerial, ducted or indoor route." />
+      <PageSchema name="Calculators and tools" path="/tools" type="WebPage" description="Free tools: estimate a structured cabling bill of materials from outlet counts, and pick the right fibre cable for an aerial, ducted or indoor route." />
       {/* High-End Editorial Hero Layout */}
       <Section className="pt-20 sm:pt-32 pb-16 border-b border-border/80">
         <Content>

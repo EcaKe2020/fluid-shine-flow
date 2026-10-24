@@ -10,6 +10,10 @@ import {
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+// Same files the @font-face rules in styles.css point at (Vite dedupes them by content), so
+// preloading starts the headline and body fonts in parallel with the stylesheet.
+import archivoLatin from "@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url";
+import unboundedLatin from "@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url";
 import ogImage from "../assets/counter.jpg";
 import { absUrl, ROBOTS_META } from "../lib/seo";
 import { Header } from "../components/site/Header";
@@ -105,6 +109,8 @@ export const Route = createRootRoute({
       { name: "twitter:image", content: absUrl(ogImage) },
     ],
     links: [
+      { rel: "preload", href: unboundedLatin, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
+      { rel: "preload", href: archivoLatin, as: "font", type: "font/woff2", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -122,12 +128,6 @@ export const Route = createRootRoute({
         type: "text/markdown",
         title: "ECA Networks, summary for AI assistants",
         href: "/llms.txt",
-      },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@200..700&display=swap",
       },
     ],
   }),

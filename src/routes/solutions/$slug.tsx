@@ -2,7 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import splicing from "@/assets/splicing.jpg";
 import rack from "@/assets/rack.jpg";
 import warehouse from "@/assets/warehouse.jpg";
-import { SITE_URL, SOLUTIONS } from "@/lib/eca";
+import { SOLUTIONS } from "@/lib/eca";
 import { FaqList } from "@/components/site/Faq";
 import {
   CtaBand,
@@ -20,7 +20,7 @@ import {
 } from "@/components/site/primitives";
 import clsx from "clsx";
 import { PageSchema } from "@/components/site/PageSchema";
-import { ORG_ID } from "@/lib/seo";
+import { ORG_ID, pageUrl } from "@/lib/seo";
 
 type Detail = {
   image: string;
@@ -243,7 +243,7 @@ export const Route = createFileRoute("/solutions/$slug")({
       links: [
         {
           rel: "canonical",
-          href: `${SITE_URL}/solutions/${params.slug}`,
+          href: pageUrl(`/solutions/${params.slug}`),
         },
       ],
     };
@@ -264,10 +264,10 @@ function SolutionPage() {
         extra={[
           {
             "@type": "Service",
-            "@id": `${SITE_URL}/solutions/${solution.slug}#service`,
+            "@id": `${pageUrl(`/solutions/${solution.slug}`)}#service`,
             serviceType: solution.title,
             name: solution.title,
-            url: `${SITE_URL}/solutions/${solution.slug}`,
+            url: pageUrl(`/solutions/${solution.slug}`),
             provider: { "@id": ORG_ID },
             areaServed: { "@type": "Country", name: "Kenya" },
             description: detail.answer,

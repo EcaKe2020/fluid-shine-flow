@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
-import footerWaves from "@/assets/footer-waves.jpg";
-import logo from "@/assets/logo.png";
+import footerWaves from "@/assets/footer-waves.webp";
+import logo from "@/assets/logo.webp";
 import {
   AGENCY,
   COMPANY,
@@ -15,20 +15,20 @@ import {
 } from "@/lib/eca";
 
 const COMPANY_LINKS = [
-  { to: "/about", label: "About ECA Networks" },
-  { to: "/services", label: "What we do" },
-  { to: "/projects", label: "Reference projects" },
-  { to: "/team", label: "Engineering team" },
-  { to: "/esg", label: "ESG and compliance" },
-  { to: "/contact", label: "Contact" },
+  { to: "/about/", label: "About ECA Networks" },
+  { to: "/services/", label: "What we do" },
+  { to: "/projects/", label: "Reference projects" },
+  { to: "/team/", label: "Engineering team" },
+  { to: "/esg/", label: "ESG and compliance" },
+  { to: "/contact/", label: "Contact" },
 ] as const;
 
 const RESOURCE_LINKS = [
-  { to: "/guides", label: "Buying guides" },
-  { to: "/tools", label: "Calculators and tools" },
-  { to: "/products", label: "Product catalogue" },
-  { to: "/price-list", label: "Price list" },
-  { to: "/industries", label: "Who we serve" },
+  { to: "/guides/", label: "Buying guides" },
+  { to: "/tools/", label: "Calculators and tools" },
+  { to: "/products/", label: "Product catalogue" },
+  { to: "/price-list/", label: "Price list" },
+  { to: "/industries/", label: "Who we serve" },
 ] as const;
 
 const LINK = "link-sweep text-[16px] text-[#0d0d0d] hover:text-[#2244e0]";
@@ -93,7 +93,7 @@ export function Footer() {
               <ul className="mt-5 space-y-3.5">
                 {SOLUTIONS.map((s) => (
                   <li key={s.slug}>
-                    <Link to="/solutions/$slug" params={{ slug: s.slug }} className={LINK}>
+                    <Link to="/solutions/$slug/" params={{ slug: s.slug }} className={LINK}>
                       {s.title}
                     </Link>
                   </li>
@@ -191,22 +191,22 @@ export function Footer() {
             <ul className="flex flex-wrap gap-x-7 gap-y-2 text-[15px] text-[#2d3948]">
               <li>© {new Date().getFullYear()} {COMPANY.name}</li>
               <li>
-                <Link to="/privacy" className="link-sweep hover:text-[#0d0d0d]">
+                <Link to="/privacy/" className="link-sweep hover:text-[#0d0d0d]">
                   Privacy
                 </Link>
               </li>
               <li>
-                <Link to="/terms" className="link-sweep hover:text-[#0d0d0d]">
+                <Link to="/terms/" className="link-sweep hover:text-[#0d0d0d]">
                   Terms
                 </Link>
               </li>
               <li>
-                <Link to="/cookies" className="link-sweep hover:text-[#0d0d0d]">
+                <Link to="/cookies/" className="link-sweep hover:text-[#0d0d0d]">
                   Cookie preferences
                 </Link>
               </li>
               <li>
-                Website by{" "}
+                SEO partner:{" "}
                 <a
                   href={AGENCY.url}
                   target="_blank"

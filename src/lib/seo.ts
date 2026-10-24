@@ -7,10 +7,20 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 /** Maximum snippet, image and video previews: what search and answer engines need to quote us. */
 export const ROBOTS_META = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
 
-/** Absolute URL for a site path or a bundled asset path. */
+/** Absolute URL for a bundled asset or file path (images, feeds). Use pageUrl() for pages. */
 export function absUrl(pathOrUrl: string) {
   if (/^https?:\/\//.test(pathOrUrl)) return pathOrUrl;
   return `${SITE_URL}${pathOrUrl.startsWith("/") ? "" : "/"}${pathOrUrl}`;
+}
+
+/**
+ * Canonical absolute URL for a page. Every page URL ends in a slash: the prerender writes
+ * each route as a folder (about/index.html) and the web server 301s /about to /about/, so
+ * the slash form is the only one that answers 200 without a redirect.
+ */
+export function pageUrl(path: string) {
+  const clean = path.split("#")[0]!.replace(/\/+$/, "");
+  return `${SITE_URL}${clean}/`;
 }
 
 const MONTHS: Record<string, string> = {
@@ -44,7 +54,7 @@ export function breadcrumbLd(items: { name: string; path: string }[]) {
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: absUrl(item.path),
+      item: pageUrl(item.path),
     })),
   };
 }

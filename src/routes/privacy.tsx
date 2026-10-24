@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { COMPANY, SITE_URL } from "@/lib/eca";
+import { COMPANY } from "@/lib/eca";
 import { Eyebrow, Heading, Lead, Panel, Reveal, Section } from "@/components/site/primitives";
+import { pageUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -9,7 +10,7 @@ export const Route = createFileRoute("/privacy")({
       {
         name: "description",
         content:
-          "How ECA Networks handles enquiry data, what we collect through quotations and the store, and the trading terms covering quotations, warranty and returns in Kenya.",
+          "How ECA Networks handles enquiry data, what we collect through quotations and the online store, and how long we keep it.",
       },
       { property: "og:title", content: "Privacy and Terms | ECA Networks" },
       {
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/privacy")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/privacy` }],
+    links: [{ rel: "canonical", href: pageUrl(`/privacy`) }],
   }),
   component: Privacy,
 });

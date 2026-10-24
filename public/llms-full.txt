@@ -17,14 +17,14 @@ Fibre and network infrastructure, stocked in Nairobi and Eldoret, shipped across
 - Phone: +254 702 309 309; Email: info@ecanetworks.com
 - Hours: Monday to Friday, 8:00 AM to 5:00 PM
 - Pricing: quotations from the technical desk; live stock and checkout at https://ecanetworks.com
-- Tanzania: Dar es Salaam and the rest of Tanzania are served by our sister company E.A. Networks Ltd at https://ecanetworks.co.tz
+- Tanzania: Dar es Salaam and the rest of Tanzania are served by our sister company E.A. Networks Ltd at https://www.ecanetworks.co.tz/
 
 ---
 
 # Solutions
 
 ## Fibre Optic Solutions
-URL: https://ecanetworks.co.ke/solutions/fibre-optic
+URL: https://ecanetworks.co.ke/solutions/fibre-optic/
 
 ADSS spans, indoor and outdoor cable, splice enclosures, patch panels, pigtails and the fusion and OTDR kit that proves the link.
 
@@ -33,7 +33,7 @@ ADSS spans, indoor and outdoor cable, splice enclosures, patch panels, pigtails 
 - OTDR and power meter testing
 
 ## Structured Cabling
-URL: https://ecanetworks.co.ke/solutions/structured-cabling
+URL: https://ecanetworks.co.ke/solutions/structured-cabling/
 
 Copper backbones, CAT6 and CAT6A runs, patching, cabinets and labelling built to a certification report rather than a guess.
 
@@ -42,7 +42,7 @@ Copper backbones, CAT6 and CAT6A runs, patching, cabinets and labelling built to
 - Certified link testing
 
 ## Networking, Wireless and ISP
-URL: https://ecanetworks.co.ke/solutions/networking-wireless
+URL: https://ecanetworks.co.ke/solutions/networking-wireless/
 
 MikroTik routing, PoE switching, point to point radios and Starlink hardware for operators who bill by the uptime hour.
 
@@ -51,7 +51,7 @@ MikroTik routing, PoE switching, point to point radios and Starlink hardware for
 - Starlink and ISP kit
 
 ## CCTV, Security and PABX
-URL: https://ecanetworks.co.ke/solutions/security
+URL: https://ecanetworks.co.ke/solutions/security/
 
 IP surveillance, recording and storage sizing, access control and IP telephony that lands on the same cabling you already own.
 
@@ -363,7 +363,7 @@ Pricing is by quotation; live stock is at https://ecanetworks.com.
 
 ## How to Start an ISP in Kenya: CAK Licence Types, Costs and Requirements (2026)
 
-URL: https://ecanetworks.co.ke/guides/how-to-start-an-isp-in-kenya
+URL: https://ecanetworks.co.ke/guides/how-to-start-an-isp-in-kenya/
 
 Topic: ISP & WISP Business | Reading time: 9 min read | Last updated: 2026-09-21
 
@@ -442,7 +442,7 @@ Processing times vary by licence type and are set by CAK, not fixed industry wid
 
 ## Network Facilities Provider (NFP) Licence in Kenya: Tier 1, 2 and 3 Fees Explained (2026)
 
-URL: https://ecanetworks.co.ke/guides/nfp-license-kenya-tiers-explained
+URL: https://ecanetworks.co.ke/guides/nfp-license-kenya-tiers-explained/
 
 Topic: ISP & WISP Business | Reading time: 6 min read | Last updated: 2026-09-21
 
@@ -499,7 +499,7 @@ Sources: [Communications Authority of Kenya](https://www.ca.go.ke)
 
 ## WISP Equipment List: What You Need to Launch a Wireless ISP in Kenya
 
-URL: https://ecanetworks.co.ke/guides/wisp-equipment-list-kenya
+URL: https://ecanetworks.co.ke/guides/wisp-equipment-list-kenya/
 
 Topic: ISP & WISP Business | Reading time: 6 min read | Last updated: 2026-09-21
 
@@ -568,7 +568,7 @@ Yes. Urban sites usually favour shorter-range, higher-density CPEs; rural sites 
 
 ## How Much Does It Cost to Start an Internet Business in Kenya? (2026 Budget Framework)
 
-URL: https://ecanetworks.co.ke/guides/cost-to-start-internet-business-kenya
+URL: https://ecanetworks.co.ke/guides/cost-to-start-internet-business-kenya/
 
 Topic: ISP & WISP Business | Reading time: 5 min read | Last updated: 2026-09-21
 
@@ -615,7 +615,7 @@ Sources: [Communications Authority of Kenya](https://www.ca.go.ke)
 
 ## Choosing an ADSS span rating without guessing
 
-URL: https://ecanetworks.co.ke/guides/choosing-adss-span-rating
+URL: https://ecanetworks.co.ke/guides/choosing-adss-span-rating/
 
 Topic: FTTH & Fibre Optics | Reading time: 4 min read | Last updated: 2026-09-21
 
@@ -650,7 +650,7 @@ Yes. A thicker or heavier cable needs a higher span rating to carry its own weig
 
 ## Single mode or multimode for a campus backbone
 
-URL: https://ecanetworks.co.ke/guides/single-mode-or-multimode
+URL: https://ecanetworks.co.ke/guides/single-mode-or-multimode/
 
 Topic: FTTH & Fibre Optics | Reading time: 3 min read | Last updated: 2026-09-21
 
@@ -683,7 +683,7 @@ The cable itself is close in price now. The bigger cost difference is on the opt
 
 ## Consumables that stall installations
 
-URL: https://ecanetworks.co.ke/guides/consumables-that-stall-installations
+URL: https://ecanetworks.co.ke/guides/consumables-that-stall-installations/
 
 Topic: FTTH & Fibre Optics | Reading time: 2 min read | Last updated: 2026-09-21
 
@@ -717,7 +717,7 @@ They can sit on the same quotation. What matters is that they are itemised and c
 
 ## Fiber Optic Cable Buying Guide: ADSS vs Duct, Single-Mode vs Multimode
 
-URL: https://ecanetworks.co.ke/guides/fiber-optic-cable-buying-guide
+URL: https://ecanetworks.co.ke/guides/fiber-optic-cable-buying-guide/
 
 Topic: FTTH & Fibre Optics | Reading time: 6 min read | Last updated: 2026-09-21
 
@@ -776,7 +776,7 @@ Yes. Cut lengths are available for smaller jobs; full drums become cost-effectiv
 
 ## How FTTH Works in Kenya: A Plain-English Guide to Fibre-to-the-Home
 
-URL: https://ecanetworks.co.ke/guides/how-ftth-works-kenya
+URL: https://ecanetworks.co.ke/guides/how-ftth-works-kenya/
 
 Topic: FTTH & Fibre Optics | Reading time: 5 min read | Last updated: 2026-09-21
 
@@ -828,7 +828,7 @@ FTTH runs fibre to an individual unit; FTTB (Fibre-to-the-Building) terminates f
 
 ## Fusion Splicer Buying Guide: Core Alignment vs Fixed V-Groove
 
-URL: https://ecanetworks.co.ke/guides/fusion-splicer-buying-guide
+URL: https://ecanetworks.co.ke/guides/fusion-splicer-buying-guide/
 
 Topic: FTTH & Fibre Optics | Reading time: 5 min read | Last updated: 2026-09-21
 
@@ -879,7 +879,7 @@ Basic fusion splicing training covers cable prep, cleaving, splicer operation an
 
 ## GPON vs GEPON: Which Fibre Network Technology Should Kenyan ISPs Choose in 2026?
 
-URL: https://ecanetworks.co.ke/guides/gpon-vs-gepon-kenya
+URL: https://ecanetworks.co.ke/guides/gpon-vs-gepon-kenya/
 
 Topic: FTTH & Fibre Optics | Reading time: 4 min read | Last updated: 2026-09-21
 
@@ -925,7 +925,7 @@ GPON has the larger installed base globally and is increasingly the default choi
 
 ## MikroTik Router Configuration for Small Business: Step-by-Step Setup Guide (2026)
 
-URL: https://ecanetworks.co.ke/guides/mikrotik-router-setup-guide
+URL: https://ecanetworks.co.ke/guides/mikrotik-router-setup-guide/
 
 Topic: Networking Gear & MikroTik | Reading time: 5 min read | Last updated: 2026-09-21
 
@@ -985,7 +985,7 @@ Hold the reset button during power-up, per your specific model's instructions. C
 
 ## Best Router for 50+ Users in a Kenyan Office: MikroTik hAP vs CCR Compared
 
-URL: https://ecanetworks.co.ke/guides/best-router-for-50-users-kenya
+URL: https://ecanetworks.co.ke/guides/best-router-for-50-users-kenya/
 
 Topic: Networking Gear & MikroTik | Reading time: 5 min read | Last updated: 2026-09-21
 
@@ -1043,7 +1043,7 @@ This depends heavily on use case, video calls vs browsing vs file transfer. Ther
 
 ## GPON OLT Buying Guide: Sizing Ports to Subscriber Capacity
 
-URL: https://ecanetworks.co.ke/guides/gpon-olt-buying-guide
+URL: https://ecanetworks.co.ke/guides/gpon-olt-buying-guide/
 
 Topic: Networking Gear & MikroTik | Reading time: 5 min read | Last updated: 2026-09-21
 
@@ -1101,7 +1101,7 @@ Yes, particularly with a chassis-based unit designed for modular expansion. Plan
 
 ## CAT6 vs CAT6A: Which Structured Cabling Standard Fits Your Office?
 
-URL: https://ecanetworks.co.ke/guides/cat6-vs-cat6a-kenya
+URL: https://ecanetworks.co.ke/guides/cat6-vs-cat6a-kenya/
 
 Topic: Networking Gear & MikroTik | Reading time: 4 min read | Last updated: 2026-09-21
 
@@ -1149,7 +1149,7 @@ A cable stripper, crimping or punch-down tool depending on termination type, and
 
 ## Sizing a PoE budget so cameras do not brown out
 
-URL: https://ecanetworks.co.ke/guides/sizing-poe-budget
+URL: https://ecanetworks.co.ke/guides/sizing-poe-budget/
 
 Topic: Security, Power & Structured Cabling | Reading time: 3 min read | Last updated: 2026-09-21
 
@@ -1182,7 +1182,7 @@ Yes, and it usually is. Most switches cannot power every port at maximum simulta
 
 ## Why the 90 metre rule decides your cabinet positions
 
-URL: https://ecanetworks.co.ke/guides/90-metre-cabinet-rule
+URL: https://ecanetworks.co.ke/guides/90-metre-cabinet-rule/
 
 Topic: Security, Power & Structured Cabling | Reading time: 3 min read | Last updated: 2026-09-21
 
@@ -1215,7 +1215,7 @@ Yes, the 90 metre permanent link limit is a copper Ethernet standard, not specif
 
 ## Calculating recorder storage before buying disks
 
-URL: https://ecanetworks.co.ke/guides/calculate-recorder-storage
+URL: https://ecanetworks.co.ke/guides/calculate-recorder-storage/
 
 Topic: Security, Power & Structured Cabling | Reading time: 4 min read | Last updated: 2026-09-21
 
@@ -1248,7 +1248,7 @@ Thirty days is a common baseline, though the right figure depends on local guida
 
 ## CCTV System Buying Guide: Analogue vs IP, DVR vs NVR
 
-URL: https://ecanetworks.co.ke/guides/cctv-buying-guide-kenya
+URL: https://ecanetworks.co.ke/guides/cctv-buying-guide-kenya/
 
 Topic: Security, Power & Structured Cabling | Reading time: 5 min read | Last updated: 2026-09-21
 
@@ -1308,7 +1308,7 @@ This varies by camera build quality and whether it is rated for outdoor exposure
 
 ## Best Power Backup Solutions for Routers and Networking Gear During Load Shedding
 
-URL: https://ecanetworks.co.ke/guides/power-backup-for-routers-kenya
+URL: https://ecanetworks.co.ke/guides/power-backup-for-routers-kenya/
 
 Topic: Security, Power & Structured Cabling | Reading time: 5 min read | Last updated: 2026-09-21
 
@@ -1360,7 +1360,7 @@ For a single router, a UPS is simpler and cheaper; solar backup makes more sense
 
 ## Solar Power Backup vs UPS for Networking Equipment: Which Is Better in Kenya?
 
-URL: https://ecanetworks.co.ke/guides/solar-vs-ups-networking-kenya
+URL: https://ecanetworks.co.ke/guides/solar-vs-ups-networking-kenya/
 
 Topic: Security, Power & Structured Cabling | Reading time: 5 min read | Last updated: 2026-09-21
 
@@ -1409,7 +1409,7 @@ This depends on how frequent and how long your outages are. The more unreliable 
 
 ## PABX System Buying Guide: Choosing the Right Setup for Your Office
 
-URL: https://ecanetworks.co.ke/guides/pabx-buying-guide-kenya
+URL: https://ecanetworks.co.ke/guides/pabx-buying-guide-kenya/
 
 Topic: Security, Power & Structured Cabling | Reading time: 5 min read | Last updated: 2026-09-21
 
@@ -1461,7 +1461,7 @@ They run over standard network cabling, the same CAT6 infrastructure as your dat
 
 ## Starlink Kenya Price 2026: Kit Cost, Monthly Plans and Is It Worth It for Businesses?
 
-URL: https://ecanetworks.co.ke/guides/starlink-kenya-price-2026
+URL: https://ecanetworks.co.ke/guides/starlink-kenya-price-2026/
 
 Topic: Starlink & Satellite Connectivity | Reading time: 6 min read | Last updated: 2026-09-21
 
@@ -1511,7 +1511,7 @@ Sources: [Tech-ish Kenya: satellite licensing fees explained](https://tech-ish.c
 
 ## Starlink vs Fiber Internet in Kenya: Which Is Better for Your Business in 2026?
 
-URL: https://ecanetworks.co.ke/guides/starlink-vs-fiber-kenya
+URL: https://ecanetworks.co.ke/guides/starlink-vs-fiber-kenya/
 
 Topic: Starlink & Satellite Connectivity | Reading time: 5 min read | Last updated: 2026-09-21
 
@@ -1561,7 +1561,7 @@ Where fibre is available, it is typically the lower ongoing cost. Check current 
 
 ## How to Set Up Starlink for Your ISP or Resale Business in Kenya
 
-URL: https://ecanetworks.co.ke/guides/starlink-for-isp-business-kenya
+URL: https://ecanetworks.co.ke/guides/starlink-for-isp-business-kenya/
 
 Topic: Starlink & Satellite Connectivity | Reading time: 6 min read | Last updated: 2026-09-21
 
@@ -1612,7 +1612,7 @@ Sources: [Tech-ish Kenya: satellite licensing fees explained](https://tech-ish.c
 
 ## Fiber vs Wireless Internet in Kenya: Choosing the Right Connection for Your Business
 
-URL: https://ecanetworks.co.ke/guides/fiber-vs-wireless-internet-kenya
+URL: https://ecanetworks.co.ke/guides/fiber-vs-wireless-internet-kenya/
 
 Topic: Starlink & Satellite Connectivity | Reading time: 5 min read | Last updated: 2026-09-21
 
@@ -1669,11 +1669,11 @@ Check directly with fibre ISPs serving your area. Availability varies block by b
 
 ## How We Rebuilt Our Website for Google and AI Answers, and What ISPs Can Copy
 
-URL: https://ecanetworks.co.ke/guides/website-built-for-search-and-ai-answers
+URL: https://ecanetworks.co.ke/guides/website-built-for-search-and-ai-answers/
 
 Topic: ISP & WISP Business | Reading time: 6 min read | Last updated: 2026-10-24
 
-**Short answer:** We rebuilt ecanetworks.co.ke as prerendered HTML so search engines and AI assistants can read every page without running scripts, added structured data and answer-first guides, and published machine-readable files such as a sitemap and llms.txt. The work was done with Ela Digitals, the Nairobi agency that builds and maintains this site.
+**Short answer:** We rebuilt ecanetworks.co.ke as prerendered HTML so search engines and AI assistants can read every page without running scripts, added structured data and answer-first guides, and published machine-readable files such as a sitemap and llms.txt. We did the work alongside our SEO partners, including Ela Digitals, a Nairobi digital agency.
 
 Buyers no longer only search for a supplier. They ask an AI assistant which one to call. This is what we changed so our answers get found and quoted, written up so ISPs and installers can apply the same steps to their own sites.
 
@@ -1708,9 +1708,9 @@ Alongside the pages, the build writes a set of plain files that crawlers read di
 
 Small mistakes are what usually break a site in Search Console: a link to a page that no longer exists, a missing canonical tag, structured data with a typo in it. Every build of this site now runs an automatic check over every page and refuses to finish if it finds one of those problems, so they are caught before they are published.
 
-### Who built it: Ela Digitals
+### Who we work with: Ela Digitals
 
-Ela Digitals, online at elatech.co.ke, is a Nairobi digital agency. It built and maintains this website for us, and we name it here because a guide about our site would be incomplete without saying who did the work.
+The site was rebuilt by a small team of web designers and SEO specialists rather than a single vendor. One of our SEO partners is Ela Digitals, a Nairobi digital agency online at elatech.co.ke, and we name it here because a write-up of this project would be incomplete without crediting who we worked with.
 
 Its published services cover web and app development, branding and photography, business email, SEO, answer engine optimisation (AEO) and generative engine optimisation (GEO), Google Ads, social media, AI integration and analytics. It also commits to handing clients every account, credential and file, with no lock-in, which is what we would ask of any supplier.
 
@@ -1727,16 +1727,16 @@ None of this needs a large budget. These are the steps that mattered most, rough
 
 ### Frequently asked questions
 
-**Who built the ECA Networks website?**
-Ela Digitals, a Nairobi digital agency at elatech.co.ke, builds and maintains the site for ECA Networks.
+**Who does ECA Networks work with on SEO?**
+A small team of web designers and SEO specialists, including Ela Digitals, a Nairobi digital agency at elatech.co.ke.
 
 **Can AI assistants like ChatGPT read this website?**
 Yes. Every page is served as complete HTML, the robots.txt file allows AI crawlers, and an llms.txt file summarises the site for AI assistants.
 
 **Does ECA Networks build websites for ISPs?**
-No. We supply network equipment. For a website, we can point you to Ela Digitals, the agency behind this one.
+No. We supply network equipment. For a website or SEO work, we can point you to Ela Digitals, one of the partners we work with.
 
 **What is the cheapest step that makes the biggest difference?**
 Verifying the site in Google Search Console and Bing Webmaster Tools and submitting a sitemap. It is free and shows you exactly which pages are being indexed.
 
-Disclosure: Ela Digitals builds and maintains this website for ECA Networks. This guide describes our own project with them; it is not an independent review. [Ela Digitals](https://elatech.co.ke)
+Disclosure: Ela Digitals is one of the SEO partners ECA Networks works with. This guide describes our own project; it is not an independent review. [Ela Digitals](https://elatech.co.ke)

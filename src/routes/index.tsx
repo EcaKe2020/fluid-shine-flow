@@ -7,16 +7,7 @@ import productSwitch from "@/assets/product-switch.jpg";
 import rack from "@/assets/rack.jpg";
 import warehouse from "@/assets/warehouse.jpg";
 import { ARTICLES } from "@/lib/articles";
-import {
-  BRANDS,
-  CASE_STUDIES,
-  FAQS,
-  SITE_URL,
-  shopUrl,
-  SOLUTIONS,
-  STATS,
-  WHATSAPP_URL,
-} from "@/lib/eca";
+import { BRANDS, CASE_STUDIES, FAQS, shopUrl, SOLUTIONS, STATS, WHATSAPP_URL } from "@/lib/eca";
 
 import { Beams } from "@/components/site/Beams";
 import { CapabilityAccordion, type Capability } from "@/components/site/CapabilityAccordion";
@@ -24,7 +15,7 @@ import { Hero } from "@/components/site/Hero";
 import { OutcomeCarousel, type Outcome } from "@/components/site/OutcomeCarousel";
 import { FaqList } from "@/components/site/Faq";
 import { CountUp, Jsonld, Reveal } from "@/components/site/primitives";
-import { absUrl, graph, ORG_ID, WEBSITE_ID } from "@/lib/seo";
+import { absUrl, graph, ORG_ID, WEBSITE_ID, pageUrl } from "@/lib/seo";
 import { shopCategoryUrl, type ShopCategoryKey } from "@/lib/shop";
 
 export const Route = createFileRoute("/")({
@@ -34,7 +25,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Fibre optic cable, MikroTik, Ubiquiti, TP-Link, CCTV and structured cabling in Nairobi. Genuine stock, local warranty, same-day delivery, courier to 47 counties.",
+          "Fibre optic cable, MikroTik, Ubiquiti, TP-Link, CCTV and structured cabling in Nairobi. Genuine stock, local warranty, same-day delivery to 47 counties.",
       },
       {
         property: "og:title",
@@ -46,10 +37,10 @@ export const Route = createFileRoute("/")({
           "Genuine fibre, MikroTik, Ubiquiti, CCTV and cabling stock in Nairobi and Eldoret. Same day Nairobi delivery and courier to all 47 counties.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: SITE_URL },
+      { property: "og:url", content: pageUrl("/") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: SITE_URL }],
+    links: [{ rel: "canonical", href: pageUrl("/") }],
   }),
   component: Home,
 });
@@ -62,6 +53,7 @@ const PORTFOLIO = [
     desc: "RouterOS routers and PoE switches for ISPs, offices and campuses.",
     image: productRouter,
     medium: "portfolio-mikrotik",
+    alt: "MikroTik router and PoE switch hardware stocked by ECA Networks",
     category: "routers",
     span: "lg:col-span-7",
   },
@@ -71,6 +63,7 @@ const PORTFOLIO = [
     desc: "Multi-port OLTs and ONUs for FTTH rollouts, sized to subscriber count.",
     image: productSwitch,
     medium: "portfolio-olt",
+    alt: "HSGQ GPON OLT for FTTH networks",
     category: "hsgq",
     span: "lg:col-span-5",
   },
@@ -80,6 +73,7 @@ const PORTFOLIO = [
     desc: "Splicing, cleaving and test kit that proves every link before handover.",
     image: productSplicer,
     medium: "portfolio-splicers",
+    alt: "Fusion splicer and fibre testing toolkit",
     category: "fibreOptics",
     span: "lg:col-span-5",
   },
@@ -89,6 +83,7 @@ const PORTFOLIO = [
     desc: "Aerial and drop reels rated by span and held on the shelf in Nairobi.",
     image: productSpool,
     medium: "portfolio-cable",
+    alt: "Reel of ADSS aerial fibre optic cable",
     category: "adss",
     span: "lg:col-span-7",
   },
@@ -130,8 +125,8 @@ function Home() {
       <Jsonld
         data={graph({
           "@type": "WebPage",
-          "@id": `${SITE_URL}/#webpage`,
-          url: SITE_URL,
+          "@id": `${pageUrl(`/`)}#webpage`,
+          url: pageUrl("/"),
           name: "Networking Equipment & Fibre Optics Nairobi | ECA Networks",
           description:
             "Genuine fibre optic cable, MikroTik, Ubiquiti, TP-Link, CCTV and structured cabling stocked in Nairobi and Eldoret with courier delivery to all 47 counties.",
@@ -212,7 +207,7 @@ function Home() {
               <article className="group relative flex h-full min-h-[26rem] flex-col justify-between overflow-hidden rounded-[28px] bg-[#172433] md:min-h-[32rem] md:rounded-[40px]">
                 <img
                   src={item.image}
-                  alt=""
+                  alt={item.alt}
                   loading="lazy"
                   className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
@@ -267,7 +262,7 @@ function Home() {
               before 2pm leave the same working day, courier dispatch reaches all 47 counties, and
               warranty is assessed in Kenya rather than freighted abroad.
             </p>
-            <Link to="/about" className="btn-outline mt-8">
+            <Link to="/about/" className="btn-outline mt-8">
               Explore our approach <span className="arrow">→</span>
             </Link>
           </Reveal>
@@ -297,7 +292,7 @@ function Home() {
               Four supply lines, one delivery note
             </h2>
           </Reveal>
-          <Link to="/solutions" className="btn-outline self-start md:self-auto">
+          <Link to="/solutions/" className="btn-outline self-start md:self-auto">
             All solutions <span className="arrow">→</span>
           </Link>
         </div>
@@ -313,7 +308,7 @@ function Home() {
             <h2 className="display-md max-w-[20ch] text-balance">
               Stocked for real builds. Measured in projects delivered.
             </h2>
-            <Link to="/projects" className="btn-outline mt-8">
+            <Link to="/projects/" className="btn-outline mt-8">
               See the projects <span className="arrow">→</span>
             </Link>
           </Reveal>
@@ -344,7 +339,7 @@ function Home() {
               on time. So every bill of materials is read by an engineer before it is quoted, not
               after the crew is standing idle.
             </p>
-            <Link to="/guides" className="btn-navy mt-8">
+            <Link to="/guides/" className="btn-navy mt-8">
               Explore our guides <span className="arrow">→</span>
             </Link>
           </Reveal>
@@ -352,7 +347,7 @@ function Home() {
           {FEATURED_GUIDE ? (
             <Reveal delay={120}>
               <Link
-                to="/guides/$slug"
+                to="/guides/$slug/"
                 params={{ slug: FEATURED_GUIDE.slug }}
                 className="group block rounded-[28px] bg-[#fafafa] p-4 md:rounded-[44px] md:p-5"
               >
@@ -427,7 +422,7 @@ function Home() {
             </p>
           </Reveal>
           <Reveal delay={120} className="flex shrink-0 flex-col items-start gap-5">
-            <Link to="/contact" className="btn-glass">
+            <Link to="/contact/" className="btn-glass">
               Get a Quote <span className="arrow-dot">→</span>
             </Link>
             <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="arrow-link text-[15px]">

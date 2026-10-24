@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { BadgeCheck, ClipboardCheck, GraduationCap, LifeBuoy, Ruler, Wrench } from "lucide-react";
-import { SITE_URL } from "@/lib/eca";
+
 import { FaqList } from "@/components/site/Faq";
 import {
   CtaBand,
@@ -15,6 +15,7 @@ import {
   WhatsAppButton,
 } from "@/components/site/primitives";
 import { PageSchema } from "@/components/site/PageSchema";
+import { pageUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/services")({
       {
         name: "description",
         content:
-          "Specification review, bill of materials checking, equipment configuration guidance, warranty handling and technical training from the ECA Networks desk in Nairobi.",
+          "Specification review, bill of materials checks, configuration guidance, warranty handling and technical training from the ECA Networks desk in Nairobi.",
       },
       { property: "og:title", content: "Services and Technical Support | ECA Networks" },
       {
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/services")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/services` }],
+    links: [{ rel: "canonical", href: pageUrl(`/services`) }],
   }),
   component: Services,
 });
@@ -94,7 +95,7 @@ const FAQS = [
 function Services() {
   return (
     <>
-      <PageSchema name="What we do" path="/services" type="WebPage" description="Specification review, bill of materials checking, equipment configuration guidance, warranty handling and technical training from the ECA Networks desk in Nairobi." />
+      <PageSchema name="What we do" path="/services" type="WebPage" description="Specification review, bill of materials checks, configuration guidance, warranty handling and technical training from the ECA Networks desk in Nairobi." />
       <Section className="pt-10 sm:pt-16">
         <div className="rise">
           <Eyebrow>Services and support</Eyebrow>

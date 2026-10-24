@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight, Clock, Mail, MapPin, Paperclip, Phone, CheckCircle2, Copy } from "lucide-react";
-import { COMPANY, LOCATIONS, SITE_URL, SOLUTIONS, TZ_URL } from "@/lib/eca";
+import { COMPANY, LOCATIONS, SOLUTIONS, TZ_URL } from "@/lib/eca";
 import { FaqList } from "@/components/site/Faq";
 import { toast } from "sonner";
 import {
@@ -15,6 +15,7 @@ import {
   Content,
 } from "@/components/site/primitives";
 import { PageSchema } from "@/components/site/PageSchema";
+import { pageUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -23,7 +24,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Reach the ECA Networks technical desk at Gaberone Plaza Nairobi or Veecam House Eldoret. Send a request for quotation and get pricing, stock status and specification advice.",
+          "Contact the ECA Networks technical desk in Nairobi or Eldoret. Send a request for quotation and get pricing, stock status and specification advice.",
       },
       { property: "og:title", content: "Contact ECA Networks Nairobi and Eldoret" },
       {
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/contact")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/contact` }],
+    links: [{ rel: "canonical", href: pageUrl(`/contact`) }],
   }),
   component: Contact,
 });
@@ -115,7 +116,7 @@ function Contact() {
 
   return (
     <>
-      <PageSchema name="Contact ECA Networks" path="/contact" type="ContactPage" description="Reach the ECA Networks technical desk at Gaberone Plaza Nairobi or Veecam House Eldoret. Send a request for quotation and get pricing, stock status and specification advice." />
+      <PageSchema name="Contact ECA Networks" path="/contact" type="ContactPage" description="Contact the ECA Networks technical desk in Nairobi or Eldoret. Send a request for quotation and get pricing, stock status and specification advice." />
 
       <Section className="pt-28 sm:pt-32">
         <Content>
@@ -167,7 +168,7 @@ function Contact() {
                         <ArrowUpRight className="size-3.5" />
                       </a>
                       <Link
-                        to={loc.city === "Nairobi" ? "/locations/nairobi" : "/locations/eldoret"}
+                        to={loc.city === "Nairobi" ? "/locations/nairobi/" : "/locations/eldoret/"}
                         className="text-sm font-semibold text-foreground hover:text-primary"
                       >
                         More about {loc.city}

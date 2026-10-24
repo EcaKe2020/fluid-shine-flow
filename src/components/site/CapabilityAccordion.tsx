@@ -138,7 +138,7 @@ export function CapabilityAccordion({ items }: { items: readonly Capability[] })
               </h3>
               <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-[#c2ccda]">{item.blurb}</p>
               <Link
-                to="/solutions/$slug"
+                to="/solutions/$slug/"
                 params={{ slug: item.slug }}
                 tabIndex={open ? 0 : -1}
                 className="arrow-link mt-6 text-[15px] text-[#fafafa]"

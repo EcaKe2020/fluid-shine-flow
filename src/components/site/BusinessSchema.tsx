@@ -1,6 +1,6 @@
 import logo from "@/assets/logo.png";
 import { BRANDS, COMPANY, LOCATIONS, SHOP_URL, SITE_URL as SITE, SOLUTIONS } from "@/lib/eca";
-import { absUrl, ORG_ID, WEBSITE_ID } from "@/lib/seo";
+import { absUrl, ORG_ID, WEBSITE_ID, pageUrl } from "@/lib/seo";
 
 /** Machine-readable opening hours per counter (the display strings in eca.ts are prose). */
 const HOURS: Record<string, { days: string[]; opens: string; closes: string }[]> = {
@@ -79,16 +79,16 @@ export function BusinessSchema() {
             "@type": "OfferCatalog",
             name: s.title,
             description: s.blurb,
-            url: `${SITE}/solutions/${s.slug}`,
+            url: pageUrl(`/solutions/${s.slug}`),
           })),
         },
       },
       ...LOCATIONS.map((location) => ({
         "@type": ["LocalBusiness", "ElectronicsStore"],
-        "@id": `${SITE}/#${location.city.toLowerCase()}`,
+        "@id": `${pageUrl(`/`)}#${location.city.toLowerCase()}`,
         name: `${COMPANY.short} ${location.city}`,
         parentOrganization: { "@id": ORG_ID },
-        url: `${SITE}/locations/${location.city.toLowerCase()}`,
+        url: pageUrl(`/locations/${location.city.toLowerCase()}`),
         image: logoUrl,
         telephone: location.phone,
         email: COMPANY.email,

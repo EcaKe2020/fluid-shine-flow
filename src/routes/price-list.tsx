@@ -2,7 +2,7 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/price-list")({
   beforeLoad: () => {
-    throw redirect({ to: "/products", replace: true });
+    throw redirect({ to: "/products/", replace: true });
   },
   head: () => ({
     meta: [
@@ -14,6 +14,6 @@ export const Route = createFileRoute("/price-list")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://ecanetworks.co.ke/products" }],
+    links: [{ rel: "canonical", href: "https://ecanetworks.co.ke/products/" }],
   }),
 });
