@@ -79,7 +79,7 @@ export function Hero() {
             loading={i === 0 ? "eager" : "lazy"}
             fetchPriority={i === 0 ? "high" : "auto"}
             decoding="async"
-            className={`absolute inset-0 size-full object-cover transition-[opacity,transform] ease-out ${
+            className={`no-gray absolute inset-0 size-full object-cover transition-[opacity,transform] ease-out ${
               i === active
                 ? "scale-[1.06] opacity-100 duration-[1400ms,9000ms]"
                 : "scale-100 opacity-0 duration-[1400ms]"
