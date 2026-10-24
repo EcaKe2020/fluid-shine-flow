@@ -76,6 +76,7 @@ const BY_SLUG: Record<string, GuideImage> = {
   "starlink-vs-fiber-kenya": IMG.fibreStrands,
   "starlink-for-isp-business-kenya": IMG.aerial,
   "fiber-vs-wireless-internet-kenya": IMG.office,
+  "website-built-for-search-and-ai-answers": IMG.counter,
 };
 
 const BY_PILLAR: Record<Pillar, GuideImage> = {

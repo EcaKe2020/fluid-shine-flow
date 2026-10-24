@@ -31,3 +31,6 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Full-resolution design source images (web versions live in src/assets)
+design/source-images/

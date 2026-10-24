@@ -210,6 +210,9 @@ function articleMarkdown(a: Article) {
   if (a.citations?.length) {
     out.push(`Sources: ${a.citations.map((c) => `[${c.label}](${c.href})`).join(", ")}`);
   }
+  if (a.partner) {
+    out.push(`Disclosure: ${a.partner.relationship} [${a.partner.name}](${a.partner.url})`);
+  }
   return out.join("\n\n");
 }
 

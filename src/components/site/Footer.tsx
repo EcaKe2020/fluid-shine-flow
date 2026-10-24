@@ -1,8 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
+import footerWaves from "@/assets/footer-waves.jpg";
 import logo from "@/assets/logo.png";
-import { COMPANY, LOCATIONS, shopUrl, SOLUTIONS, TZ_URL, WHATSAPP_URL, WHATSAPP_URL_ELDORET } from "@/lib/eca";
+import {
+  AGENCY,
+  COMPANY,
+  LOCATIONS,
+  shopUrl,
+  SOLUTIONS,
+  TZ_URL,
+  WHATSAPP_URL,
+  WHATSAPP_URL_ELDORET,
+} from "@/lib/eca";
 
 const COMPANY_LINKS = [
   { to: "/about", label: "About ECA Networks" },
@@ -67,8 +77,15 @@ function Newsletter() {
 export function Footer() {
   return (
     <footer className="site-footer px-3 pb-3 pt-24 md:px-4 md:pb-4 md:pt-32">
-      <div className="rounded-[28px] bg-[#fafafa] text-[#0d0d0d] md:rounded-[44px]">
-        <div className="mx-auto max-w-[1280px] px-6 pb-8 pt-14 sm:px-10 md:pt-20">
+      <div className="relative isolate overflow-hidden rounded-[28px] bg-[#fafafa] text-[#0d0d0d] md:rounded-[44px]">
+        {/* Wave artwork rising from the bottom of the panel, with a little grain */}
+        <div
+          className="footer-waves absolute inset-0 -z-10"
+          style={{ backgroundImage: `url(${footerWaves})` }}
+          aria-hidden="true"
+        />
+        <div className="grain-dark absolute inset-0 -z-10" aria-hidden="true" />
+        <div className="relative mx-auto max-w-[1280px] px-6 pb-8 pt-14 sm:px-10 md:pt-20">
           <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-12">
             {/* Quick links */}
             <nav aria-label="Solutions" className="md:col-span-3 lg:col-span-2">
@@ -159,7 +176,7 @@ export function Footer() {
             </div>
             <div className="md:col-span-2">
               <p className="mono-label !text-[#4b5a6c]">Registered supplier</p>
-              <p className="mt-4 max-w-md text-[16px] leading-relaxed text-[#4b5a6c]">
+              <p className="mt-4 max-w-md text-[16px] leading-relaxed text-[#2d3948]">
                 {COMPANY.name}. KRA PIN and company registration are printed on every quotation and
                 tax invoice.{" "}
                 <a href={`mailto:${COMPANY.email}`} className="link-sweep text-[#0d0d0d]">
@@ -171,7 +188,7 @@ export function Footer() {
 
           {/* Legal bar */}
           <div className="mt-14 flex flex-col gap-6 border-t border-black/10 pt-6 md:flex-row md:items-center md:justify-between">
-            <ul className="flex flex-wrap gap-x-7 gap-y-2 text-[15px] text-[#4b5a6c]">
+            <ul className="flex flex-wrap gap-x-7 gap-y-2 text-[15px] text-[#2d3948]">
               <li>© {new Date().getFullYear()} {COMPANY.name}</li>
               <li>
                 <Link to="/privacy" className="link-sweep hover:text-[#0d0d0d]">
@@ -187,6 +204,17 @@ export function Footer() {
                 <Link to="/cookies" className="link-sweep hover:text-[#0d0d0d]">
                   Cookie preferences
                 </Link>
+              </li>
+              <li>
+                Website by{" "}
+                <a
+                  href={AGENCY.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="link-sweep text-[#0d0d0d] hover:text-[#2244e0]"
+                >
+                  {AGENCY.name} ↗
+                </a>
               </li>
             </ul>
             <img

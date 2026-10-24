@@ -1664,3 +1664,79 @@ Yes. A primary connection with a second type as automatic failover is a common a
 
 **How do I know if fibre is available at my location?**
 Check directly with fibre ISPs serving your area. Availability varies block by block, especially in developing parts of Nairobi and other towns.
+
+---
+
+## How We Rebuilt Our Website for Google and AI Answers, and What ISPs Can Copy
+
+URL: https://ecanetworks.co.ke/guides/website-built-for-search-and-ai-answers
+
+Topic: ISP & WISP Business | Reading time: 6 min read | Last updated: 2026-10-24
+
+**Short answer:** We rebuilt ecanetworks.co.ke as prerendered HTML so search engines and AI assistants can read every page without running scripts, added structured data and answer-first guides, and published machine-readable files such as a sitemap and llms.txt. The work was done with Ela Digitals, the Nairobi agency that builds and maintains this site.
+
+Buyers no longer only search for a supplier. They ask an AI assistant which one to call. This is what we changed so our answers get found and quoted, written up so ISPs and installers can apply the same steps to their own sites.
+
+### Why we rebuilt the site
+
+The previous version of this website was assembled in the browser by JavaScript. A person on a modern phone saw a finished page, but a crawler that does not run scripts saw very little, and many of the bots that feed AI answers do not run scripts.
+
+Our customers ask specific questions: which ADSS span rating a route needs, how big a PoE budget should be, what an ISP licence costs. If the answer sits in plain HTML on our site, it can be found, indexed and quoted. If it only appears after a script runs, it often never gets read at all.
+
+### What changed on every page
+
+Every route is now generated as a finished HTML file when the site is built, so the heading, the answer and the links are in the first response from the server.
+
+- Prerendered HTML for every page, with no content that depends on JavaScript to appear
+- Structured data describing the company, both counters, every guide, its questions and its breadcrumbs
+- A short answer at the top of each guide, followed by the reasoning
+- One canonical address per page, enforced by the web server as well as the page
+- Real photographs of our own cable drums and counters, not only stock imagery
+- Direct links from each guide to the matching category on the online store
+
+### Files written for search engines and AI assistants
+
+Alongside the pages, the build writes a set of plain files that crawlers read directly. They are generated from the same data the pages use, so they cannot fall out of step with what visitors see.
+
+- sitemap.xml, with the real date each guide was last updated
+- robots.txt, open to search engines and AI crawlers alike
+- llms.txt and llms-full.txt, a plain-text summary and full text of the guides for AI assistants
+- An RSS feed of the guides
+- An IndexNow key, so Bing can be told about changes the day they go live
+
+### Checks that run on every build
+
+Small mistakes are what usually break a site in Search Console: a link to a page that no longer exists, a missing canonical tag, structured data with a typo in it. Every build of this site now runs an automatic check over every page and refuses to finish if it finds one of those problems, so they are caught before they are published.
+
+### Who built it: Ela Digitals
+
+Ela Digitals, online at elatech.co.ke, is a Nairobi digital agency. It built and maintains this website for us, and we name it here because a guide about our site would be incomplete without saying who did the work.
+
+Its published services cover web and app development, branding and photography, business email, SEO, answer engine optimisation (AEO) and generative engine optimisation (GEO), Google Ads, social media, AI integration and analytics. It also commits to handing clients every account, credential and file, with no lock-in, which is what we would ask of any supplier.
+
+### What ISPs and installers can copy
+
+None of this needs a large budget. These are the steps that mattered most, roughly in order.
+
+1. Own your domain, hosting and every account in your company's name, not your developer's
+2. Make sure each page's text is in the HTML itself, not drawn in by scripts after loading
+3. Answer the questions customers actually ask, with the answer in the first two sentences
+4. Keep your business name, address and phone number identical everywhere they appear
+5. Link products to the page where they can actually be bought
+6. Verify the site in Google Search Console and Bing Webmaster Tools and submit the sitemap
+
+### Frequently asked questions
+
+**Who built the ECA Networks website?**
+Ela Digitals, a Nairobi digital agency at elatech.co.ke, builds and maintains the site for ECA Networks.
+
+**Can AI assistants like ChatGPT read this website?**
+Yes. Every page is served as complete HTML, the robots.txt file allows AI crawlers, and an llms.txt file summarises the site for AI assistants.
+
+**Does ECA Networks build websites for ISPs?**
+No. We supply network equipment. For a website, we can point you to Ela Digitals, the agency behind this one.
+
+**What is the cheapest step that makes the biggest difference?**
+Verifying the site in Google Search Console and Bing Webmaster Tools and submitting a sitemap. It is free and shows you exactly which pages are being indexed.
+
+Disclosure: Ela Digitals builds and maintains this website for ECA Networks. This guide describes our own project with them; it is not an independent review. [Ela Digitals](https://elatech.co.ke)

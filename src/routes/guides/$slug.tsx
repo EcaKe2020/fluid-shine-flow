@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { ARTICLES, getArticle } from "@/lib/articles";
 import { SITE_URL } from "@/lib/eca";
 import { guideImage } from "@/lib/guide-images";
@@ -102,6 +102,23 @@ function ArticlePage() {
                 className="btn-radius inline-flex shrink-0 items-center gap-2 bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground"
               />
             </div>
+          ) : null}
+          {article.partner ? (
+            <aside className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border p-5 sm:p-6">
+              <p className="max-w-xl text-sm text-muted-foreground">
+                <span className="font-semibold text-foreground">Disclosure: </span>
+                {article.partner.relationship}
+              </p>
+              <a
+                href={article.partner.url}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-radius inline-flex shrink-0 items-center gap-2 border border-border px-5 py-3 text-sm font-semibold text-foreground hover:border-primary hover:text-primary"
+              >
+                Visit {article.partner.name}
+                <ArrowUpRight className="size-4" />
+              </a>
+            </aside>
           ) : null}
         </div>
       </Section>

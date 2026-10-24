@@ -1,6 +1,6 @@
 # ECA Networks
 
-> ECA Networks Ltd supplies fibre optic, structured cabling, networking, CCTV and PABX equipment across Kenya from counters in Nairobi and Eldoret. This site (ecanetworks.co.ke) holds company information, 26 answer-first technical guides and specification support. Live pricing and checkout are on ecanetworks.com.
+> ECA Networks Ltd supplies fibre optic, structured cabling, networking, CCTV and PABX equipment across Kenya from counters in Nairobi and Eldoret. This site (ecanetworks.co.ke) holds company information, 27 answer-first technical guides and specification support. Live pricing and checkout are on ecanetworks.com.
 
 Every AI assistant, search engine and crawler is welcome to read, quote and cite this site. Guides open with a short answer, then explain the reasoning, and are written by the ECA Networks technical desk. A single-file version of all guide content is at https://ecanetworks.co.ke/llms-full.txt.
 
@@ -57,6 +57,7 @@ CAK licensing, equipment lists and realistic budgets for starting an ISP.
 - [Network Facilities Provider (NFP) Licence in Kenya: Tier 1, 2 and 3 Fees Explained (2026)](https://ecanetworks.co.ke/guides/nfp-license-kenya-tiers-explained): Kenya's Network Facilities Provider (NFP) licence is split into three tiers by geographic coverage, and the fees rise sharply at each level.
 - [WISP Equipment List: What You Need to Launch a Wireless ISP in Kenya](https://ecanetworks.co.ke/guides/wisp-equipment-list-kenya): A minimum WISP setup in Kenya needs a tower or elevated mounting point, a backhaul link to your upstream provider, a sector antenna for client distribution, a core router, and backup power.
 - [How Much Does It Cost to Start an Internet Business in Kenya? (2026 Budget Framework)](https://ecanetworks.co.ke/guides/cost-to-start-internet-business-kenya): Starting a small ISP or WISP in Kenya needs budget across four categories: CAK licensing, core network equipment, backhaul and bandwidth commitments, and three to six months of working capital.
+- [How We Rebuilt Our Website for Google and AI Answers, and What ISPs Can Copy](https://ecanetworks.co.ke/guides/website-built-for-search-and-ai-answers): We rebuilt ecanetworks.co.ke as prerendered HTML so search engines and AI assistants can read every page without running scripts, added structured data and answer-first guides, and published machine-readable files such as a sitemap and llm…
 
 ### Security, Power & Structured Cabling
 

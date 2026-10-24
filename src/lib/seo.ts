@@ -76,6 +76,7 @@ const SEO_TITLES: Record<string, string> = {
   "starlink-vs-fiber-kenya": "Starlink vs Fiber in Kenya: Business Guide 2026",
   "starlink-for-isp-business-kenya": "Starlink for ISPs and Resellers in Kenya",
   "fiber-vs-wireless-internet-kenya": "Fiber vs Wireless Internet in Kenya for Business",
+  "website-built-for-search-and-ai-answers": "Rebuilding Our Website for Google & AI Answers",
 };
 
 /** Title for the <title> tag and social cards. Falls back to the on-page headline. */

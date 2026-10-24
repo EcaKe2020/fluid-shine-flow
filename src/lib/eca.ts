@@ -2,6 +2,11 @@ export const SITE_URL = "https://ecanetworks.co.ke";
 export const SHOP_URL = "https://ecanetworks.com";
 /** Sister company (E.A. Networks Ltd), Dar es Salaam, Tanzania — separate site and store. */
 export const TZ_URL = "https://ecanetworks.co.tz";
+/** Digital agency that builds and maintains this website. Credited openly, not as an independent review. */
+export const AGENCY = {
+  name: "Ela Digitals",
+  url: "https://elatech.co.ke",
+} as const;
 export const WHATSAPP_URL = "https://wa.me/254702309309";
 export const WHATSAPP_URL_ELDORET = "https://wa.me/254720309309";
 export const MAPS_URL =

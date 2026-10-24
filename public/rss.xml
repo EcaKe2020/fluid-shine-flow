@@ -6,7 +6,15 @@
     <atom:link href="https://ecanetworks.co.ke/rss.xml" rel="self" type="application/rss+xml" />
     <description>Answer-first fibre, networking, ISP business, security and Starlink guides for Kenya from the ECA Networks technical desk.</description>
     <language>en-ke</language>
-    <lastBuildDate>Mon, 21 Sep 2026 05:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 24 Oct 2026 05:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How We Rebuilt Our Website for Google and AI Answers, and What ISPs Can Copy</title>
+      <link>https://ecanetworks.co.ke/guides/website-built-for-search-and-ai-answers</link>
+      <guid isPermaLink="true">https://ecanetworks.co.ke/guides/website-built-for-search-and-ai-answers</guid>
+      <pubDate>Sat, 24 Oct 2026 05:00:00 GMT</pubDate>
+      <category>ISP &amp; WISP Business</category>
+      <description>We rebuilt ecanetworks.co.ke as prerendered HTML so search engines and AI assistants can read every page without running scripts, added structured data and answer-first guides, and published machine-readable files such as a sitemap and llms.txt. The work was done with Ela Digitals, the Nairobi agency that builds and maintains this site.</description>
+    </item>
     <item>
       <title>How to Start an ISP in Kenya: CAK Licence Types, Costs and Requirements (2026)</title>
       <link>https://ecanetworks.co.ke/guides/how-to-start-an-isp-in-kenya</link>
