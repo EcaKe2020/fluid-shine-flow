@@ -9,7 +9,14 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # https and the apex host (no www), in a single redirect
+  # https and the apex host (no www), in a single redirect. When the old address is a page
+  # folder without its trailing slash, add the slash in the same hop, so an old link like
+  # http://www.../about lands on https://ecanetworks.co.ke/about/ in one redirect, not two.
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\.ecanetworks\.co\.ke$ [NC]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.*[^/])$ https://ecanetworks.co.ke/$1/ [L,R=301]
+
   RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^www\.ecanetworks\.co\.ke$ [NC]
   RewriteRule ^(.*)$ https://ecanetworks.co.ke/$1 [L,R=301]
