@@ -87,6 +87,11 @@ const SEO_TITLES: Record<string, string> = {
   "starlink-for-isp-business-kenya": "Starlink for ISPs and Resellers in Kenya",
   "fiber-vs-wireless-internet-kenya": "Fiber vs Wireless Internet in Kenya for Business",
   "website-built-for-search-and-ai-answers": "Rebuilding Our Website for Google & AI Answers",
+  "fiber-fusion-splicer-price-kenya": "Fiber Fusion Splicer Price in Kenya (2026)",
+  "how-to-use-fiber-fusion-splicer": "How to Use a Fiber Fusion Splicer for FTTH",
+  "fusion-splicing-vs-mechanical-splicing": "Fusion vs Mechanical Splicing vs Fast Connectors",
+  "gpon-olt-stick-guide": "GPON OLT Stick: HSGQ SFP+ OLT for Small ISPs",
+  "hsgq-access-point-fttr-wifi-6": "HSGQ Access Point: F881 Wi-Fi 6 Ceiling AP (FTTR)",
 };
 
 /** Title for the <title> tag and social cards. Falls back to the on-page headline. */

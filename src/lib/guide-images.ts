@@ -11,6 +11,8 @@ import hero5 from "@/assets/hero5.webp";
 import hero6 from "@/assets/hero6.webp";
 import lightCabinet from "@/assets/light-cabinet.jpg";
 import lightRouter from "@/assets/light-router.jpg";
+import lightSplicer from "@/assets/light-splicer.jpg";
+import lightSpool from "@/assets/light-spool.jpg";
 import lightSwitch from "@/assets/light-switch.jpg";
 import logistics from "@/assets/logistics.jpg";
 import productCabinet from "@/assets/product-cabinet.jpg";
@@ -38,6 +40,8 @@ const IMG = {
   cabinetLight: { src: lightCabinet, alt: "Network cabinet" },
   routerLight: { src: lightRouter, alt: "Network router" },
   switchLight: { src: lightSwitch, alt: "Network switch" },
+  splicerLight: { src: lightSplicer, alt: "Fiber fusion splicer and splicing tools" },
+  spoolLight: { src: lightSpool, alt: "Reel of fibre optic cable for FTTH" },
   logistics: { src: logistics, alt: "Network equipment being loaded for delivery" },
   cabinet: { src: productCabinet, alt: "Network cabinet with rack mounting" },
   router: { src: productRouter, alt: "Rack-mounted routing hardware" },
@@ -77,6 +81,11 @@ const BY_SLUG: Record<string, GuideImage> = {
   "starlink-for-isp-business-kenya": IMG.aerial,
   "fiber-vs-wireless-internet-kenya": IMG.office,
   "website-built-for-search-and-ai-answers": IMG.counter,
+  "fiber-fusion-splicer-price-kenya": IMG.splicerLight,
+  "how-to-use-fiber-fusion-splicer": IMG.splicing,
+  "fusion-splicing-vs-mechanical-splicing": IMG.spoolLight,
+  "gpon-olt-stick-guide": IMG.switchLight,
+  "hsgq-access-point-fttr-wifi-6": IMG.routerHands,
 };
 
 const BY_PILLAR: Record<Pillar, GuideImage> = {

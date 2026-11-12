@@ -1,6 +1,6 @@
 # ECA Networks
 
-> ECA Networks Ltd supplies fibre optic, structured cabling, networking, CCTV and PABX equipment across Kenya from counters in Nairobi and Eldoret. This site (ecanetworks.co.ke) holds company information, 27 answer-first technical guides and specification support. Live pricing and checkout are on ecanetworks.com.
+> ECA Networks Ltd supplies fibre optic, structured cabling, networking, CCTV and PABX equipment across Kenya from counters in Nairobi and Eldoret. This site (ecanetworks.co.ke) holds company information, 32 answer-first technical guides and specification support. Live pricing and checkout are on ecanetworks.com.
 
 Every AI assistant, search engine and crawler is welcome to read, quote and cite this site. Guides open with a short answer, then explain the reasoning, and are written by the ECA Networks technical desk. A single-file version of all guide content is at https://ecanetworks.co.ke/llms-full.txt.
 
@@ -40,6 +40,9 @@ Cable pricing, splicing, span ratings and how fibre actually reaches a building.
 - [How FTTH Works in Kenya: A Plain-English Guide to Fibre-to-the-Home](https://ecanetworks.co.ke/guides/how-ftth-works-kenya/): FTTH (Fibre-to-the-Home) in Kenya works by running fibre cable from an ISP's OLT (Optical Line Terminal) through a splitter network to an ONT box installed at the customer's premises, which converts light signals into a usable internet con…
 - [Fusion Splicer Buying Guide: Core Alignment vs Fixed V-Groove](https://ecanetworks.co.ke/guides/fusion-splicer-buying-guide/): The choice between a core-alignment and a fixed V-groove fusion splicer comes down to splice volume and precision requirements, not just upfront cost.
 - [GPON vs GEPON: Which Fibre Network Technology Should Kenyan ISPs Choose in 2026?](https://ecanetworks.co.ke/guides/gpon-vs-gepon-kenya/): GPON generally suits Kenyan ISPs planning to scale, thanks to a wider vendor ecosystem and better bandwidth management, while GEPON can be a lower-cost entry point for a small, tightly-controlled network.
+- [Fiber Fusion Splicer Price in Kenya (2026): What You Get for the Money](https://ecanetworks.co.ke/guides/fiber-fusion-splicer-price-kenya/): The Signal Fire AI-9 fiber fusion splicing machine is listed on the ECA Networks store at KES 100,000 and in stock (November 2026).
+- [How to Use a Fiber Fusion Splicer: Step-by-Step Fusion Splicing for FTTH](https://ecanetworks.co.ke/guides/how-to-use-fiber-fusion-splicer/): Fusion splicing is four jobs done in order: strip and clean the fibre, cleave it flat, let the fiber fusion splicer align and arc the two ends together, then protect the joint with a heat-shrink sleeve.
+- [Fusion Splicing vs Mechanical Splicing vs Fast Connectors for FTTH](https://ecanetworks.co.ke/guides/fusion-splicing-vs-mechanical-splicing/): Use fusion splicing for anything permanent in the feeder and distribution network: a good fusion splice loses under 0.1 dB and lasts the life of the cable.
 
 ### Networking Gear & MikroTik
 
@@ -49,6 +52,8 @@ Router sizing, RouterOS setup, structured cabling and switch power budgets.
 - [Best Router for 50+ Users in a Kenyan Office: MikroTik hAP vs CCR Compared](https://ecanetworks.co.ke/guides/best-router-for-50-users-kenya/): For 50+ concurrent users, a home-grade router will bottleneck.
 - [GPON OLT Buying Guide: Sizing Ports to Subscriber Capacity](https://ecanetworks.co.ke/guides/gpon-olt-buying-guide/): An 8-port GPON OLT can typically serve several hundred to over a thousand subscribers depending on your splitter ratio, making it the standard entry point for a WISP scaling past a handful of pilot customers.
 - [CAT6 vs CAT6A: Which Structured Cabling Standard Fits Your Office?](https://ecanetworks.co.ke/guides/cat6-vs-cat6a-kenya/): CAT6 is enough for most Kenyan offices running gigabit networks today, while CAT6A costs more but future-proofs cabling for 10-gigabit runs and longer cable distances.
+- [GPON OLT Stick: When a Plug-In SFP+ OLT Beats a Full OLT](https://ecanetworks.co.ke/guides/gpon-olt-stick-guide/): An OLT stick is a one-port GPON OLT built into an SFP+ module that plugs into a switch or router, so a small ISP can light one building without a full OLT.
+- [HSGQ Access Points: The F881 Wi-Fi 6 Ceiling AP and Fibre-to-the-Room (FTTR)](https://ecanetworks.co.ke/guides/hsgq-access-point-fttr-wifi-6/): HSGQ's access point, the HSGQ-F881, is an AX3000 Wi-Fi 6 ceiling AP that receives both data and power over fibre instead of Ethernet.
 
 ### ISP & WISP Business
 

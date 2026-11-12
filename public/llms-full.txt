@@ -1741,3 +1741,367 @@ No. We supply network equipment. For a website or SEO work, we can point you to 
 Verifying the site in Google Search Console and Bing Webmaster Tools and submitting a sitemap. It is free and shows you exactly which pages are being indexed.
 
 Disclosure: Ela Digitals is one of the SEO partners ECA Networks works with. This guide describes our own project; it is not an independent review. [Ela Digitals](https://elatech.co.ke)
+
+---
+
+## Fiber Fusion Splicer Price in Kenya (2026): What You Get for the Money
+
+URL: https://ecanetworks.co.ke/guides/fiber-fusion-splicer-price-kenya/
+
+Topic: FTTH & Fibre Optics | Reading time: 6 min read | Last updated: 2026-11-12
+
+**Short answer:** The Signal Fire AI-9 fiber fusion splicing machine is listed on the ECA Networks store at KES 100,000 and in stock (November 2026). Whatever fusion splicer you buy, the sticker price is only part of the cost: budget for heat-shrink sleeves, cleaning alcohol, replacement electrodes and an eventual cleaver blade, and check exactly what the kit includes before you compare prices.
+
+Two fiber fusion splicers can look alike in a photo and differ by tens of thousands of shillings. This guide explains what drives the price of a fiber splicing machine in Kenya, what should come in the box, and how to match the machine to the amount of FTTH splicing you actually do.
+
+### What sets the price of a fiber fusion splicer?
+
+Price follows precision, speed and how well the machine survives field work. These are the differences worth paying for, roughly in order of importance:
+
+- Alignment method: core-alignment splicers image and line up the fibre cores themselves and cost more; cladding or fixed V-groove machines align the outside of the fibre and cost less
+- Motors: core-alignment machines typically use six motors to move each fibre in several directions; simpler machines use fewer
+- Splice and heating time: faster cycles matter when a crew is closing a 48 or 96 core enclosure
+- Battery: how many splice-and-heat cycles one charge gives you on a pole or in a manhole
+- Fibre holders: support for 250 µm and 900 µm fibre, FTTH drop cable and splice-on connectors
+- Build and support: drop and dust resistance, warranty terms and whether repairs are handled locally
+
+### What should be in the box
+
+A low price sometimes means a thin kit. Before you compare two quotes for a fusion splicing machine, confirm each one lists the same contents. A complete field kit usually includes:
+
+- The fusion splicer with its built-in sleeve heater
+- A precision fibre cleaver
+- Fibre strippers for the coating and buffer
+- Battery and charger
+- A spare pair of electrodes
+- Fibre holders or clamps for the cable types you splice
+- Cooling tray, alcohol dispenser and a hard carry case
+
+### Running costs nobody quotes
+
+Every splice uses one heat-shrink protection sleeve, plus alcohol and lint-free wipes for cleaning. Electrodes wear with every arc and need replacing after a number of arcs set by the manufacturer, sooner on a machine that splices all day. The cleaver blade is rotated through its positions and eventually replaced. None of these is expensive on its own, but across hundreds of FTTH splices a month they add up, so ask for consumable prices alongside the machine price.
+
+ECA Networks stocks the consumables that go with a fiber fusion splicer, including 60 mm splice sleeves, pigtails and fast connectors, so a crew can reorder them with the next cable delivery.
+
+### Match the machine to your splice volume
+
+The right fusion splicer depends less on budget than on how many splices you make and how far your FTTH network reaches.
+
+| Who you are | Typical splicing | What to prioritise |
+| --- | --- | --- |
+| Installer doing occasional jobs | A few closures a month | A reliable machine and a good cleaver; local warranty |
+| Small ISP or WISP moving to fibre | Weekly FTTH drops and distribution closures | Core alignment, drop cable holders, battery life |
+| Contractor or growing ISP | Daily production splicing in enclosures and ODFs | Fast splice and heat cycles, durability, spare electrodes on hand |
+
+### Buying a fiber splicing machine in Kenya
+
+Buy from a supplier who can assess a fault locally rather than ship the machine abroad, and keep the warranty paperwork with the invoice. Altitude also matters here: Nairobi sits around 1,700 metres and Eldoret above 2,000, and thinner air changes how the arc behaves, so run the splicer's arc calibration when you start work or move between sites. A machine that splices well in Mombasa can give higher loss in Eldoret until it is recalibrated.
+
+For the current price, stock and the full kit list of the Signal Fire AI-9 or other models, use the store link above or ask the technical desk for a quotation.
+
+### Frequently asked questions
+
+**How much is a fiber fusion splicer in Kenya?**
+On the ECA Networks store, the Signal Fire AI-9 fiber fusion splicing machine is listed at KES 100,000 (November 2026). Prices change with exchange rates and stock, so confirm on the store or ask for a quote.
+
+**Is a cheaper fusion splicer good enough for FTTH?**
+For occasional work, often yes. For daily FTTH production splicing, lower and more consistent splice loss, faster cycles and better durability usually repay the higher price.
+
+**Does a fusion splicer come with a cleaver?**
+Most complete kits include one, but not all. Check the kit contents on the quotation, because a good cleaver matters as much as the splicer itself.
+
+**What else do I need to buy with a fusion splicer?**
+Heat-shrink splice sleeves, isopropyl alcohol and lint-free wipes, spare electrodes, and ideally an OTDR or power meter to verify splices.
+
+---
+
+## How to Use a Fiber Fusion Splicer: Step-by-Step Fusion Splicing for FTTH
+
+URL: https://ecanetworks.co.ke/guides/how-to-use-fiber-fusion-splicer/
+
+Topic: FTTH & Fibre Optics | Reading time: 7 min read | Last updated: 2026-11-12
+
+**Short answer:** Fusion splicing is four jobs done in order: strip and clean the fibre, cleave it flat, let the fiber fusion splicer align and arc the two ends together, then protect the joint with a heat-shrink sleeve. On good single-mode fibre a clean, calibrated splicing machine should estimate well under 0.1 dB of loss. Confirm the result with an OTDR before you close the enclosure.
+
+Most bad splices are made before the arc ever fires: a dirty fibre, a poor cleave or a forgotten sleeve. This is the routine our technical desk walks FTTH crews through, from opening the cable to coiling the finished splice in the tray.
+
+### What you need before you start
+
+- Fiber fusion splicer, charged, with clean V-grooves and electrodes
+- Precision cleaver
+- Jacket and coating strippers
+- Isopropyl alcohol (99% or better) and lint-free wipes
+- Heat-shrink splice protection sleeves
+- Splice tray or enclosure, and a container for fibre offcuts
+- OTDR or light source and power meter to test the finished splice
+
+### Step-by-step fusion splicing
+
+1. Run the splicer's arc calibration when you start the day or arrive at a new site, especially after moving between altitudes.
+2. Slide a heat-shrink sleeve onto one of the two fibres now. Forgetting it means breaking the finished splice and starting again.
+3. Strip the cable jacket and buffer to expose the 250 µm coated fibre, then strip the coating to bare glass over the length your cleaver and holder need.
+4. Clean the bare fibre with alcohol on a lint-free wipe, pulling in one direction. From here, do not let the clean glass touch anything.
+5. Cleave the fibre at the length marked for your splicer's holder. A precision cleaver gives a flat, square end face.
+6. Place the fibre in the splicer's holder or V-groove without touching the cleaved tip. Repeat steps 3 to 6 for the second fibre.
+7. Close the wind cover and start the splice. The machine images both ends, checks the cleave angle, aligns the fibres and fuses them with an electric arc.
+8. Read the estimated loss on the screen. If it is high, or the machine reports a cleave or alignment error, redo the splice rather than accept it.
+9. Open the cover gently, slide the sleeve over the joint so it sits centred, and place it in the heater.
+10. When the heat cycle ends, let the sleeve cool, then lay it in the splice tray and coil the spare fibre in generous loops.
+
+### Reading the fusion splicer's screen
+
+The estimated loss is a calculation from the image, not a measurement, but it is a reliable early warning. These are the problems a splicer most often reports and what usually causes them:
+
+| What you see | Usual cause | Fix |
+| --- | --- | --- |
+| Cleave angle error | Worn or dirty cleaver blade, or fibre not seated flat | Clean the cleaver, rotate the blade position, recleave |
+| Bubble or dark spot in the joint | Dust or alcohol residue on the fibre end | Clean again, let alcohol evaporate, recleave |
+| Splice looks thin or thick | Arc power wrong for the conditions | Run arc calibration and repeat |
+| High estimated loss | Dirty V-grooves, poor cleave or mismatched fibre types | Clean V-grooves, recleave, check both fibres are the same type |
+| Fibre breaks when the cover opens | Glass touched something after cleaning | Restrip, clean and recleave |
+
+### FTTH splicing: drops, pigtails and splitters
+
+In an FTTH build, most fusion splicing happens in three places: feeder and distribution cables joined in closures, pigtails spliced onto cable fibres in ODFs and fibre access terminals, and drop cables joined at the customer end. Flat FTTH drop cable needs the right holder or careful preparation before it will sit in the splicer. Splice-on SC/APC connectors let you terminate a drop with a fusion splice and a factory-polished end face, which gives lower loss than a fast connector.
+
+Keep a record of each splice by closure and tray. When a subscriber goes offline months later, that record is what lets a crew find the right fibre quickly.
+
+### Test every splice with an OTDR
+
+The splicer's estimate is not proof. An OTDR shows the real loss at each splice and its distance along the cable. Test from both ends and average the two readings, because a single-direction OTDR reading can show a splice as a small gain or an exaggerated loss when two fibres differ slightly.
+
+### Safety and good habits
+
+- Put every glass offcut in a sealed container; fibre shards are hard to see and easy to push into skin
+- Wear eye protection and do not eat or drink at the splicing table
+- Clean the V-grooves and fibre clamps at the start of each day
+- Replace electrodes when the manufacturer's arc count is reached or splice quality drops
+
+### Frequently asked questions
+
+**What is a good splice loss for a fusion splice?**
+On single-mode fibre a good fusion splice is typically well under 0.1 dB, and a well-maintained core-alignment splicer often estimates a few hundredths of a dB. Confirm the real value with an OTDR.
+
+**Why do I have to slide the sleeve on first?**
+The heat-shrink sleeve has to go over the joint after splicing, and once the two fibres are joined there is no free end to slide it onto. Fit it before you cleave.
+
+**How often should I calibrate a fusion splicer?**
+Run the arc calibration at the start of each working day, whenever you move to a site at a different altitude or temperature, and whenever splice quality drops.
+
+**Can I splice single-mode to multimode fibre?**
+The splicer may join them, but the loss will be high in one direction and the link will not perform. Splice like with like.
+
+---
+
+## Fusion Splicing vs Mechanical Splicing vs Fast Connectors for FTTH
+
+URL: https://ecanetworks.co.ke/guides/fusion-splicing-vs-mechanical-splicing/
+
+Topic: FTTH & Fibre Optics | Reading time: 6 min read | Last updated: 2026-11-12
+
+**Short answer:** Use fusion splicing for anything permanent in the feeder and distribution network: a good fusion splice loses under 0.1 dB and lasts the life of the cable. Mechanical splices and fast connectors need no fiber splicing machine and suit drops, repairs and small jobs, but each one typically costs a few tenths of a dB of the PON power budget, and those tenths add up.
+
+Every FTTH crew in Kenya ends up choosing between a fusion splicer, mechanical splices and fast connectors. The right answer depends on where in the network the joint sits, how many joints there are, and how much power budget the link can spare.
+
+### How the three methods compare
+
+| Method | Typical loss | Tools needed | Best for |
+| --- | --- | --- | --- |
+| Fusion splice | Under 0.1 dB, often a few hundredths | Fiber fusion splicer, cleaver, strippers | Feeder and distribution cables, closures, ODF pigtails |
+| Mechanical splice | About 0.1 to 0.5 dB | Cleaver and strippers | Emergency repairs and temporary joints |
+| Fast (field-installable) connector | About 0.3 to 0.5 dB | Cleaver and strippers | Terminating FTTH drops at the ATB or ONU |
+| Splice-on connector | Close to a factory patch cord | Fusion splicer with a connector holder | Drop termination where loss and reliability matter |
+
+### What is fusion splicing?
+
+A fusion splicer aligns two fibre ends and melts them together with an electric arc, so the joint becomes one continuous piece of glass. It gives the lowest loss and reflection of any field method and does not degrade over time. The trade-off is the upfront cost of the fiber splicing machine and the training to use it well.
+
+### What is mechanical splicing?
+
+A mechanical splice holds two cleaved fibre ends against each other inside a small housing filled with index-matching gel. No arc and no splicing machine are needed, so it is quick and cheap to make. Loss is higher than a fusion splice, and the gel can change over years in hot enclosures, so mechanical splices are best treated as temporary or low-count fixes.
+
+### Fast connectors in FTTH drops
+
+A fast connector is a mechanical splice built into an SC connector. It lets a crew terminate a drop cable at the customer's ATB or ONU in minutes with only a cleaver and strippers, which is why it is so common in Kenyan FTTH installs. Quality varies between brands, so buy from a consistent source.
+
+Match the end face to the port: green SC/APC connectors mate only with APC, and blue SC/UPC only with UPC. Mixing them causes high loss and can damage the end faces. ECA Networks stocks both SC/UPC and SC/APC fast connectors.
+
+### Why the power budget decides
+
+A GPON Class B+ link has a 28 dB optical budget between the OLT and the ONU. A 1:32 splitter alone uses about 17 dB, and single-mode fibre loses roughly 0.35 dB per kilometre at 1310 nm. What is left has to cover every connector and splice, plus a margin for ageing and repairs.
+
+Six joints made with mechanical splices at 0.3 dB each use about 1.8 dB. The same six as fusion splices at 0.05 dB use about 0.3 dB. That 1.5 dB difference is often what keeps the farthest subscribers online after the cable is cut and repaired a few times.
+
+### Which method should you use?
+
+- Feeder and distribution fibre, closures and ODFs: always fusion splicing
+- Drop termination by crews without a splicer: fast connectors, matched APC or UPC
+- Drop termination where loss matters: splice-on connectors with a fusion splicer
+- Emergency restoration: a mechanical splice to restore service, replaced with a fusion splice later
+- Any crew splicing every week: a fiber fusion splicer pays for itself in lower loss and fewer callbacks
+
+### Frequently asked questions
+
+**Is fusion splicing better than mechanical splicing?**
+For permanent joints, yes. A fusion splice has lower loss and reflection and does not degrade. Mechanical splicing is quicker and needs no splicer, which suits repairs and small jobs.
+
+**Are fast connectors good enough for FTTH?**
+Yes for drop termination, provided they are good quality and matched to the port (APC with APC, UPC with UPC). Avoid using them inside the distribution network, where their loss adds up.
+
+**How much loss does a mechanical splice add?**
+Typically about 0.1 to 0.5 dB, compared with under 0.1 dB for a good fusion splice.
+
+**Do I need a fusion splicer to start an FTTH business?**
+To build feeder and distribution networks, yes, or a contractor who has one. Drops can be terminated with fast connectors until splice volume justifies a machine.
+
+---
+
+## GPON OLT Stick: When a Plug-In SFP+ OLT Beats a Full OLT
+
+URL: https://ecanetworks.co.ke/guides/gpon-olt-stick-guide/
+
+Topic: Networking Gear & MikroTik | Reading time: 6 min read | Last updated: 2026-11-12
+
+**Short answer:** An OLT stick is a one-port GPON OLT built into an SFP+ module that plugs into a switch or router, so a small ISP can light one building without a full OLT. HSGQ's version serves up to 32 ONUs over as far as 8 km. Past 32 subscribers or 8 km, a chassis OLT such as the 4-port HSGQ G04R is the better buy.
+
+Small ISPs often need fibre to one building long before they can justify a rack-mounted OLT. The OLT stick fills that gap. Here is what HSGQ's version does, what it does not do, and when to step up to a full OLT.
+
+### What an OLT stick is
+
+A normal OLT is a rack-mounted box with several PON ports. An OLT stick shrinks one PON port into a module the size of an SFP transceiver. Plug it into a compatible SFP+ slot, connect a splitter, and it serves ONUs exactly like a port on a full OLT.
+
+### HSGQ GPON OLT stick: published specifications
+
+These figures are from HSGQ's own product page for its GPON Stick OLT. Confirm the exact model and firmware with the technical desk before ordering.
+
+| Specification | HSGQ GPON OLT stick |
+| --- | --- |
+| PON type | GPON only (not EPON or XGS-PON) |
+| PON ports | 1 |
+| Optical class | Class B+ |
+| Split ratio and ONUs | Up to 1:32; 16 or 32 ONUs depending on configuration |
+| Bandwidth | 2.488 Gbps down, 1.244 Gbps up |
+| Reach | Up to 8 km on single-mode fibre |
+| Connector and form factor | SC, in an SFP+ module; hot-swappable |
+| Management | Web interface; ONU auto-registration; batch ONU upgrade of up to 5 devices |
+| Power | Under 3 W |
+| Operating temperature | -10 to 40 °C |
+
+### What you need around it
+
+- A switch, router or firewall with an SFP+ slot that supports the stick. HSGQ describes it as working with compatible third-party devices, so test it in your host before a rollout.
+- A router handling subscriber login and bandwidth plans, such as a MikroTik running PPPoE
+- Splitters, fibre and closures to reach the homes
+- GPON or XPON ONUs for each subscriber, such as the HSGQ X100 (KES 1,100) or the X100W3 with Wi-Fi (KES 1,800) on the ECA Networks store
+
+### Check the power budget first
+
+Class B+ gives 28 dB between the stick and each ONU. A worked example for a single block on a 1:32 split:
+
+| Item | Loss |
+| --- | --- |
+| 1:32 splitter | About 17 dB |
+| 3 km of fibre at about 0.35 dB/km | About 1.1 dB |
+| 4 connectors at about 0.3 dB | About 1.2 dB |
+| 6 fusion splices at about 0.05 dB | About 0.3 dB |
+| Total, leaving about 8 dB of margin | About 19.6 dB |
+
+### OLT stick vs chassis OLT
+
+|  | HSGQ GPON OLT stick | HSGQ G04R (4 ports) | HSGQ G08R (8 ports) |
+| --- | --- | --- | --- |
+| PON ports | 1 | 4 | 8 |
+| Splitter networks (PON trees) | 1, up to 32 ONUs | 4 | 8 |
+| Price on the ECA store (Nov 2026) | Ask the technical desk | KES 75,000 | KES 120,000 |
+| Best for | One building, estate or pilot | Small ISP growing past one area | ISP serving several areas |
+
+### Mind the heat
+
+The stick is rated to 40 °C, and an SFP+ cage inside a closed cabinet can run hotter than the room. Install the host switch in a ventilated cabinet, leave the neighbouring slot empty if you can, and avoid sealed boxes in direct sun.
+
+### When to choose the stick, and when to grow out of it
+
+Choose the stick to light a single apartment block, a gated estate, a campus building or a pilot area, or to add one PON tree to a site that already has a suitable switch. Move to a chassis OLT when you pass 32 subscribers on one tree, need more than one PON tree, need reach beyond 8 km, or want the fuller management of a dedicated OLT. For help sizing either, see our GPON OLT buying guide or ask the technical desk.
+
+### Frequently asked questions
+
+**What is an OLT stick?**
+A one-port GPON OLT built into an SFP+ module. It plugs into a compatible switch or router and serves ONUs through a splitter, like one port of a full OLT.
+
+**How many users can an OLT stick support?**
+HSGQ's GPON OLT stick supports up to a 1:32 split, which is up to 32 ONUs, or 16 depending on configuration.
+
+**Does the HSGQ OLT stick work with EPON ONUs?**
+HSGQ describes it as GPON only. Use GPON or XPON ONUs that support GPON mode.
+
+**Will it work in a MikroTik switch?**
+HSGQ lists compatibility with suitable third-party switches and routers but does not name models. Ask the technical desk, and test in your exact switch before deploying.
+
+---
+
+## HSGQ Access Points: The F881 Wi-Fi 6 Ceiling AP and Fibre-to-the-Room (FTTR)
+
+URL: https://ecanetworks.co.ke/guides/hsgq-access-point-fttr-wifi-6/
+
+Topic: Networking Gear & MikroTik | Reading time: 6 min read | Last updated: 2026-11-12
+
+**Short answer:** HSGQ's access point, the HSGQ-F881, is an AX3000 Wi-Fi 6 ceiling AP that receives both data and power over fibre instead of Ethernet. It is built for fibre-to-the-room (FTTR) networks, fed from an HSGQ Power-over-Fibre router through hybrid optical-electric cable up to 300 m away, so it does not plug into an ordinary PoE switch. For a standard Ethernet network, a conventional PoE access point is the right choice.
+
+Searching for an HSGQ access point usually means one of two things: Wi-Fi in a multi-room building that already runs on HSGQ fibre, or a cheap ceiling AP for a normal LAN. The F881 is excellent for the first and the wrong tool for the second.
+
+### HSGQ-F881 at a glance
+
+Figures from HSGQ's product page for the F881.
+
+| Specification | HSGQ-F881 |
+| --- | --- |
+| Wi-Fi | Wi-Fi 6, AX3000 dual band |
+| Wireless rates | 574 Mbps at 2.4 GHz, 2,402 Mbps at 5 GHz (160 MHz channels) |
+| Ethernet ports | 1 × gigabit, 1 × 2.5 gigabit |
+| Fibre side | GPON and EPON, selected automatically |
+| Power | Power over Fibre at 48 to 57 V, or a 12 V / 1.5 A DC adapter; under 12 W |
+| PoF distance | Up to 300 m from the PoF router |
+| Management | Through the OLT (OMCI), TR-069, local console or cloud; smart roaming |
+| Mounting | Ceiling; 188 × 180 × 43 mm |
+| Operating temperature | -10 to 50 °C |
+
+### What fibre-to-the-room (FTTR) means
+
+In a normal FTTH install, fibre stops at one ONU and Wi-Fi spreads from there, struggling through walls. FTTR carries fibre on to each room, where an AP like the F881 turns it into Wi-Fi and Ethernet. HSGQ's chain is OLT, then a central PoF router (such as the HSGQ-F32R), then optical-electric hybrid cable, then an F881 in each room.
+
+The hybrid cable carries both the fibre and the power, so each ceiling AP needs no socket of its own. Because every room gets its own fibre-fed AP, coverage and speed stay even across the building, and devices roam between rooms.
+
+### Where an HSGQ ceiling access point fits
+
+- Hotels, serviced apartments and hostels with one AP per room or corridor
+- Apartment blocks where an ISP already runs HSGQ GPON
+- Offices, clinics and schools where running Cat6 to every ceiling is hard
+- New buildings designed with fibre to each floor from the start
+
+### What it is not: a standard PoE access point
+
+HSGQ warns against assuming the F881 works with a standard PoE switch. It expects Power over Fibre from an HSGQ PoF router, or a local 12 V adapter. If your building is wired with Ethernet and a PoE switch, a conventional PoE access point will be simpler and cheaper.
+
+For Ethernet networks, the ECA Networks store stocks PoE access points including the TP-Link EAP225, Ubiquiti UniFi AP AC Lite and AC Pro, Ruijie RG-AP820-L and MikroTik wAP, plus Comfast outdoor Wi-Fi 7 APs.
+
+### HSGQ Wi-Fi without FTTR
+
+For a single home on an HSGQ GPON network, the usual answer is an ONU with built-in Wi-Fi rather than a separate access point. The HSGQ X100W3 XPON ONU, with one gigabit port and 2.4 GHz Wi-Fi 4, is listed on the ECA Networks store at KES 1,800 (November 2026).
+
+### Planning an FTTR install
+
+Count the rooms and corridors that need coverage, keep each AP within 300 m of the PoF router, and check that the optical power at each AP sits inside its receive range (-7 to -28 dBm on GPON). Plan the 2.5 gigabit port for a wired device such as a smart TV or a desk in each room. The technical desk can check a floor plan and size the PoF router, hybrid cable and APs together.
+
+### Frequently asked questions
+
+**Does HSGQ make Wi-Fi access points?**
+Yes. HSGQ's ceiling access point is the HSGQ-F881, an AX3000 Wi-Fi 6 AP designed for fibre-to-the-room networks powered over fibre.
+
+**Can I power the HSGQ F881 with a PoE switch?**
+No. HSGQ advises against assuming standard PoE compatibility. Power it from an HSGQ PoF router over hybrid cable, or from a 12 V / 1.5 A DC adapter.
+
+**What is FTTR?**
+Fibre to the room: fibre runs past the main ONU to each room, where a fibre-fed access point provides Wi-Fi and Ethernet, giving even coverage across a building.
+
+**Where can I buy HSGQ access points in Kenya?**
+Ask the ECA Networks technical desk for current availability and pricing on HSGQ FTTR equipment, or a full quote for the PoF router, cable and access points together.
