@@ -11,7 +11,6 @@ import {
   ChevronRight,
   Download,
 } from "lucide-react";
-import { jsPDF } from "jspdf";
 import { PRODUCT_CATEGORIES, PRODUCT_ROWS, type ProductRow } from "@/lib/products";
 
 type SortDirection = "asc" | "desc" | null;
@@ -84,7 +83,21 @@ export function ProductTable({ className = "" }: ProductTableProps) {
     );
   };
 
-  const generatePDF = () => {
+  /* jsPDF is ~100 KB compressed and only needed when someone asks for the PDF, so it is
+     fetched on that click instead of shipping with the page. */
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const generatePDF = async () => {
+    if (pdfBusy) return;
+    setPdfBusy(true);
+    let jsPDF: typeof import("jspdf").jsPDF;
+    try {
+      ({ jsPDF } = await import("jspdf"));
+    } catch {
+      setPdfBusy(false);
+      window.alert("The catalogue PDF could not be loaded. Check the connection and try again.");
+      return;
+    }
+    setPdfBusy(false);
     const doc = new jsPDF({ unit: "mm", format: "a4" });
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
@@ -180,12 +193,14 @@ export function ProductTable({ className = "" }: ProductTableProps) {
             </button>
           )}
           <button
-            onClick={generatePDF}
-            className="inline-flex items-center gap-2 rounded-xl border border-primary bg-primary/10 px-4 py-3 text-sm font-medium text-primary transition-all hover:bg-primary/20"
+            onClick={() => void generatePDF()}
+            disabled={pdfBusy}
+            aria-busy={pdfBusy}
+            className="inline-flex items-center gap-2 rounded-xl border border-primary bg-primary/10 px-4 py-3 text-sm font-medium text-primary transition-all hover:bg-primary/20 disabled:opacity-60"
             aria-label="Download PDF"
           >
             <Download className="size-4" />
-            <span>Download Catalogue</span>
+            <span>{pdfBusy ? "Preparing…" : "Download Catalogue"}</span>
           </button>
         </div>
       </div>

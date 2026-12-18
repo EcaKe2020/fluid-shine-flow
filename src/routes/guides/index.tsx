@@ -1,268 +1,369 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpen,
-  Cable,
-  FileText,
-  Router,
-  Satellite,
-  ShieldCheck,
-  Signal,
-} from "lucide-react";
-import type { ComponentType } from "react";
+import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { FaqList } from "@/components/site/Faq";
-import { ARTICLES, getArticle, PILLARS, articlesByPillar, type Pillar } from "@/lib/articles";
-
+import { GuideCard, GuidePhoto } from "@/components/site/GuideCard";
+import { TrustBar } from "@/components/site/TrustBar";
+import { CtaBand, Jsonld } from "@/components/site/primitives";
+import {
+  categoryPath,
+  getCategory,
+  guidePath,
+  guideTitle,
+  type GuideMeta,
+} from "@/lib/guide-types";
 import { guideImage } from "@/lib/guide-images";
-import { absUrl, breadcrumbLd, graph, ORG_ID, toIsoDate, pageUrl } from "@/lib/seo";
-import { CtaBand, Jsonld, Section, Content } from "@/components/site/primitives";
+import { categoriesWithGuides, getGuide, GUIDES } from "@/lib/guides";
+import { breadcrumbLd, graph, ORG_ID, pageUrl, WEBSITE_ID } from "@/lib/seo";
+
+const TITLE = "Fibre, Cabling, CCTV & ISP Guides for Kenya";
+const DESCRIPTION = `${GUIDES.length} answer-first guides for Kenyan network buyers: fibre and FTTH, structured cabling, CCTV, Starlink and ISP licensing, with comparison tables and KSh prices.`;
 
 export const Route = createFileRoute("/guides/")({
   head: () => ({
     meta: [
-      { title: "Fibre, Networking and ISP Guides for Kenya | ECA Networks" },
-      {
-        name: "description",
-        content:
-          "Answer-first guides on fibre pricing, MikroTik setup, starting an ISP, CCTV costs and Starlink in Kenya, from the ECA Networks technical desk.",
-      },
-      { property: "og:title", content: "Fibre, Networking and ISP Guides for Kenya | ECA Networks" },
-      {
-        property: "og:description",
-        content:
-          "Practical guides for installers, ISPs and procurement teams working on Kenyan network infrastructure.",
-      },
+      { title: `${TITLE} | ECA Networks` },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl("/guides") },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: pageUrl(`/guides`) }],
+    links: [{ rel: "canonical", href: pageUrl("/guides") }],
   }),
   component: Guides,
 });
 
 const FAQS = [
   {
-    q: "How often is new technical content published?",
-    a: "New guides are added as questions repeat at the technical desk, which works out to a steady stream across fibre, networking, ISP business, security and Starlink rather than daily filler.",
+    q: "Who writes these guides?",
+    a: "The ECA Networks technical desk, the team that checks specifications and prepares quotations. Each guide starts from a question buyers ask repeatedly, and is dated so you can see when it was last reviewed.",
+  },
+  {
+    q: "Are the prices in the guides current?",
+    a: "Prices shown as links are read from the ECA Networks store and dated. Figures labelled as an indicative market range are estimates for budgeting only. Confirm on the store or with the quotation desk before ordering.",
   },
   {
     q: "Can ECA Networks answer a question that is not covered here?",
-    a: "Yes. Send the site details to the technical desk and the answer usually arrives the same working day, and often becomes the next guide.",
+    a: "Yes. Send the site details to the technical desk and the answer usually comes back the same working day. Questions that repeat often become the next guide.",
   },
 ];
 
-const PILLAR_ICON: Record<Pillar, ComponentType<{ className?: string }>> = {
-  "FTTH & Fibre Optics": Cable,
-  "Networking Gear & MikroTik": Router,
-  "ISP & WISP Business": Signal,
-  "Security, Power & Structured Cabling": ShieldCheck,
-  "Starlink & Satellite Connectivity": Satellite,
-};
+const FEATURED_SLUG = "how-to-start-isp-kenya";
 
-const FEATURED_SLUG = "how-to-start-an-isp-in-kenya";
+/** Lower-case words of a query, ignoring punctuation. */
+function terms(query: string) {
+  return query
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((t) => t.length > 1);
+}
 
-function slugify(pillar: string) {
-  return pillar.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+function matches(guide: GuideMeta, words: string[]) {
+  const hay =
+    `${guide.title} ${guide.seoTitle ?? ""} ${guide.answer} ${getCategory(guide.category)?.name ?? ""}`.toLowerCase();
+  return words.every((w) => hay.includes(w));
 }
 
 function Guides() {
-  const featured = getArticle(FEATURED_SLUG);
+  const featured = getGuide(FEATURED_SLUG);
+  const categories = categoriesWithGuides();
+  const url = pageUrl("/guides");
+
+  /* The page is prerendered without a query, so ?q is read after hydration: the first client
+     render always matches the static HTML, then the results replace the full list. */
+  const [query, setQuery] = useState("");
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("q");
+    if (q) setQuery(q);
+  }, []);
+
+  const words = useMemo(() => terms(query), [query]);
+  const results = useMemo(
+    () => (words.length ? GUIDES.filter((g) => matches(g, words)) : []),
+    [words],
+  );
+
+  function update(value: string) {
+    setQuery(value);
+    const params = new URLSearchParams(window.location.search);
+    if (value.trim()) params.set("q", value.trim());
+    else params.delete("q");
+    const search = params.toString();
+    window.history.replaceState(
+      window.history.state,
+      "",
+      `${window.location.pathname}${search ? `?${search}` : ""}`,
+    );
+  }
+
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    document.getElementById("search-results")?.scrollIntoView({ block: "start" });
+  }
 
   return (
     <>
       <Jsonld
         data={graph(
           {
-            "@type": "Blog",
-            "@id": `${pageUrl(`/guides`)}#blog`,
-            url: pageUrl(`/guides`),
-            name: "ECA Networks Guides",
+            "@type": "CollectionPage",
+            "@id": `${url}#webpage`,
+            url,
+            name: "Engineered answers for Kenya",
+            description: DESCRIPTION,
             inLanguage: "en-KE",
+            isPartOf: { "@id": WEBSITE_ID },
             publisher: { "@id": ORG_ID },
-            description:
-              "Answer-first fibre, networking, ISP business, security and Starlink guidance for Kenya.",
-            blogPost: ARTICLES.map((a) => ({
-              "@type": "BlogPosting",
-              "@id": `${pageUrl(`/guides/${a.slug}`)}#article`,
-              url: pageUrl(`/guides/${a.slug}`),
-              headline: a.title,
-              description: a.answer,
-              image: absUrl(guideImage(a.slug, a.pillar).src),
-              datePublished: toIsoDate(a.updated),
-              dateModified: toIsoDate(a.updated),
-              author: { "@id": ORG_ID },
+            breadcrumb: { "@id": `${url}#breadcrumb` },
+            mainEntity: { "@id": `${url}#guides` },
+            hasPart: categories.map((c) => ({
+              "@type": "CollectionPage",
+              "@id": `${pageUrl(categoryPath(c.id))}#webpage`,
+              url: pageUrl(categoryPath(c.id)),
+              name: c.heading,
             })),
           },
-          breadcrumbLd([
-            { name: "Home", path: "/" },
-            { name: "Guides", path: "/guides" },
-          ]),
+          {
+            "@type": "ItemList",
+            "@id": `${url}#guides`,
+            numberOfItems: GUIDES.length,
+            itemListElement: GUIDES.map((g, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              url: pageUrl(guidePath(g)),
+              name: guideTitle(g),
+            })),
+          },
+          {
+            ...breadcrumbLd([
+              { name: "Home", path: "/" },
+              { name: "Guides", path: "/guides" },
+            ]),
+            "@id": `${url}#breadcrumb`,
+          },
         )}
       />
 
-      <Section className="pt-20 sm:pt-32 pb-14">
-        <Content>
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-20 items-start">
-            <div className="lg:col-span-7">
-              <p className="text-sm font-bold uppercase tracking-widest text-muted-foreground mb-6 flex items-center gap-2">
-                <BookOpen className="size-4" /> Guides & FAQs
-              </p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.1]">
-                Short answers to the questions that cost site visits.
-              </h1>
-            </div>
-            <div className="lg:col-span-5 lg:pt-4">
+      <header className="section-pad pb-10 pt-28 sm:pt-36">
+        <div className="mx-auto max-w-[72rem]">
+          <p className="mono-label">Engineered answers for Kenya</p>
+          <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
+            <h1 className="guide-title lg:col-span-7">
+              Fibre, cabling, CCTV and ISP guides for Kenyan networks
+            </h1>
+            <div className="lg:col-span-5">
               <p className="text-lg leading-relaxed text-muted-foreground">
-                Each guide opens with the answer, then explains the reasoning. Written for people who
-                are ordering material or licensing a network this week, not for a search engine.
+                Each guide opens with the short answer, then explains the reasoning an engineer
+                would check, and ends with the questions buyers ask most.
               </p>
-              <div className="mt-8 flex items-center gap-6">
+              <Link to="/tools/" className="arrow-link mt-5 text-sm font-semibold">
+                Try the calculators <span className="arrow">→</span>
+              </Link>
+            </div>
+          </div>
+
+          <form
+            role="search"
+            action="/guides/"
+            method="get"
+            onSubmit={onSubmit}
+            className="mt-10 flex max-w-2xl items-center gap-3 rounded-full border border-border bg-card py-1.5 pl-5 pr-1.5 focus-within:border-[var(--cobalt)]"
+          >
+            <label htmlFor="guide-search" className="sr-only">
+              Search the guides
+            </label>
+            <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <input
+              id="guide-search"
+              type="search"
+              name="q"
+              value={query}
+              onChange={(e) => update(e.target.value)}
+              placeholder="Search: ADSS span, PoE budget, NVR storage…"
+              autoComplete="off"
+              enterKeyHint="search"
+              className="min-w-0 flex-1 bg-transparent py-2 text-base text-foreground outline-none placeholder:text-muted-foreground"
+            />
+            <button type="submit" className="btn-navy shrink-0 !px-5 !py-2.5">
+              Search
+            </button>
+          </form>
+
+          <nav aria-label="Guide categories" className="mt-6">
+            <ul className="flex flex-wrap gap-2">
+              {categories.map((c) => (
+                <li key={c.id}>
+                  <Link
+                    to="/guides/$category/"
+                    params={{ category: c.id }}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground hover:border-[var(--cobalt)] hover:text-[var(--link)]"
+                  >
+                    {c.name}
+                    <span className="font-mono text-xs text-muted-foreground">
+                      {c.guides.length}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </header>
+
+      <div id="search-results" className="scroll-mt-28" aria-live="polite">
+        {words.length > 0 ? (
+          <section className="section-pad pb-16" aria-labelledby="results-title">
+            <div className="mx-auto max-w-[72rem]">
+              <h2 id="results-title" className="guide-h2">
+                {results.length === 0
+                  ? `No guide matches “${query.trim()}”`
+                  : `${results.length} ${results.length === 1 ? "guide matches" : "guides match"} “${query.trim()}”`}
+              </h2>
+              {results.length === 0 ? (
+                <p className="mt-4 max-w-2xl text-muted-foreground">
+                  Try a shorter term, browse a category above, or{" "}
+                  <Link
+                    to="/contact/"
+                    className="font-semibold text-[var(--link)] underline"
+                    data-cta="quote"
+                  >
+                    ask the technical desk
+                  </Link>
+                  .
+                </p>
+              ) : (
+                <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {results.map((g) => (
+                    <li key={g.slug}>
+                      <GuideCard guide={g} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </section>
+        ) : null}
+      </div>
+
+      {words.length === 0 ? (
+        <>
+          {featured ? (
+            <section className="section-pad pb-16" aria-label="Featured guide">
+              <div className="mx-auto max-w-[72rem]">
                 <Link
-                  to="/tools/"
-                  className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-primary hover:text-primary/80 transition-colors"
+                  to="/guides/$category/$slug/"
+                  params={{ category: featured.category, slug: featured.slug }}
+                  className="group grid overflow-hidden rounded-3xl bg-[#172433] text-[#fafafa] lg:grid-cols-12"
                 >
-                  Try the calculators <ArrowRight className="size-4" />
+                  <div className="flex flex-col justify-center p-8 sm:p-12 lg:col-span-7">
+                    <p className="mono-label !text-[#9db0ff]">
+                      Featured · {getCategory(featured.category)?.name}
+                    </p>
+                    <h2 className="mt-4 font-[family-name:var(--font-sans)] text-2xl !font-semibold normal-case leading-tight tracking-[-0.02em] text-[#fafafa] sm:text-3xl">
+                      {featured.title}
+                    </h2>
+                    <p className="mt-4 max-w-xl text-[#c2ccda]">{featured.answer}</p>
+                    <span className="mt-7 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#9db0ff]">
+                      Read the full guide <ArrowUpRight className="size-4" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <div className="relative hidden min-h-[18rem] lg:col-span-5 lg:block">
+                    <GuidePhoto
+                      image={guideImage(featured.slug, featured.category)}
+                      sizes="30rem"
+                      className="absolute inset-0 size-full object-cover"
+                    />
+                  </div>
                 </Link>
               </div>
-            </div>
-          </div>
+            </section>
+          ) : null}
 
-          {/* Pillar quick nav */}
-          <nav aria-label="Jump to a pillar" className="mt-12 flex flex-wrap gap-2.5 border-t border-border/80 pt-8">
-            {PILLARS.map((pillar) => {
-              const Icon = PILLAR_ICON[pillar.name];
-              return (
-                <a
-                  key={pillar.name}
-                  href={`#${slugify(pillar.name)}`}
-                  className="inline-flex items-center gap-2 border border-border bg-card px-4 py-2.5 text-xs font-bold text-foreground transition-colors hover:border-primary hover:text-primary"
-                >
-                  <Icon className="size-3.5 text-primary" />
-                  {pillar.name}
-                </a>
-              );
-            })}
-          </nav>
-        </Content>
-      </Section>
-
-      {/* Featured guide */}
-      {featured ? (
-        <Section className="pb-20">
-          <Content>
-            <Link
-              to="/guides/$slug/"
-              params={{ slug: featured.slug }}
-              className="group grid overflow-hidden rounded-3xl bg-[#172433] text-[#fafafa] lg:grid-cols-12"
-            >
-              <div className="flex flex-col justify-center p-10 sm:p-14 lg:col-span-7">
-                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#9db0ff]/40 px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#9db0ff]">
-                  Featured &bull; {featured.pillar}
-                </span>
-                <h2 className="mt-5 font-[family-name:var(--font-sans)] text-2xl !font-semibold normal-case leading-tight tracking-[-0.02em] text-[#fafafa] sm:text-3xl lg:text-4xl">
-                  {featured.title}
-                </h2>
-                <p className="mt-4 max-w-xl text-[#c2ccda]">{featured.answer}</p>
-                <span className="mt-7 inline-flex w-fit items-center gap-2 text-sm font-bold text-[#9db0ff] transition-transform group-hover:translate-x-1">
-                  Read the full guide <ArrowUpRight className="size-4" />
-                </span>
-              </div>
-              <div className="relative hidden min-h-[18rem] lg:col-span-5 lg:block">
-                <img
-                  src={guideImage(featured.slug, featured.pillar).src}
-                  alt={guideImage(featured.slug, featured.pillar).alt}
-                  width={800}
-                  height={600}
-                  className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-            </Link>
-          </Content>
-        </Section>
+          {categories.map((c, index) => {
+            const shown = c.guides.filter((g) => g.slug !== FEATURED_SLUG);
+            const cards = shown.slice(0, 3);
+            const more = shown.slice(3);
+            return (
+              <section
+                key={c.id}
+                id={c.id}
+                aria-labelledby={`${c.id}-title`}
+                className={`section-pad scroll-mt-28 py-14 sm:py-16 ${index % 2 === 0 ? "bg-muted/40" : ""}`}
+              >
+                <div className="mx-auto max-w-[72rem]">
+                  <div className="flex flex-wrap items-end justify-between gap-4">
+                    <div className="max-w-2xl">
+                      <h2 id={`${c.id}-title`} className="guide-h2">
+                        {c.heading}
+                      </h2>
+                      <p className="mt-3 text-muted-foreground">{c.blurb}</p>
+                    </div>
+                    <Link
+                      to="/guides/$category/"
+                      params={{ category: c.id }}
+                      className="arrow-link text-sm font-semibold"
+                    >
+                      All {c.guides.length} {c.name} guides <span className="arrow">→</span>
+                    </Link>
+                  </div>
+                  <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {cards.map((g) => (
+                      <li key={g.slug}>
+                        <GuideCard guide={g} />
+                      </li>
+                    ))}
+                  </ul>
+                  {more.length > 0 ? (
+                    <ul className="mt-6 grid gap-x-8 gap-y-1 border-t border-border pt-5 sm:grid-cols-2">
+                      {more.map((g) => (
+                        <li key={g.slug}>
+                          <Link
+                            to="/guides/$category/$slug/"
+                            params={{ category: g.category, slug: g.slug }}
+                            className="group flex min-h-11 items-center justify-between gap-3 py-2 text-sm font-medium text-foreground hover:text-[var(--link)]"
+                          >
+                            {g.title}
+                            <ArrowRight
+                              className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              </section>
+            );
+          })}
+        </>
       ) : null}
 
-      {PILLARS.map((pillar, pillarIndex) => {
-        const items = articlesByPillar(pillar.name).filter((a) => a.slug !== FEATURED_SLUG);
-        if (items.length === 0) return null;
-        const Icon = PILLAR_ICON[pillar.name];
-        return (
-          <Section
-            key={pillar.name}
-            id={slugify(pillar.name)}
-            className={`scroll-mt-24 ${pillarIndex % 2 === 0 ? "py-20" : "py-20 bg-muted/20"}`}
-          >
-            <Content>
-              <div className="mb-12 flex items-start gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center border border-primary/30 bg-primary/10 text-primary">
-                  <Icon className="size-6" />
-                </span>
-                <div>
-                  <h2 className="text-3xl font-bold text-foreground">{pillar.name}</h2>
-                  <p className="mt-2 max-w-2xl text-muted-foreground">{pillar.body}</p>
-                </div>
-              </div>
-
-              <div className="grid lg:grid-cols-2 gap-6">
-                {items.map((a) => (
-                  <Link
-                    key={a.slug}
-                    to="/guides/$slug/"
-                    params={{ slug: a.slug }}
-                    className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/50"
-                  >
-                    <div className="relative h-40 shrink-0 overflow-hidden bg-muted sm:h-44">
-                      <img
-                        src={guideImage(a.slug, a.pillar).src}
-                        alt={guideImage(a.slug, a.pillar).alt}
-                        width={640}
-                        height={352}
-                        loading="lazy"
-                        className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                        {a.pillar}
-                      </span>
-                      <span className="font-mono text-xs text-muted-foreground">{a.read}</span>
-                    </div>
-                    <h3 className="mt-3 text-lg font-bold leading-snug text-foreground">{a.title}</h3>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">
-                      {a.answer}
-                    </p>
-                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary transition-transform group-hover:translate-x-1">
-                      Read guide <ArrowRight className="size-4" />
-                    </span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </Content>
-          </Section>
-        );
-      })}
-
-      <Section className="py-20 bg-muted/20 border-t border-border/80">
-        <Content>
-          <div className="grid lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-4 border-t border-border/80 pt-6">
-              <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1.5 mb-3">
-                <FileText className="size-4" /> Reference Desk
-              </span>
-              <h2 className="text-2xl font-bold text-foreground">About this section</h2>
-            </div>
-            <div className="lg:col-span-8 border-t border-border/80 pt-6">
-              <FaqList items={FAQS} />
-            </div>
+      <section className="section-pad py-14 sm:py-16" aria-labelledby="about-guides">
+        <div className="mx-auto grid max-w-[72rem] gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="mono-label">Straight answers</p>
+            <h2 id="about-guides" className="guide-h2 mt-3">
+              About these guides
+            </h2>
           </div>
-        </Content>
-      </Section>
+          <div className="lg:col-span-8">
+            <FaqList items={FAQS} />
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad pb-6" aria-label="Why order from ECA Networks">
+        <div className="mx-auto max-w-[72rem]">
+          <TrustBar />
+        </div>
+      </section>
 
       <CtaBand
         title="Have a technical question not covered here?"
-        body="Send your site details or specification requirements directly to our technical desk for a same-day answer."
+        body="Send the site details or the specification to the technical desk. Questions that come up often become the next guide."
       />
     </>
   );

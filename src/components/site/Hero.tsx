@@ -94,9 +94,11 @@ export function Hero() {
 
       <div className="relative z-10 px-6 pb-12 pt-32 sm:px-10 md:px-16 md:pb-20">
         <p className="mono-label hero-copy-in !text-[#9db0ff]">Fibre · Networking · Surveillance</p>
+        {/* Widths in em, not ch: ch follows whichever font is showing, so the heading would rewrap
+            when the web font arrives. 14.03em and 11.4em are 16ch and 13ch in Unbounded. */}
         <h1
           id="hero-title"
-          className="display-xl hero-copy-in mt-6 max-w-[16ch] text-balance xl:max-w-[13ch]"
+          className="display-xl hero-copy-in mt-6 max-w-[14.03em] text-balance xl:max-w-[11.4em]"
           style={{ animationDelay: "80ms" }}
         >
           Build networks that never let you down
@@ -109,8 +111,8 @@ export function Hero() {
             Get a Quote <span className="arrow">→</span>
           </Link>
           <p className="max-w-md text-lg leading-snug text-[#d4dbe6]">
-            Fibre, networking and surveillance equipment stocked in Nairobi and Eldoret, shipped to
-            all 47 counties.
+            Fibre, networking and surveillance equipment stocked in Nairobi, Eldoret and Mombasa,
+            shipped to all 47 counties.
           </p>
         </div>
 

@@ -20,13 +20,13 @@ const NAIROBI = LOCATIONS.find((l) => l.city === "Nairobi")!;
 export const Route = createFileRoute("/locations/nairobi")({
   head: () => ({
     meta: [
-      { title: "Networking & Fibre Equipment Supplier in Nairobi | ECA Networks" },
+      { title: "Fibre & Networking Supplier in Nairobi | ECA Networks" },
       {
         name: "description",
         content:
           "ECA Networks' Nairobi counter at Gaberone Plaza, Moi Avenue supplies fibre, networking, CCTV and power backup equipment with same-day dispatch across the city.",
       },
-      { property: "og:title", content: "Networking & Fibre Equipment Supplier in Nairobi | ECA Networks" },
+      { property: "og:title", content: "Fibre & Networking Supplier in Nairobi | ECA Networks" },
       {
         property: "og:description",
         content: "Walk-in counter, technical desk and same-day dispatch in Nairobi.",
@@ -50,7 +50,7 @@ const FAQS = [
   },
   {
     q: "Do you stock enough for bulk ISP or contractor orders in Nairobi?",
-    a: "Yes. With 5,000+ products held across Nairobi and Eldoret, most bulk and recurring orders are fulfilled directly from Nairobi stock, with freight quoted for reel and cabinet sized consignments.",
+    a: "Yes. With 5,000+ products held across Nairobi, Eldoret and Mombasa, most bulk and recurring orders are fulfilled directly from Nairobi stock, with freight quoted for reel and cabinet sized consignments.",
   },
   {
     q: "Is the Nairobi counter the head office?",

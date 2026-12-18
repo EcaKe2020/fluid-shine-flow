@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import splicing from "@/assets/splicing.jpg";
 import rack from "@/assets/rack.jpg";
 import warehouse from "@/assets/warehouse.jpg";
@@ -20,6 +20,9 @@ import {
 } from "@/components/site/primitives";
 import clsx from "clsx";
 import { PageSchema } from "@/components/site/PageSchema";
+import { GuideCard } from "@/components/site/GuideCard";
+import { GUIDE_CATEGORIES } from "@/lib/guide-types";
+import { GUIDES } from "@/lib/guides";
 import { ORG_ID, pageUrl } from "@/lib/seo";
 
 type Detail = {
@@ -219,11 +222,12 @@ const DETAIL: Record<string, Detail> = {
 };
 
 export const Route = createFileRoute("/solutions/$slug")({
+  // DETAIL is read in the component, not here: the loader ships with every page's JavaScript,
+  // the component only with this route's.
   loader: ({ params }) => {
     const solution = SOLUTIONS.find((s) => s.slug === params.slug);
-    const detail = DETAIL[params.slug];
-    if (!solution || !detail) throw notFound();
-    return { solution, detail };
+    if (!solution) throw notFound();
+    return { solution };
   },
   head: ({ params }) => {
     const solution = SOLUTIONS.find((s) => s.slug === params.slug);
@@ -252,7 +256,12 @@ export const Route = createFileRoute("/solutions/$slug")({
 });
 
 function SolutionPage() {
-  const { solution, detail } = Route.useLoaderData();
+  const { solution } = Route.useLoaderData();
+  const detail = DETAIL[solution.slug];
+  if (!detail) throw notFound();
+  // Guides that help specify this line: the categories mapped to it, newest first.
+  const categories = GUIDE_CATEGORIES.filter((c) => c.solution === solution.slug);
+  const guides = GUIDES.filter((g) => categories.some((c) => c.id === g.category)).slice(0, 6);
 
   return (
     <>
@@ -325,7 +334,7 @@ function SolutionPage() {
             {detail.range.map((item, i) => (
               <Reveal key={item.title} delay={i * 80}>
                 <CardContentWrapper>
-                  <h3 className="text-base font-semibold">What the range covers</h3>
+                  <h3 className="text-base font-semibold">{item.title}</h3>
                   <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
                 </CardContentWrapper>
               </Reveal>
@@ -372,6 +381,37 @@ function SolutionPage() {
           </Content>
         </Reveal>
       </Section>
+
+      {guides.length > 0 ? (
+        <Section className="pt-0">
+          <Reveal>
+            <Eyebrow>Spec it first</Eyebrow>
+            <Heading>Guides for this line</Heading>
+            <Lead className="mt-6">
+              Short answers and sizing rules from the technical desk, before you order.
+            </Lead>
+          </Reveal>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <GuideCard guide={g} />
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            {categories.map((c) => (
+              <Link
+                key={c.id}
+                to="/guides/$category/"
+                params={{ category: c.id }}
+                className="arrow-link font-semibold"
+              >
+                All {c.name} guides <span className="arrow">→</span>
+              </Link>
+            ))}
+          </p>
+        </Section>
+      ) : null}
 
       <Section className="pt-0">
         <Reveal>

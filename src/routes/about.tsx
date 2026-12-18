@@ -17,7 +17,7 @@ import { pageUrl } from "@/lib/seo";
 const ABOUT_FAQS = [
   {
     q: "Where is ECA Networks located?",
-    a: "The head office and main counter is at Gaberone Plaza, 1st Floor, Shop F14 in Nairobi, with a Rift Valley branch at Veecam House, Ground Floor, Shop 5 in Eldoret. Both counters open Monday to Friday, 8:00 AM to 5:00 PM East Africa Time.",
+    a: "The head office and main counter is at Gaberone Plaza, 1st Floor, Shop F14 in Nairobi. Branches at Veecam House, Ground Floor, Shop 5 in Eldoret and on Meru Road, near Fantasy Restaurant, in Mombasa serve the Rift Valley and the coast. Nairobi and Mombasa open Monday to Friday, 8:00 AM to 5:00 PM, and Saturday, 9:00 AM to 1:00 PM; Eldoret opens Monday to Friday, 8:00 AM to 5:00 PM (East Africa Time).",
   },
   {
     q: "Is the equipment genuine and does it carry a warranty in Kenya?",
@@ -110,7 +110,7 @@ const PRINCIPLES = [
     bullets: [
       "Instant online pricing for off-the-shelf consumables",
       "Dedicated technical desk for complex tender BOM reviews",
-      "Direct WhatsApp and phone counter support in Nairobi & Eldoret",
+      "Direct WhatsApp and phone counter support in Nairobi, Eldoret & Mombasa",
     ],
   },
 ];
@@ -138,7 +138,7 @@ function About() {
                   serving ISPs, contractors, SMEs, schools and county projects across Kenya since{" "}
                   {COMPANY.founded}. The counter at Gaberone Plaza, the store and the technical desk
                   sit together, so a corrected bill of materials turns into a packed consignment the
-                  same day. A second counter in Eldoret covers the Rift Valley corridor. Across the
+                  same day. Counters in Eldoret and Mombasa cover the Rift Valley corridor and the coast. Across the
                   border, our sister company{" "}
                   <a
                     href={TZ_URL}

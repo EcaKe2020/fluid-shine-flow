@@ -41,7 +41,7 @@ export function ConsentBanner() {
     <div
       role="dialog"
       aria-label="Analytics cookies"
-      className="fixed bottom-4 left-3 right-20 z-[90] rounded-3xl border border-black/10 bg-[#fafafa]/95 p-5 text-[#0d0d0d] backdrop-blur-xl sm:left-auto sm:right-24 sm:max-w-sm"
+      className="consent-banner fixed left-3 right-20 z-[90] rounded-3xl border border-black/10 bg-[#fafafa]/95 p-5 text-[#0d0d0d] backdrop-blur-xl sm:left-auto sm:right-24 sm:max-w-sm"
     >
       <p className="text-[15px] leading-snug">
         We'd like to use Google Analytics to see which pages help buyers. Nothing loads until you

@@ -3,7 +3,7 @@ import { shopUrl } from "@/lib/eca";
 import { FaqBlock } from "@/components/site/FaqBlock";
 import { useMemo, useState } from "react";
 import { Cable, Calculator, Copy, ArrowRight, Wrench } from "lucide-react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import {
   CtaBand,
   Section,
@@ -187,7 +187,7 @@ function BomCalculator() {
           onClick={() => {
             const text = lines.map((l) => `${l.label}: ${l.value}`).join("\n");
             void navigator.clipboard.writeText(text);
-            toast.success("Bill of materials copied", {
+            notify("Bill of materials copied", {
               description: "Paste it into your quote request.",
             });
           }}

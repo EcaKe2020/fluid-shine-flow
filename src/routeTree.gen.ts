@@ -24,11 +24,13 @@ import { Route as TeamRouteImport } from './routes/team'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as GuidesIndexRouteImport } from './routes/guides/index'
-import { Route as GuidesSlugRouteImport } from './routes/guides/$slug'
 import { Route as LocationsEldoretRouteImport } from './routes/locations/eldoret'
+import { Route as LocationsMombasaRouteImport } from './routes/locations/mombasa'
 import { Route as LocationsNairobiRouteImport } from './routes/locations/nairobi'
 import { Route as SolutionsIndexRouteImport } from './routes/solutions/index'
 import { Route as SolutionsSlugRouteImport } from './routes/solutions/$slug'
+import { Route as GuidesCategoryIndexRouteImport } from './routes/guides/$category/index'
+import { Route as GuidesCategorySlugRouteImport } from './routes/guides/$category/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -105,14 +107,14 @@ const GuidesIndexRoute = GuidesIndexRouteImport.update({
   path: '/guides/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GuidesSlugRoute = GuidesSlugRouteImport.update({
-  id: '/guides/$slug',
-  path: '/guides/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LocationsEldoretRoute = LocationsEldoretRouteImport.update({
   id: '/locations/eldoret',
   path: '/locations/eldoret',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationsMombasaRoute = LocationsMombasaRouteImport.update({
+  id: '/locations/mombasa',
+  path: '/locations/mombasa',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocationsNairobiRoute = LocationsNairobiRouteImport.update({
@@ -128,6 +130,16 @@ const SolutionsIndexRoute = SolutionsIndexRouteImport.update({
 const SolutionsSlugRoute = SolutionsSlugRouteImport.update({
   id: '/solutions/$slug',
   path: '/solutions/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesCategoryIndexRoute = GuidesCategoryIndexRouteImport.update({
+  id: '/guides/$category/',
+  path: '/guides/$category/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesCategorySlugRoute = GuidesCategorySlugRouteImport.update({
+  id: '/guides/$category/$slug',
+  path: '/guides/$category/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -146,12 +158,14 @@ export interface FileRoutesByFullPath {
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
-  '/guides/$slug': typeof GuidesSlugRoute
   '/locations/eldoret': typeof LocationsEldoretRoute
+  '/locations/mombasa': typeof LocationsMombasaRoute
   '/locations/nairobi': typeof LocationsNairobiRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
   '/guides/': typeof GuidesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
+  '/guides/$category/$slug': typeof GuidesCategorySlugRoute
+  '/guides/$category/': typeof GuidesCategoryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -168,12 +182,14 @@ export interface FileRoutesByTo {
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
-  '/guides/$slug': typeof GuidesSlugRoute
   '/locations/eldoret': typeof LocationsEldoretRoute
+  '/locations/mombasa': typeof LocationsMombasaRoute
   '/locations/nairobi': typeof LocationsNairobiRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
   '/guides': typeof GuidesIndexRoute
   '/solutions': typeof SolutionsIndexRoute
+  '/guides/$category/$slug': typeof GuidesCategorySlugRoute
+  '/guides/$category': typeof GuidesCategoryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -191,12 +207,14 @@ export interface FileRoutesById {
   '/team': typeof TeamRoute
   '/terms': typeof TermsRoute
   '/tools': typeof ToolsRoute
-  '/guides/$slug': typeof GuidesSlugRoute
   '/locations/eldoret': typeof LocationsEldoretRoute
+  '/locations/mombasa': typeof LocationsMombasaRoute
   '/locations/nairobi': typeof LocationsNairobiRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
   '/guides/': typeof GuidesIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
+  '/guides/$category/$slug': typeof GuidesCategorySlugRoute
+  '/guides/$category/': typeof GuidesCategoryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -215,12 +233,14 @@ export interface FileRouteTypes {
     | '/team'
     | '/terms'
     | '/tools'
-    | '/guides/$slug'
     | '/locations/eldoret'
+    | '/locations/mombasa'
     | '/locations/nairobi'
     | '/solutions/$slug'
     | '/guides/'
     | '/solutions/'
+    | '/guides/$category/$slug'
+    | '/guides/$category/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -237,12 +257,14 @@ export interface FileRouteTypes {
     | '/team'
     | '/terms'
     | '/tools'
-    | '/guides/$slug'
     | '/locations/eldoret'
+    | '/locations/mombasa'
     | '/locations/nairobi'
     | '/solutions/$slug'
     | '/guides'
     | '/solutions'
+    | '/guides/$category/$slug'
+    | '/guides/$category'
   id:
     | '__root__'
     | '/'
@@ -259,12 +281,14 @@ export interface FileRouteTypes {
     | '/team'
     | '/terms'
     | '/tools'
-    | '/guides/$slug'
     | '/locations/eldoret'
+    | '/locations/mombasa'
     | '/locations/nairobi'
     | '/solutions/$slug'
     | '/guides/'
     | '/solutions/'
+    | '/guides/$category/$slug'
+    | '/guides/$category/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -282,12 +306,14 @@ export interface RootRouteChildren {
   TeamRoute: typeof TeamRoute
   TermsRoute: typeof TermsRoute
   ToolsRoute: typeof ToolsRoute
-  GuidesSlugRoute: typeof GuidesSlugRoute
   LocationsEldoretRoute: typeof LocationsEldoretRoute
+  LocationsMombasaRoute: typeof LocationsMombasaRoute
   LocationsNairobiRoute: typeof LocationsNairobiRoute
   SolutionsSlugRoute: typeof SolutionsSlugRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
   SolutionsIndexRoute: typeof SolutionsIndexRoute
+  GuidesCategorySlugRoute: typeof GuidesCategorySlugRoute
+  GuidesCategoryIndexRoute: typeof GuidesCategoryIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -397,18 +423,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/guides/$slug': {
-      id: '/guides/$slug'
-      path: '/guides/$slug'
-      fullPath: '/guides/$slug'
-      preLoaderRoute: typeof GuidesSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/locations/eldoret': {
       id: '/locations/eldoret'
       path: '/locations/eldoret'
       fullPath: '/locations/eldoret'
       preLoaderRoute: typeof LocationsEldoretRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/locations/mombasa': {
+      id: '/locations/mombasa'
+      path: '/locations/mombasa'
+      fullPath: '/locations/mombasa'
+      preLoaderRoute: typeof LocationsMombasaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/locations/nairobi': {
@@ -432,6 +458,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SolutionsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/$category/': {
+      id: '/guides/$category/'
+      path: '/guides/$category'
+      fullPath: '/guides/$category/'
+      preLoaderRoute: typeof GuidesCategoryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/$category/$slug': {
+      id: '/guides/$category/$slug'
+      path: '/guides/$category/$slug'
+      fullPath: '/guides/$category/$slug'
+      preLoaderRoute: typeof GuidesCategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -450,12 +490,14 @@ const rootRouteChildren: RootRouteChildren = {
   TeamRoute: TeamRoute,
   TermsRoute: TermsRoute,
   ToolsRoute: ToolsRoute,
-  GuidesSlugRoute: GuidesSlugRoute,
   LocationsEldoretRoute: LocationsEldoretRoute,
+  LocationsMombasaRoute: LocationsMombasaRoute,
   LocationsNairobiRoute: LocationsNairobiRoute,
   SolutionsSlugRoute: SolutionsSlugRoute,
   GuidesIndexRoute: GuidesIndexRoute,
   SolutionsIndexRoute: SolutionsIndexRoute,
+  GuidesCategorySlugRoute: GuidesCategorySlugRoute,
+  GuidesCategoryIndexRoute: GuidesCategoryIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -3,6 +3,7 @@ import { COMPANY } from "@/lib/eca";
 import { Eyebrow, Heading, Lead, Panel, Reveal, Section } from "@/components/site/primitives";
 import { ChangeConsentButton } from "@/components/site/ConsentBanner";
 import { pageUrl } from "@/lib/seo";
+import { PageSchema } from "@/components/site/PageSchema";
 
 export const Route = createFileRoute("/cookies")({
   head: () => ({
@@ -34,7 +35,7 @@ const ITEMS = [
   },
   {
     title: "Google Analytics, only if you accept",
-    body: "With your consent we load Google Analytics 4 to count visits and see which pages help buyers. It sets first-party cookies (_ga and _ga_*) that last up to two years. Advertising features stay off, and nothing from Google loads before you say yes. Decline, or change your mind later, and those cookies are deleted.",
+    body: "With your consent we load Google Analytics 4 to count visits and see which pages help buyers, including clicks on quote, store and contact links (never what you type into a form). It sets first-party cookies (_ga and _ga_*) that last up to two years. Advertising features stay off, and nothing from Google loads before you say yes. Decline, or change your mind later, and those cookies are deleted.",
   },
   {
     title: "Referral tags to the store",
@@ -60,41 +61,48 @@ const ITEMS = [
 
 function Cookies() {
   return (
-    <Section className="pt-28 sm:pt-32">
-      <div className="rise max-w-3xl">
-        <Eyebrow>Cookie policy</Eyebrow>
-        <Heading as="h1">
-          One preference stored, <span className="ink-text">analytics only if you agree</span>
-        </Heading>
-        <Lead className="mt-5">
-          {COMPANY.name} runs a brochure and quotation site, not an advertising network, so the
-          browser storage list here is genuinely short.
-        </Lead>
-      </div>
+    <>
+      <PageSchema
+        name="Cookie policy"
+        path="/cookies"
+        description="What ECA Networks stores in your browser, how Google Analytics runs only with your consent, and how to change your choice or clear cookies."
+      />
+      <Section className="pt-28 sm:pt-32">
+        <div className="rise max-w-3xl">
+          <Eyebrow>Cookie policy</Eyebrow>
+          <Heading as="h1">
+            One preference stored, <span className="ink-text">analytics only if you agree</span>
+          </Heading>
+          <Lead className="mt-5">
+            {COMPANY.name} runs a brochure and quotation site, not an advertising network, so the
+            browser storage list here is genuinely short.
+          </Lead>
+        </div>
 
-      <div className="mt-12 grid max-w-4xl gap-4">
-        {ITEMS.map((item, i) => (
-          <Reveal key={item.title} delay={i * 45}>
-            <Panel>
-              <h2 className="text-lg font-semibold">{item.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
-            </Panel>
-          </Reveal>
-        ))}
-      </div>
+        <div className="mt-12 grid max-w-4xl gap-4">
+          {ITEMS.map((item, i) => (
+            <Reveal key={item.title} delay={i * 45}>
+              <Panel>
+                <h2 className="text-lg font-semibold">{item.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+              </Panel>
+            </Reveal>
+          ))}
+        </div>
 
-      <div className="mt-10">
-        <ChangeConsentButton />
-      </div>
+        <div className="mt-10">
+          <ChangeConsentButton />
+        </div>
 
-      <div className="mt-10 flex flex-wrap gap-5 text-sm font-semibold">
-        <Link to="/privacy/" className="text-primary hover:underline">
-          Privacy policy
-        </Link>
-        <Link to="/terms/" className="text-primary hover:underline">
-          Terms and conditions
-        </Link>
-      </div>
-    </Section>
+        <div className="mt-10 flex flex-wrap gap-5 text-sm font-semibold">
+          <Link to="/privacy/" className="text-primary hover:underline">
+            Privacy policy
+          </Link>
+          <Link to="/terms/" className="text-primary hover:underline">
+            Terms and conditions
+          </Link>
+        </div>
+      </Section>
+    </>
   );
 }

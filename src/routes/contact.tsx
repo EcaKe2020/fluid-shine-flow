@@ -3,7 +3,8 @@ import { useState } from "react";
 import { ArrowUpRight, Clock, Mail, MapPin, Paperclip, Phone, CheckCircle2, Copy } from "lucide-react";
 import { COMPANY, LOCATIONS, SOLUTIONS, TZ_URL } from "@/lib/eca";
 import { FaqList } from "@/components/site/Faq";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
+import { track } from "@/lib/analytics";
 import {
   Eyebrow,
   Heading,
@@ -20,17 +21,17 @@ import { pageUrl } from "@/lib/seo";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact ECA Networks | Request a Quotation in Nairobi or Eldoret" },
+      { title: "Contact ECA Networks | Nairobi, Eldoret and Mombasa" },
       {
         name: "description",
         content:
-          "Contact the ECA Networks technical desk in Nairobi or Eldoret. Send a request for quotation and get pricing, stock status and specification advice.",
+          "Contact the ECA Networks technical desk in Nairobi, Eldoret or Mombasa. Send a request for quotation and get pricing, stock status and specification advice.",
       },
-      { property: "og:title", content: "Contact ECA Networks Nairobi and Eldoret" },
+      { property: "og:title", content: "Contact ECA Networks: Nairobi, Eldoret and Mombasa" },
       {
         property: "og:description",
         content:
-          "Phone, WhatsApp, email and counter details for both ECA Networks branches, plus a lean request for quotation form built around what the desk needs to price a job.",
+          "Phone, WhatsApp, email and counter details for all three ECA Networks branches, plus a lean request for quotation form built around what the desk needs to price a job.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -49,7 +50,7 @@ const PROJECT_TYPES = [
 const FAQS = [
   {
     q: "Where is ECA Networks located?",
-    a: `${COMPANY.name} runs two counters: Gaberone Plaza on Moi Avenue in Nairobi and Veecam House in Eldoret. Orders are dispatched countrywide by courier and can also be collected at either counter.`,
+    a: `${COMPANY.name} runs three counters: Gaberone Plaza on Moi Avenue in Nairobi, Veecam House in Eldoret and Meru Road, near Fantasy Restaurant, in Mombasa. Orders are dispatched countrywide by courier and can also be collected at any of the three.`,
   },
   {
     q: "What details should a request for quotation include?",
@@ -106,7 +107,9 @@ function Contact() {
       `${ref} from ${form.company || form.name}`,
     )}&body=${encodeURIComponent(body)}`;
     setSentRef(ref);
-    toast.success("RFQ reference generated", {
+    // The project type is a fixed list; nothing the visitor typed is sent.
+    track("generate_lead", { method: "rfq_form", project_type: form.projectType });
+    notify("RFQ reference generated", {
       description: "Opening your mail client with formatted specifications.",
     });
   };
@@ -116,7 +119,7 @@ function Contact() {
 
   return (
     <>
-      <PageSchema name="Contact ECA Networks" path="/contact" type="ContactPage" description="Contact the ECA Networks technical desk in Nairobi or Eldoret. Send a request for quotation and get pricing, stock status and specification advice." />
+      <PageSchema name="Contact ECA Networks" path="/contact" type="ContactPage" description="Contact the ECA Networks technical desk in Nairobi, Eldoret or Mombasa. Send a request for quotation and get pricing, stock status and specification advice." />
 
       <Section className="pt-28 sm:pt-32">
         <Content>
@@ -168,7 +171,7 @@ function Contact() {
                         <ArrowUpRight className="size-3.5" />
                       </a>
                       <Link
-                        to={loc.city === "Nairobi" ? "/locations/nairobi/" : "/locations/eldoret/"}
+                        to={loc.page}
                         className="text-sm font-semibold text-foreground hover:text-primary"
                       >
                         More about {loc.city}
@@ -331,7 +334,7 @@ function Contact() {
                         type="button"
                         onClick={() => {
                           void navigator.clipboard.writeText(sentRef);
-                          toast.success("Reference copied to clipboard");
+                          notify("Reference copied to clipboard");
                         }}
                         className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline pt-1"
                       >
@@ -354,13 +357,13 @@ function Contact() {
               <Heading className="mt-2">Find the counter without calling for landmarks</Heading>
             </div>
           </Reveal>
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {LOCATIONS.map((loc, i) => (
               <Reveal key={`map-${loc.city}`} delay={i * 80}>
                 <div className="sheen overflow-hidden p-2">
                   <iframe
                     title={`Map of ECA Networks ${loc.city}`}
-                    src={`https://www.google.com/maps?q=${encodeURIComponent(`${loc.address}, ${loc.city}, Kenya`)}&output=embed`}
+                    src={`https://www.google.com/maps?q=${encodeURIComponent(loc.mapQuery)}&output=embed`}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     className="h-[300px] w-full rounded-[12px] border-0"

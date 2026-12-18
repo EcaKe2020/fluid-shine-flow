@@ -6,7 +6,8 @@ import productSplicer from "@/assets/product-splicer.jpg";
 import productSwitch from "@/assets/product-switch.jpg";
 import rack from "@/assets/rack.jpg";
 import warehouse from "@/assets/warehouse.jpg";
-import { ARTICLES } from "@/lib/articles";
+import { getCategory } from "@/lib/guide-types";
+import { getGuide } from "@/lib/guides";
 import { BRANDS, CASE_STUDIES, FAQS, shopUrl, SOLUTIONS, STATS, WHATSAPP_URL } from "@/lib/eca";
 
 import { Beams } from "@/components/site/Beams";
@@ -14,9 +15,11 @@ import { CapabilityAccordion, type Capability } from "@/components/site/Capabili
 import { Hero } from "@/components/site/Hero";
 import { OutcomeCarousel, type Outcome } from "@/components/site/OutcomeCarousel";
 import { FaqList } from "@/components/site/Faq";
+import { TrustBar } from "@/components/site/TrustBar";
 import { CountUp, Jsonld, Reveal } from "@/components/site/primitives";
 import { absUrl, graph, ORG_ID, WEBSITE_ID, pageUrl } from "@/lib/seo";
 import { shopCategoryUrl, type ShopCategoryKey } from "@/lib/shop";
+import { SeasonHero } from "virtual:seasonal-theme";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,7 +37,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Genuine fibre, MikroTik, Ubiquiti, CCTV and cabling stock in Nairobi and Eldoret. Same day Nairobi delivery and courier to all 47 counties.",
+          "Genuine fibre, MikroTik, Ubiquiti, CCTV and cabling stock in Nairobi, Eldoret and Mombasa. Same day Nairobi delivery and courier to all 47 counties.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: pageUrl("/") },
@@ -54,7 +57,7 @@ const PORTFOLIO = [
     image: productRouter,
     medium: "portfolio-mikrotik",
     alt: "MikroTik router and PoE switch hardware stocked by ECA Networks",
-    category: "routers",
+    category: "wireless",
     span: "lg:col-span-7",
   },
   {
@@ -117,7 +120,7 @@ const METRICS = [
   { value: 47, suffix: "", label: "Counties reached" },
 ] as const;
 
-const FEATURED_GUIDE = ARTICLES.find((a) => a.slug === "how-to-start-an-isp-in-kenya") ?? ARTICLES[0];
+const FEATURED_GUIDE = getGuide("how-to-start-isp-kenya");
 
 function Home() {
   return (
@@ -129,13 +132,16 @@ function Home() {
           url: pageUrl("/"),
           name: "Networking Equipment & Fibre Optics Nairobi | ECA Networks",
           description:
-            "Genuine fibre optic cable, MikroTik, Ubiquiti, TP-Link, CCTV and structured cabling stocked in Nairobi and Eldoret with courier delivery to all 47 counties.",
+            "Genuine fibre optic cable, MikroTik, Ubiquiti, TP-Link, CCTV and structured cabling stocked in Nairobi, Eldoret and Mombasa with courier delivery to all 47 counties.",
           inLanguage: "en-KE",
           isPartOf: { "@id": WEBSITE_ID },
           about: { "@id": ORG_ID },
           primaryImageOfPage: absUrl(rack),
         })}
       />
+
+      {/* SEASONAL GREETING: only when a theme with one is switched on (src/config/seasonal.ts) */}
+      {SeasonHero ? <SeasonHero /> : null}
 
       {/* HERO */}
       <Hero />
@@ -145,10 +151,17 @@ function Home() {
         <div className="mx-auto max-w-[1280px] px-6 sm:px-10">
           <Reveal>
             <p className="statement max-w-[1100px] text-balance">
-              Reliable networks depend on the parts nobody notices. So we stock them in Nairobi and
-              Eldoret, check every bill of materials, and ship to all 47 counties.
+              Reliable networks depend on the parts nobody notices. So we stock them in Nairobi,
+              Eldoret and Mombasa, check every bill of materials, and ship to all 47 counties.
             </p>
           </Reveal>
+        </div>
+      </section>
+
+      {/* TRUST POINTS: counters, dispatch cut-off, county reach, warranty handling */}
+      <section className="px-3 pb-4 md:px-4" aria-label="Why order from ECA Networks">
+        <div className="mx-auto max-w-[1280px]">
+          <TrustBar />
         </div>
       </section>
 
@@ -258,7 +271,7 @@ function Home() {
           <Reveal delay={120} className="md:col-span-5 md:pt-16">
             <p className="body-lg text-[#4b5a6c]">
               ECA Networks supplies fibre optic cable, MikroTik and Ubiquiti networking, structured
-              cabling, CCTV and PABX equipment from counters in Nairobi and Eldoret. Orders confirmed
+              cabling, CCTV and PABX equipment from counters in Nairobi, Eldoret and Mombasa. Orders confirmed
               before 2pm leave the same working day, courier dispatch reaches all 47 counties, and
               warranty is assessed in Kenya rather than freighted abroad.
             </p>
@@ -347,8 +360,8 @@ function Home() {
           {FEATURED_GUIDE ? (
             <Reveal delay={120}>
               <Link
-                to="/guides/$slug/"
-                params={{ slug: FEATURED_GUIDE.slug }}
+                to="/guides/$category/$slug/"
+                params={{ category: FEATURED_GUIDE.category, slug: FEATURED_GUIDE.slug }}
                 className="group block rounded-[28px] bg-[#fafafa] p-4 md:rounded-[44px] md:p-5"
               >
                 {/* Cobalt cover graphic */}
@@ -376,7 +389,7 @@ function Home() {
                 </div>
                 <div className="px-3 pb-3 pt-7 md:px-5 md:pb-4">
                   <p className="mono-label">
-                    {FEATURED_GUIDE.pillar} · {FEATURED_GUIDE.read}
+                    {getCategory(FEATURED_GUIDE.category)?.name} · {FEATURED_GUIDE.read}
                   </p>
                   <h3 className="mt-4 text-2xl font-medium leading-[1.15] tracking-[-0.02em] text-[#0d0d0d]">
                     {FEATURED_GUIDE.title}

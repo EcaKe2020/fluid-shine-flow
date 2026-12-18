@@ -9,7 +9,7 @@
  *
  * Usage:
  *   node scripts/indexnow.mjs                 submit every URL in public/sitemap.xml
- *   node scripts/indexnow.mjs /guides/foo /about   submit only these paths
+ *   node scripts/indexnow.mjs /guides/fibre/adss-span-rating/ /about/   submit only these pages
  *
  * Keep INDEXNOW_KEY in sync with scripts/seo-files.ts — it must stay constant once
  * anything has been submitted under it.
@@ -32,7 +32,12 @@ function urlsFromSitemap() {
 
 const argPaths = process.argv.slice(2);
 const urlList = argPaths.length
-  ? argPaths.map((p) => `https://${HOST}${p.startsWith("/") ? p : `/${p}`}`)
+  ? argPaths.map((p) => {
+      // Page URLs end in a slash (the form that answers 200); files keep their name.
+      const withLead = p.startsWith("/") ? p : `/${p}`;
+      const page = /\.[a-z0-9]+$/i.test(withLead) || withLead.endsWith("/") ? withLead : `${withLead}/`;
+      return `https://${HOST}${page}`;
+    })
   : urlsFromSitemap();
 
 if (urlList.length === 0) {

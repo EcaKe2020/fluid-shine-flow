@@ -6,10 +6,35 @@
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 @source "../src";
+/* Seasonal themes carry their own plain CSS (theme.css in each src/seasonal folder) and ship
+   only while switched on in src/config/seasonal.ts, so Tailwind must not scan them. */
+@source not "./seasonal";
+
+/* Stand-ins used until the web fonts arrive: Arial, scaled to the same widths and line
+   metrics as Unbounded (light capitals) and Archivo, so headings wrap the same way and
+   nothing jumps when the real fonts swap in. Values were measured in Edge, Dec 2026. */
+@font-face {
+  font-family: "Unbounded Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 120%;
+  ascent-override: 82.9%;
+  descent-override: 20.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 98%;
+  ascent-override: 89.6%;
+  descent-override: 21.4%;
+  line-gap-override: 0%;
+}
 
 @theme inline {
-  --font-display: "Unbounded Variable", "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    "Unbounded Variable", "Unbounded Fallback", "Archivo Variable", ui-sans-serif, system-ui,
+    sans-serif;
+  --font-sans: "Archivo Variable", "Archivo Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --radius-xs: 6px;
@@ -85,6 +110,7 @@
   --navy-2: #1f3247;
   --cobalt: #2244e0;
   --cobalt-hot: #2b4bee;
+  --cobalt-deep: #1a35b5;
   --steel: #9aa3b2;
   --slate: #4b5a6c;
 
@@ -1044,5 +1070,278 @@ h2 {
       rgba(12, 20, 31, 0.45) 72%,
       rgba(12, 20, 31, 0.1) 100%
     );
+  }
+}
+
+/* ===== Guides: Engineered Answers layout ===== */
+
+/* Guide headlines are long questions: sentence case in the text face reads faster than the
+   uppercase display face used for short marketing headings. */
+.guide-title {
+  font-family: var(--font-sans);
+  text-transform: none;
+  font-weight: 620;
+  font-size: clamp(1.85rem, 4vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+.guide-h2,
+.guide-prose h2 {
+  font-family: var(--font-sans);
+  text-transform: none;
+  font-weight: 620;
+  font-size: clamp(1.35rem, 2.3vw, 1.8rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+.guide-prose h2 {
+  scroll-margin-top: 7.5rem;
+}
+
+.short-answer {
+  border-radius: 24px;
+  background: var(--navy);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.guide-prose > section + section {
+  margin-top: 3.25rem;
+}
+/* Body paragraphs only: labelled paragraphs (notes, chips, kicker labels) keep their own styles. */
+.guide-prose p:not([class]) {
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: #273342;
+}
+.guide-prose .guide-kind {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  color: var(--link);
+}
+
+.guide-worked,
+.guide-checklist {
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--panel);
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.guide-worked {
+  border-left: 4px solid var(--cobalt);
+}
+
+.guide-points,
+.guide-checks {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.7rem;
+}
+.guide-points li,
+.guide-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  line-height: 1.6;
+  color: var(--foreground);
+}
+.guide-points svg,
+.guide-checks svg {
+  margin-top: 0.3rem;
+  color: var(--link);
+}
+.guide-steps {
+  counter-reset: step;
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.8rem;
+}
+.guide-steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.25rem;
+  line-height: 1.6;
+  color: var(--foreground);
+}
+.guide-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: rgba(34, 68, 224, 0.1);
+  color: var(--link);
+  font: 500 0.75rem/1.5rem var(--font-mono);
+  text-align: center;
+}
+
+/* "Indicative market range, Dec 2026" and similar labels on estimated figures */
+.price-label {
+  display: inline-flex;
+  margin-top: 0.75rem;
+  border: 1px solid rgba(180, 83, 9, 0.35);
+  border-radius: 999px;
+  background: rgba(180, 83, 9, 0.08);
+  padding: 0.2rem 0.75rem;
+  font: 500 0.75rem/1.5 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: #8a3f06;
+}
+
+.spec-table {
+  margin-top: 1.5rem;
+}
+.spec-table figcaption {
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.spec-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  /* Scroll shadows: an edge darkens only while more columns are hidden past it (phones). */
+  background:
+    linear-gradient(to right, var(--panel) 30%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--panel) 30%, transparent) right / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(15 23 42 / 0.16), transparent) left / 0.875rem
+      100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(15 23 42 / 0.16), transparent) right /
+      0.875rem 100% no-repeat scroll,
+    var(--panel);
+}
+.spec-table table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.spec-table thead th {
+  background: var(--muted);
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-weight: 600;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+.spec-table tbody th,
+.spec-table td {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  color: #273342;
+}
+.spec-table tbody th {
+  font-weight: 600;
+  color: var(--foreground);
+}
+.spec-table tbody tr:first-child th,
+.spec-table tbody tr:first-child td {
+  border-top: 0;
+}
+
+.guide-note {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+.guide-note + .guide-note {
+  margin-top: 1rem;
+  border-top: 0;
+  padding-top: 0;
+}
+.guide-note a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-toc ol {
+  border-left: 1px solid var(--border);
+}
+.guide-toc a {
+  display: block;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  padding: 0.3rem 0 0.3rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+}
+.guide-toc a:hover {
+  border-left-color: var(--cobalt);
+  color: var(--link);
+}
+
+/* ===== Mobile action bar: quote, WhatsApp and call within thumb reach =====
+   Below the lg breakpoint the bar is fixed to the bottom edge. Its height is reserved as body
+   padding from the first paint, and the floating buttons and cookie banner sit above it. */
+:root {
+  --action-bar-h: 0px;
+}
+.mobile-action-bar {
+  display: none;
+}
+.floating-actions {
+  bottom: calc(1.5rem + env(safe-area-inset-bottom));
+}
+.consent-banner {
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+@media (max-width: 1023.98px) {
+  :root {
+    --action-bar-h: calc(4.25rem + env(safe-area-inset-bottom));
+  }
+  body {
+    padding-bottom: var(--action-bar-h);
+  }
+  .mobile-action-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 80;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 0.5rem;
+    border-top: 1px solid var(--border);
+    background: rgba(250, 250, 250, 0.97);
+    padding: 0.625rem 0.75rem calc(0.625rem + env(safe-area-inset-bottom));
+  }
+  .mobile-action {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--panel);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  .mobile-action--primary {
+    border-color: var(--cobalt);
+    background: var(--cobalt);
+    color: #ffffff;
+  }
+  .floating-actions {
+    bottom: calc(var(--action-bar-h) + 0.75rem);
+  }
+  .consent-banner {
+    bottom: calc(var(--action-bar-h) + 0.75rem);
   }
 }

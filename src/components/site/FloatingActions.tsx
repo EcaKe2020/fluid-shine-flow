@@ -8,12 +8,12 @@ const CANNED: { match: RegExp; reply: string }[] = [
   {
     match: /price|cost|quote|quotation/i,
     reply:
-      "Published trade pricing sits on the Pricing page, and the technical desk returns a formal quotation within two business hours once it has your list or drawing.",
+      "Live prices and stock for stocked items are on the ECA Networks online store. For a list or drawing, the technical desk returns a formal quotation within two business hours.",
   },
   {
     match: /stock|available|lead time|delivery/i,
     reply:
-      "Fast moving items are held at the Nairobi and Eldoret counters and dispatched to all 47 counties. Tell me the item and quantity and the desk will confirm the shelf position.",
+      "Fast moving items are held at the Nairobi, Eldoret and Mombasa counters and dispatched to all 47 counties. Tell me the item and quantity and the desk will confirm the shelf position.",
   },
   {
     match: /fibre|fiber|adss|cable/i,
@@ -67,7 +67,7 @@ export function FloatingActions() {
   };
 
   return (
-    <div className="fixed bottom-6 right-4 z-40 flex flex-col items-end gap-2.5 pb-[env(safe-area-inset-bottom)] sm:right-6">
+    <div className="floating-actions fixed right-4 z-40 flex flex-col items-end gap-2.5 sm:right-6">
       {chatOpen ? (
         <div
           className="mb-1 flex w-[min(21rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-black/10 bg-[#fafafa]/95 text-popover-foreground backdrop-blur-xl"
@@ -124,7 +124,7 @@ export function FloatingActions() {
       <a
         href={COMPANY.phoneHref}
         aria-label={`Call ${COMPANY.phone}`}
-        className="flex size-11 items-center justify-center rounded-full border border-black/10 bg-[#fafafa] text-[#172433] hover:bg-[#172433] hover:text-[#fafafa]"
+        className="hidden size-11 lg:flex items-center justify-center rounded-full border border-black/10 bg-[#fafafa] text-[#172433] hover:bg-[#172433] hover:text-[#fafafa]"
       >
         <Phone className="size-4" />
       </a>
@@ -134,7 +134,7 @@ export function FloatingActions() {
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"
-        className="flex size-11 items-center justify-center rounded-full border border-black/10 bg-[#fafafa] text-[#172433] hover:bg-[#172433] hover:text-[#fafafa]"
+        className="hidden size-11 lg:flex items-center justify-center rounded-full border border-black/10 bg-[#fafafa] text-[#172433] hover:bg-[#172433] hover:text-[#fafafa]"
       >
         <MessageCircle className="size-5" />
       </a>

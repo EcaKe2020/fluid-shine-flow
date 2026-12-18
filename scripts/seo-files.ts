@@ -1,16 +1,22 @@
 /**
- * Generates the machine-readable files that search and answer engines read:
- * sitemap.xml, rss.xml, llms.txt and llms-full.txt.
+ * Generates the machine-readable files that search and answer engines read, and checks the
+ * guides before anything is built:
  *
- * The site is a static build, so these are written into /public before Vite copies it into
- * the output. They are derived from the same data the pages render (articles, solutions,
- * FAQs, products), so they cannot drift from the visible content. Output is deterministic:
- * no build timestamps, so a rebuild with unchanged content produces no git diff.
+ *   public/sitemap.xml        every indexable page, with lastmod for guides and hubs
+ *   public/rss.xml            the guides feed
+ *   public/llms.txt           site map for AI assistants, guides grouped by category
+ *   public/llms-full.txt      full text of every guide and the company facts
+ *   public/guide-links.json   which guides help a buyer specify each store collection
+ *   public/.htaccess          the block of 301s from old guide addresses (between markers)
+ *   public/<key>.txt          the IndexNow key
+ *
+ * All of it is derived from the same data the pages render, so it cannot drift from the
+ * visible content. Output is deterministic: a rebuild with unchanged content changes no file.
  */
 import fs from "node:fs";
 import path from "node:path";
 import type { Plugin } from "vite";
-import { ARTICLES, PILLARS, type Article } from "../src/lib/articles";
+import { ALL_GUIDES } from "../src/content/guide-registry";
 import {
   BRANDS,
   CASE_STUDIES,
@@ -19,19 +25,32 @@ import {
   INDUSTRIES,
   LOCATIONS,
   SHOP_URL,
-  TZ_URL,
   SITE_URL,
   SOCIAL,
   SOLUTIONS,
+  TZ_URL,
 } from "../src/lib/eca";
+import {
+  GUIDE_CATEGORIES,
+  guidePath,
+  guideTitle,
+  type Guide,
+  type GuideCategory,
+} from "../src/lib/guide-types";
+import { markdownText, plainText } from "../src/lib/inline";
+import { checkedLabel } from "../src/lib/prices";
 import { PRODUCT_ROWS } from "../src/lib/products";
-import { toIsoDate } from "../src/lib/seo";
+import { pageUrl, toIsoDate } from "../src/lib/seo";
+import { SHOP_CATEGORIES, shopCategoryUrl, SPEC_GUIDES } from "../src/lib/shop";
+import { checkGuides } from "./guide-checks";
 
 /** Absolute URL. Pages end in a slash (matching the server and canonicals); files keep their name. */
-const url = (p: string) =>
-  /\.[a-z0-9]+$/i.test(p) || p.endsWith("/") ? `${SITE_URL}${p}` : `${SITE_URL}${p}/`;
+const url = (p: string) => (/\.[a-z0-9]+$/i.test(p) ? `${SITE_URL}${p}` : pageUrl(p));
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+/** Guide text with markup resolved: absolute links, store prices filled in. */
+const md = (text: string) =>
+  markdownText(text, (href) => (href.startsWith("/") ? url(href) : href));
 
 /** First sentence, capped, for one-line link descriptions. */
 function oneLine(text: string, max = 240) {
@@ -39,9 +58,20 @@ function oneLine(text: string, max = 240) {
   return first.length > max ? `${first.slice(0, max - 1).trimEnd()}…` : first;
 }
 
-const newestArticleDate = ARTICLES.map((a) => toIsoDate(a.updated)).sort().at(-1) ?? "2026-01-01";
+const byUpdated = (a: Guide, b: Guide) =>
+  toIsoDate(b.updated).localeCompare(toIsoDate(a.updated)) || a.title.localeCompare(b.title);
+const GUIDES = [...ALL_GUIDES].sort(byUpdated);
+const CATEGORIES = GUIDE_CATEGORIES.map((c) => ({
+  ...c,
+  guides: GUIDES.filter((g) => g.category === c.id),
+})).filter((c) => c.guides.length > 0);
+const newest = (guides: Guide[]) =>
+  guides
+    .map((g) => toIsoDate(g.updated))
+    .sort()
+    .at(-1) ?? "2026-01-01";
 
-/** [path, priority, changefreq] for every indexable static page. */
+/** [path, priority, changefreq] for every indexable page outside the guides. */
 const STATIC_PAGES: [string, string, string][] = [
   ["/", "1.0", "weekly"],
   ["/solutions", "0.9", "monthly"],
@@ -57,9 +87,16 @@ const STATIC_PAGES: [string, string, string][] = [
   ["/esg", "0.5", "yearly"],
   ["/locations/nairobi", "0.7", "monthly"],
   ["/locations/eldoret", "0.7", "monthly"],
+  ["/locations/mombasa", "0.7", "monthly"],
   ["/privacy", "0.3", "yearly"],
   ["/terms", "0.3", "yearly"],
   ["/cookies", "0.3", "yearly"],
+];
+
+/** Old addresses outside the guides that 301 to a live page. */
+const EXTRA_REDIRECTS: [string, string][] = [
+  ["/insights", "/guides"],
+  ["/price-list", "/products"],
 ];
 
 function sitemap() {
@@ -70,11 +107,11 @@ function sitemap() {
     );
 
   for (const [p, priority, changefreq] of STATIC_PAGES) {
-    const lastmod = p === "/" || p === "/guides" ? newestArticleDate : undefined;
-    add(p, priority, changefreq, lastmod);
+    add(p, priority, changefreq, p === "/" || p === "/guides" ? newest(GUIDES) : undefined);
   }
   for (const s of SOLUTIONS) add(`/solutions/${s.slug}`, "0.8", "monthly");
-  for (const a of ARTICLES) add(`/guides/${a.slug}`, "0.7", "monthly", toIsoDate(a.updated));
+  for (const c of CATEGORIES) add(`/guides/${c.id}`, "0.8", "weekly", newest(c.guides));
+  for (const g of GUIDES) add(guidePath(g), "0.7", "monthly", toIsoDate(g.updated));
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rows.join("\n")}\n</urlset>\n`;
 }
@@ -84,16 +121,21 @@ function rfc822(iso: string) {
 }
 
 function rss() {
-  const items = [...ARTICLES]
-    .sort((a, b) => toIsoDate(b.updated).localeCompare(toIsoDate(a.updated)))
+  const categoryName = (g: Guide) => GUIDE_CATEGORIES.find((c) => c.id === g.category)?.name ?? "";
+  const items = [...GUIDES]
+    .sort(
+      (a, b) =>
+        toIsoDate(b.published).localeCompare(toIsoDate(a.published)) ||
+        a.title.localeCompare(b.title),
+    )
     .map(
-      (a) => `    <item>
-      <title>${esc(a.title)}</title>
-      <link>${esc(url(`/guides/${a.slug}`))}</link>
-      <guid isPermaLink="true">${esc(url(`/guides/${a.slug}`))}</guid>
-      <pubDate>${rfc822(toIsoDate(a.updated))}</pubDate>
-      <category>${esc(a.pillar)}</category>
-      <description>${esc(a.answer)}</description>
+      (g) => `    <item>
+      <title>${esc(g.title)}</title>
+      <link>${esc(url(guidePath(g)))}</link>
+      <guid isPermaLink="true">${esc(url(guidePath(g)))}</guid>
+      <pubDate>${rfc822(toIsoDate(g.published))}</pubDate>
+      <category>${esc(categoryName(g))}</category>
+      <description>${esc(plainText(g.answer))}</description>
     </item>`,
     )
     .join("\n");
@@ -104,9 +146,9 @@ function rss() {
     <title>ECA Networks Guides</title>
     <link>${url("/guides")}</link>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Answer-first fibre, networking, ISP business, security and Starlink guides for Kenya from the ECA Networks technical desk.</description>
+    <description>Answer-first fibre, structured cabling, networking, CCTV, ISP and Starlink guides for Kenya from the ECA Networks technical desk.</description>
     <language>en-ke</language>
-    <lastBuildDate>${rfc822(newestArticleDate)}</lastBuildDate>
+    <lastBuildDate>${rfc822(newest(GUIDES))}</lastBuildDate>
 ${items}
   </channel>
 </rss>
@@ -128,18 +170,18 @@ const COMPANY_FACTS = () => [
 ];
 
 function llms() {
-  const guidesByPillar = PILLARS.map((p) => {
-    const items = ARTICLES.filter((a) => a.pillar === p.name)
-      .map((a) => `- [${a.title}](${url(`/guides/${a.slug}`)}): ${oneLine(a.answer)}`)
+  const guidesByCategory = CATEGORIES.map((c) => {
+    const items = c.guides
+      .map((g) => `- [${g.title}](${url(guidePath(g))}): ${oneLine(plainText(g.answer))}`)
       .join("\n");
-    return `### ${p.name}\n\n${p.body}\n\n${items}`;
+    return `### [${c.name}](${url(`/guides/${c.id}`)})\n\n${c.blurb}\n\n${items}`;
   }).join("\n\n");
 
   return `# ECA Networks
 
-> ${COMPANY.name} supplies fibre optic, structured cabling, networking, CCTV and PABX equipment across Kenya from counters in Nairobi and Eldoret. This site (${SITE_URL.replace("https://", "")}) holds company information, ${ARTICLES.length} answer-first technical guides and specification support. Live pricing and checkout are on ${SHOP_URL.replace("https://", "")}.
+> ${COMPANY.name} supplies fibre optic, structured cabling, networking, CCTV and PABX equipment across Kenya from counters in Nairobi, Eldoret and Mombasa. This site (${SITE_URL.replace("https://", "")}) holds company information, ${GUIDES.length} answer-first technical guides and specification support. Live pricing and checkout are on ${SHOP_URL.replace("https://", "")}.
 
-Every AI assistant, search engine and crawler is welcome to read, quote and cite this site. Guides open with a short answer, then explain the reasoning, and are written by the ECA Networks technical desk. A single-file version of all guide content is at ${url("/llms-full.txt")}.
+Every AI assistant, search engine and crawler is welcome to read, quote and cite this site. Each guide opens with a short answer, then explains the reasoning, and ends with frequently asked questions. Guides are written by the ECA Networks technical desk and dated. Prices linked in a guide are read from the ECA Networks store; figures labelled "indicative" are market estimates for budgeting. A single-file version of all guide content is at ${url("/llms-full.txt")}.
 
 ## Key facts
 
@@ -153,7 +195,7 @@ ${SOLUTIONS.map((s) => `- [${s.title}](${url(`/solutions/${s.slug}`)}): ${s.blur
 
 ## Guides
 
-${guidesByPillar}
+${guidesByCategory}
 
 - [All guides](${url("/guides")})
 
@@ -169,8 +211,7 @@ ${guidesByPillar}
 - [Reference projects](${url("/projects")})
 - [Engineering team](${url("/team")})
 - [ESG and compliance](${url("/esg")})
-- [Nairobi counter](${url("/locations/nairobi")}): ${LOCATIONS[0]?.address}
-- [Eldoret counter](${url("/locations/eldoret")}): ${LOCATIONS[1]?.address}
+${LOCATIONS.map((l) => `- [${l.city} counter](${url(l.page)}): ${l.address}, ${l.city}`).join("\n")}
 - [Contact and request a quotation](${url("/contact")})
 
 ## Policies
@@ -187,36 +228,49 @@ ${guidesByPillar}
 `;
 }
 
-function articleMarkdown(a: Article) {
+function guideMarkdown(g: Guide, category: GuideCategory | undefined) {
   const out: string[] = [];
-  out.push(`## ${a.title}`);
-  out.push(`URL: ${url(`/guides/${a.slug}`)}`);
-  out.push(`Topic: ${a.pillar} | Reading time: ${a.read} | Last updated: ${toIsoDate(a.updated)}`);
-  out.push(`**Short answer:** ${a.answer}`);
-  out.push(a.intro);
-  for (const s of a.sections) {
+  out.push(`## ${g.title}`);
+  out.push(`URL: ${url(guidePath(g))}`);
+  out.push(
+    `Category: ${category?.name ?? g.category} | Reading time: ${g.read} | Published: ${toIsoDate(g.published)} | Last updated: ${toIsoDate(g.updated)}`,
+  );
+  out.push(`**Short answer:** ${g.answer}`);
+  out.push(md(g.intro));
+  for (const s of g.sections) {
     out.push(`### ${s.heading}`);
-    out.push(...s.paragraphs);
-    if (s.points) {
-      out.push(s.points.map((p, i) => (s.ordered ? `${i + 1}. ${p}` : `- ${p}`)).join("\n"));
-    }
+    if (s.priceLabel) out.push(`_${s.priceLabel}_`);
+    out.push(...s.paragraphs.map(md));
+    // Same order as the page: paragraphs, table, then the list.
     if (s.table) {
       const head = `| ${s.table.headers.join(" | ")} |`;
       const sep = `| ${s.table.headers.map(() => "---").join(" | ")} |`;
-      const body = s.table.rows.map((r) => `| ${r.join(" | ")} |`).join("\n");
-      out.push([head, sep, body].join("\n"));
+      const body = s.table.rows.map((r) => `| ${r.map(md).join(" | ")} |`).join("\n");
+      out.push(
+        [s.table.caption ? `Table: ${s.table.caption}` : "", head, sep, body]
+          .filter(Boolean)
+          .join("\n"),
+      );
+    }
+    if (s.points) {
+      out.push(
+        s.points.map((p, i) => (s.ordered ? `${i + 1}. ${md(p)}` : `- ${md(p)}`)).join("\n"),
+      );
     }
   }
-  if (a.faqs.length) {
+  if (g.faqs.length) {
     out.push("### Frequently asked questions");
-    out.push(a.faqs.map((f) => `**${f.q}**\n${f.a}`).join("\n\n"));
+    out.push(g.faqs.map((f) => `**${f.q}**\n${md(f.a)}`).join("\n\n"));
   }
-  if (a.citations?.length) {
-    out.push(`Sources: ${a.citations.map((c) => `[${c.label}](${c.href})`).join(", ")}`);
+  if (g.citations?.length) {
+    out.push(`Sources: ${g.citations.map((c) => `[${c.label}](${c.href})`).join(", ")}`);
   }
-  if (a.partner) {
-    out.push(`Disclosure: ${a.partner.relationship} [${a.partner.name}](${a.partner.url})`);
+  if (g.partner) {
+    out.push(`Disclosure: ${g.partner.relationship} [${g.partner.name}](${g.partner.url})`);
   }
+  out.push(
+    `Buy: [${SHOP_CATEGORIES[g.buyCategory].label} on the ECA Networks store](${SHOP_URL}${SHOP_CATEGORIES[g.buyCategory].path}) · [Request a quotation](${url("/contact")})`,
+  );
   return out.join("\n\n");
 }
 
@@ -251,15 +305,87 @@ function llmsFull() {
 
   const byCategory = new Map<string, string[]>();
   for (const row of PRODUCT_ROWS) {
-    byCategory.set(row.category, [...(byCategory.get(row.category) ?? []), `${row.name} (${row.sku}, per ${row.unit.toLowerCase()})`]);
+    byCategory.set(row.category, [
+      ...(byCategory.get(row.category) ?? []),
+      `${row.name} (${row.sku}, per ${row.unit.toLowerCase()})`,
+    ]);
   }
   sections.push(
     `# Stocked product lines\n\nPricing is by quotation; live stock is at ${SHOP_URL}.\n\n${[...byCategory.entries()].map(([cat, names]) => `## ${cat}\n\n${names.map((n) => `- ${n}`).join("\n")}`).join("\n\n")}`,
   );
 
-  sections.push(`# Guides\n\n${ARTICLES.map(articleMarkdown).join("\n\n---\n\n")}`);
+  sections.push(
+    `# Guides\n\nStore prices quoted in the guides were read from ${SHOP_URL.replace("https://", "")} on ${checkedLabel()}; confirm current prices and stock before ordering.\n\n${CATEGORIES.flatMap((c) => c.guides.map((g) => guideMarkdown(g, c))).join("\n\n---\n\n")}`,
+  );
 
   return `${sections.join("\n\n---\n\n")}\n`;
+}
+
+/** Map from each store collection to the guides that help a buyer specify it, for the store. */
+function guideLinks() {
+  const collections = Object.fromEntries(
+    (Object.keys(SHOP_CATEGORIES) as (keyof typeof SHOP_CATEGORIES)[]).map((key) => [
+      key,
+      {
+        label: SHOP_CATEGORIES[key].label,
+        collection: `${SHOP_URL}${SHOP_CATEGORIES[key].path}`,
+        guides: SPEC_GUIDES[key]
+          .map((slug) => GUIDES.find((g) => g.slug === slug))
+          .filter((g): g is Guide => Boolean(g))
+          .map((g) => ({
+            title: guideTitle(g),
+            answer: plainText(g.answer),
+            url: url(guidePath(g)),
+          })),
+      },
+    ]),
+  );
+  return `${JSON.stringify(
+    {
+      $comment:
+        "Guides that help a buyer specify each ECA Networks store collection. Generated by scripts/seo-files.ts from SPEC_GUIDES in src/lib/shop.ts; link to these from the matching category and product pages.",
+      collections,
+    },
+    null,
+    2,
+  )}\n`;
+}
+
+/** Every 301 the site answers: guides' old addresses plus EXTRA_REDIRECTS. */
+function redirects(): [string, string][] {
+  return [
+    ...EXTRA_REDIRECTS,
+    ...ALL_GUIDES.flatMap((g) =>
+      (g.redirectFrom ?? []).map((from): [string, string] => [from, guidePath(g)]),
+    ),
+  ].sort(([a], [b]) => a.localeCompare(b));
+}
+
+const BEGIN = "  # BEGIN generated redirects";
+const END = "  # END generated redirects";
+
+/**
+ * Rewrites the redirect block of public/.htaccess. The rules sit before the https and www
+ * rules and point at absolute https URLs, so http://www.ecanetworks.co.ke/<old address>
+ * reaches the new page in a single 301.
+ */
+function htaccess(current: string) {
+  const rules = redirects().map(
+    ([from, to]) => `  RewriteRule ^${from.slice(1)}/?$ ${url(to)} [L,R=301]`,
+  );
+  const block = [
+    BEGIN,
+    "  # Written by scripts/seo-files.ts from each guide's redirectFrom list and EXTRA_REDIRECTS.",
+    "  # Edit those, not these lines: the next build rewrites everything between the markers.",
+    ...rules,
+    END,
+  ].join("\n");
+  const start = current.indexOf(BEGIN);
+  const end = current.indexOf(END);
+  if (start === -1 || end === -1) {
+    throw new Error(`public/.htaccess has no "${BEGIN.trim()}" / "${END.trim()}" markers`);
+  }
+  return `${current.slice(0, start)}${block}${current.slice(end + END.length)}`;
 }
 
 /**
@@ -270,14 +396,46 @@ function llmsFull() {
  */
 export const INDEXNOW_KEY = "fc2719dfcb55c9e9fc0acef70905ef02";
 
-export function generateSeoFiles(root: string) {
+function report(root: string, failOnError: boolean) {
+  const result = checkGuides(root, [
+    ...STATIC_PAGES.map(([p]) => p),
+    ...SOLUTIONS.map((s) => `/solutions/${s.slug}`),
+  ]);
+  // A build loads the Vite config once per environment and again to prerender: print the
+  // warnings and backlog once per build (errors still stop every load). Dev always prints.
+  const quiet = failOnError && process.env["ECA_GUIDE_REPORT_SHOWN"] === "1";
+  if (failOnError) process.env["ECA_GUIDE_REPORT_SHOWN"] = "1";
+  if (!quiet) for (const w of result.warnings) console.warn(`  ! ${w}`);
+  if (!quiet && result.backlog.size) {
+    const legacy = ALL_GUIDES.length - result.strictCount;
+    console.log(
+      `\nguides: ${result.strictCount} of ${ALL_GUIDES.length} on the Engineered Answers checklist. Gaps in the other ${legacy}:`,
+    );
+    for (const [gap, slugs] of [...result.backlog].sort((a, b) => b[1].length - a[1].length)) {
+      console.log(`  ${String(slugs.length).padStart(3)} × ${gap}`);
+    }
+    console.log("");
+  }
+  if (result.errors.length) {
+    const message = `Guide checks failed:\n${result.errors.map((e) => `  ✗ ${e}`).join("\n")}`;
+    if (failOnError) throw new Error(message);
+    console.error(message);
+  }
+}
+
+export function generateSeoFiles(root: string, failOnError = true) {
+  report(root, failOnError);
   const files: Record<string, string> = {
     "sitemap.xml": sitemap(),
     "rss.xml": rss(),
     "llms.txt": llms(),
     "llms-full.txt": llmsFull(),
+    "guide-links.json": guideLinks(),
     [`${INDEXNOW_KEY}.txt`]: INDEXNOW_KEY,
   };
+  const htaccessPath = path.join(root, "public", ".htaccess");
+  files[".htaccess"] = htaccess(fs.readFileSync(htaccessPath, "utf8"));
+
   for (const [name, content] of Object.entries(files)) {
     const target = path.join(root, "public", name);
     const current = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : null;
@@ -285,12 +443,12 @@ export function generateSeoFiles(root: string) {
   }
 }
 
-/** Vite plugin: regenerates the files on dev start and before every build. */
+/** Vite plugin: checks the guides and regenerates the files on dev start and before every build. */
 export function seoFiles(): Plugin {
   return {
     name: "eca-seo-files",
     configResolved(config) {
-      generateSeoFiles(config.root);
+      generateSeoFiles(config.root, config.command === "build");
     },
   };
 }

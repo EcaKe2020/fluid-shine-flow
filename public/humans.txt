@@ -2,7 +2,7 @@
 Company: ECA Networks Ltd
 Site: https://ecanetworks.co.ke
 Contact: info@ecanetworks.com
-Location: Nairobi and Eldoret, Kenya
+Location: Nairobi, Eldoret and Mombasa, Kenya
 
 /* SITE */
 Language: English (en-KE)

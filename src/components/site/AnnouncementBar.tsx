@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { SeasonRibbon } from "virtual:seasonal-theme";
 import { shopUrl } from "@/lib/eca";
 import { Beams } from "./Beams";
 
@@ -18,9 +19,9 @@ const MESSAGES = [
     href: shopUrl("announcement"),
   },
   {
-    text: "Two counters, one stock position: Nairobi and Eldoret.",
-    label: "Find a counter",
-    to: "/locations/nairobi/",
+    text: "New counter in Mombasa: Meru Road, near Fantasy Restaurant.",
+    label: "Find the counter",
+    to: "/locations/mombasa/",
   },
 ] as const;
 
@@ -65,6 +66,7 @@ export function AnnouncementBar() {
           )}
         </p>
       </div>
+      {SeasonRibbon ? <SeasonRibbon /> : null}
     </div>
   );
 }

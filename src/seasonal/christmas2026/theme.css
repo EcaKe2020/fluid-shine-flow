@@ -1,0 +1,350 @@
+/*
+ * Christmas 2026 theme. Every rule applies only while <html data-season="christmas2026"> is
+ * set, which the <head> script in index.ts does between the dates in season.ts. Plain CSS,
+ * no animation, nothing that changes the size of anything: the ribbon takes the place of the
+ * announcement bar's messages inside the same 40px strip.
+ *
+ * Contrast on the evergreen ribbon (#0f3d2e), WCAG AA needs 4.5:1 for this 13px text:
+ *   cream #fbf6e8 11.3:1   gold #e3b448 6.3:1   sage #c9dccf 8.5:1
+ */
+.season-ribbon,
+.season-hero {
+  display: none;
+}
+
+html[data-season="christmas2026"] {
+  --festive-accent: #0f3d2e;
+  --festive-gold: #e3b448;
+  --festive-gold-deep: #b8862b;
+  --festive-gold-light: #f6d77f;
+  --festive-gold-line: rgba(227, 180, 72, 0.55);
+  --festive-ink: #fbf6e8;
+  --festive-muted: #c9dccf;
+  /* The logo's blue, as on the ECA Christmas poster: 6.8:1 on white */
+  --festive-blue: #0b5ca8;
+  /* --festive-hat and --festive-tree* (picture URLs) are added by index.ts */
+}
+
+/* The announcement bar (src/components/site/AnnouncementBar.tsx): hide its rotating messages
+   and moving beams, and show the ribbon in the same box. */
+html[data-season="christmas2026"] [aria-label="Announcement"] > :not(.season-ribbon) {
+  display: none;
+}
+
+html[data-season="christmas2026"] .season-ribbon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--festive-gold-line);
+  background: var(--festive-accent);
+  color: var(--festive-ink);
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.season-ribbon__copy {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  overflow: hidden;
+}
+
+.season-ribbon__mark {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  transform: rotate(45deg);
+  background: var(--festive-gold);
+}
+
+.season-ribbon__short {
+  display: none;
+}
+
+.season-ribbon__note {
+  color: var(--festive-muted);
+}
+
+.season-ribbon__link {
+  flex-shrink: 0;
+  border-radius: 4px;
+  color: var(--festive-gold);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--festive-gold-line);
+  text-underline-offset: 3px;
+}
+
+.season-ribbon__link:hover {
+  text-decoration-color: currentColor;
+}
+
+.season-ribbon__link:focus-visible {
+  outline: 2px solid var(--festive-gold);
+  outline-offset: 2px;
+}
+
+/* Phones: the short line, no link (the bottom action bar carries "Get a Quote") */
+@media (max-width: 639.98px) {
+  .season-ribbon__long,
+  .season-ribbon__link {
+    display: none;
+  }
+
+  .season-ribbon__short {
+    display: inline;
+  }
+}
+
+/* The dispatch promise in the trust bar carries the season's gold rule */
+html[data-season="christmas2026"] .trust-bar [data-trust="dispatch"] {
+  box-shadow: inset 0 3px 0 var(--festive-gold);
+}
+
+/* ---- Santa hat on the "A" of the header logo (src/components/site/Header.tsx) ----
+   Drawn as a pseudo-element over the logo link, so nothing moves and the logo image is
+   untouched. Sizes are relative to the logo, which is 32px tall on phones and 36px above. */
+html[data-season="christmas2026"] .site-header a[aria-label$=" home"] {
+  position: relative;
+}
+
+html[data-season="christmas2026"] .site-header a[aria-label$=" home"]::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: 73%;
+  width: 31%;
+  aspect-ratio: 96 / 86;
+  background: var(--festive-hat) center / contain no-repeat;
+  transform: rotate(16deg);
+  pointer-events: none;
+}
+
+/* ---- "Feliz Navidad" greeting above the home page hero (Hero.tsx) ----
+   White card in the logo blue, like the poster. Its size is fixed by its own content, and it
+   is shown from the first paint (the <head> script sets data-season), so nothing shifts.
+   Phones and tablets: the words across the top, then the buttons beside a small tree, so the
+   card stays short and the main hero starts within the first screen. From 1024px: words and
+   buttons on the left, a bigger tree standing on the card's bottom edge on the right. */
+html[data-season="christmas2026"] .season-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(88px, 32%, 128px);
+  grid-template-areas:
+    "copy copy"
+    "actions art";
+  column-gap: 0.75rem;
+  margin: 0 12px 12px;
+  padding: 1.5rem 1.25rem 0;
+  overflow: hidden;
+  border: 6px solid var(--festive-blue);
+  border-radius: 28px;
+  background: #fff;
+  color: #172433;
+}
+
+.season-hero__copy {
+  grid-area: copy;
+}
+
+.season-hero__eyebrow {
+  color: #4b5a6c;
+}
+
+.season-hero__from {
+  display: none;
+}
+
+.season-hero__title {
+  margin: 0.5rem 0 0;
+  color: var(--festive-blue);
+  font-family: "Bodoni 72", Didot, "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: clamp(2.75rem, 6.5vw, 6.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.season-hero__sub {
+  margin: 0.5rem 0 0;
+  color: var(--festive-blue);
+  font-family: "Bodoni 72", Didot, "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-size: clamp(1.125rem, 2.6vw, 1.75rem);
+  font-style: italic;
+}
+
+.season-hero__body {
+  max-width: 34rem;
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.season-hero__actions {
+  display: flex;
+  flex-direction: column;
+  grid-area: actions;
+  align-items: flex-start;
+  align-self: center;
+  gap: 0.625rem;
+  padding: 1.25rem 0 1.5rem;
+}
+
+.season-hero__art {
+  position: relative;
+  grid-area: art;
+  align-self: end;
+  margin-top: 1rem;
+}
+
+/* The tree stands on the card's bottom edge: one 240px picture (index.ts says why), AVIF where
+   the browser can take it. The WebP line is for browsers without image-set() type(), because
+   a variable holding a value the browser can't read would leave no picture at all. */
+.season-hero__tree {
+  display: block;
+  width: 100%;
+  aspect-ratio: 240 / 320;
+  background: var(--festive-tree-plain) center bottom / contain no-repeat;
+}
+
+@supports (background-image: image-set(url("x.avif") type("image/avif") 1x)) {
+  .season-hero__tree {
+    background-image: var(--festive-tree);
+  }
+}
+
+.season-hero__star {
+  position: absolute;
+  width: 22px;
+  height: auto;
+}
+
+.season-hero__star--a {
+  top: 8%;
+  left: -10%;
+}
+
+.season-hero__star--b {
+  top: 40%;
+  right: -6%;
+  width: 16px;
+}
+
+.season-hero__star--c {
+  top: -2%;
+  right: 2%;
+  width: 13px;
+}
+
+/* Phones: smaller buttons, so both fit beside the tree */
+@media (max-width: 639.98px) {
+  .season-hero__actions > a {
+    gap: 0.5rem;
+    padding: 0.85rem 1.1rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* Tablets: the same stack, with a bigger tree and the buttons side by side */
+@media (min-width: 640px) {
+  html[data-season="christmas2026"] .season-hero {
+    grid-template-columns: minmax(0, 1fr) 160px;
+    column-gap: 1.5rem;
+    margin: 0 16px 16px;
+    padding: 2.25rem 2.5rem 0;
+    border-width: 8px;
+    border-radius: 36px;
+  }
+
+  .season-hero__from {
+    display: inline;
+  }
+
+  .season-hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    align-self: start;
+    gap: 0.75rem;
+  }
+
+  .season-hero__star {
+    width: 30px;
+  }
+
+  .season-hero__star--b {
+    width: 22px;
+  }
+
+  .season-hero__star--c {
+    width: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html[data-season="christmas2026"] .season-hero {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "copy art"
+      "actions art";
+    column-gap: 2rem;
+    margin: 0 16px 16px;
+    padding: 3.5rem 4rem 0;
+    border-width: 10px;
+    border-radius: 44px;
+  }
+
+  .season-hero__title,
+  .season-hero__sub {
+    margin-top: 0.75rem;
+  }
+
+  .season-hero__body {
+    margin-top: 1rem;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  .season-hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-self: start;
+    gap: 0.75rem;
+    padding: 1.5rem 0 3.5rem;
+  }
+
+  .season-hero__art {
+    justify-self: center;
+    width: 240px;
+    margin-top: 0;
+  }
+
+  .season-hero__star {
+    width: 52px;
+  }
+
+  .season-hero__star--a {
+    top: 18%;
+    left: -30%;
+  }
+
+  .season-hero__star--b {
+    top: 46%;
+    right: -36%;
+    width: 38px;
+  }
+
+  .season-hero__star--c {
+    top: 2%;
+    right: -22%;
+    width: 28px;
+  }
+}

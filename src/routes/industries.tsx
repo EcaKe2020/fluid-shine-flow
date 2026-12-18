@@ -13,7 +13,7 @@ import { pageUrl } from "@/lib/seo";
 export const Route = createFileRoute("/industries")({
   head: () => ({
     meta: [
-      { title: "Industries Served | ISPs, Contractors, Institutions, Government" },
+      { title: "Industries Served | ISPs, Contractors, Schools, Government" },
       {
         name: "description",
         content:
@@ -42,7 +42,7 @@ const PAGE_FAQS = [
   {
     q: "Can contractors collect from the counter instead of waiting for delivery?",
     a: "Yes. Collection from the Nairobi counter at Gaberone Plaza runs Monday to Friday, 8:00 AM to 5:00 PM, and Saturday morning.",
-    long: "Eldoret customers collect from Veecam House for the Rift Valley corridor.",
+    long: "Eldoret customers collect from Veecam House for the Rift Valley corridor, and coast customers from the Mombasa counter on Meru Road.",
   },
   {
     q: "Do you handle county government and tender paperwork?",

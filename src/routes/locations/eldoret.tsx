@@ -21,13 +21,13 @@ const ELDORET = LOCATIONS.find((l) => l.city === "Eldoret")!;
 export const Route = createFileRoute("/locations/eldoret")({
   head: () => ({
     meta: [
-      { title: "Networking & Fibre Equipment Supplier in Eldoret | ECA Networks" },
+      { title: "Fibre & Networking Supplier in Eldoret | ECA Networks" },
       {
         name: "description",
         content:
           "ECA Networks' Eldoret branch at Veecam House supplies fibre, networking, CCTV and power backup equipment to the Rift Valley region.",
       },
-      { property: "og:title", content: "Networking & Fibre Equipment Supplier in Eldoret | ECA Networks" },
+      { property: "og:title", content: "Fibre & Networking Supplier in Eldoret | ECA Networks" },
       {
         property: "og:description",
         content: "A Rift Valley counter and technical desk, stocked for ISPs and installers working the western corridor.",
@@ -75,7 +75,7 @@ function EldoretLocation() {
             <Eyebrow>Eldoret</Eyebrow>
             <Heading as="h1">Networking equipment supplier in Eldoret</Heading>
             <Lead className="mt-5 max-w-2xl">
-              {COMPANY.short}'s Rift Valley branch at {ELDORET.address} cuts delivery time for
+              {COMPANY.short}' Rift Valley branch at {ELDORET.address} cuts delivery time for
               customers who would otherwise wait on shipments from Nairobi, with the same
               technical desk backing every order.
             </Lead>

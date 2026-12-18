@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { seasonScript, seasonStyle } from "virtual:seasonal-theme";
 
 import appCss from "../styles.css?url";
 // Same files the @font-face rules in styles.css point at (Vite dedupes them by content), so
@@ -21,8 +22,9 @@ import { Footer } from "../components/site/Footer";
 import { FloatingActions } from "../components/site/FloatingActions";
 import { ConsentBanner } from "../components/site/ConsentBanner";
 import { AnnouncementBar } from "../components/site/AnnouncementBar";
+import { MobileActionBar } from "../components/site/MobileActionBar";
 import { BusinessSchema } from "../components/site/BusinessSchema";
-import { Toaster } from "../components/ui/sonner";
+import { LazyToaster } from "../components/site/LazyToaster";
 
 function NotFoundComponent() {
   return (
@@ -140,8 +142,12 @@ export const Route = createRootRoute({
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-KE">
+    // suppressHydrationWarning: a seasonal theme's head script may set data-season on <html>
+    // before React hydrates (see src/config/seasonal.ts).
+    <html lang="en-KE" suppressHydrationWarning>
       <head>
+        {seasonScript ? <script dangerouslySetInnerHTML={{ __html: seasonScript }} /> : null}
+        {seasonStyle ? <style dangerouslySetInnerHTML={{ __html: seasonStyle }} /> : null}
         <HeadContent />
       </head>
       <body>
@@ -164,9 +170,10 @@ function RootComponent() {
       </main>
       <Footer />
       <FloatingActions />
+      <MobileActionBar />
       <ConsentBanner />
       <BusinessSchema />
-      <Toaster />
+      <LazyToaster />
     </div>
   );
 }

@@ -17,8 +17,9 @@ import {
   CardContentWrapper,
 } from "@/components/site/primitives";
 import { PageSchema } from "@/components/site/PageSchema";
+import { SpecGuideLinks } from "@/components/site/GuideCard";
 import { PRODUCT_ROWS, type ProductRow } from "@/lib/products";
-import { SHOP_CATEGORIES, shopCategoryUrl, type ShopCategoryKey } from "@/lib/shop";
+import { SHOP_CATEGORIES, shopCategoryUrl, SPEC_GUIDES, type ShopCategoryKey } from "@/lib/shop";
 import { pageUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/products")({
@@ -114,20 +115,15 @@ const SHOP_BLOG: ShopBlogPost[] = [
     medium: "products-category-cabling",
   },
   {
-    category: "routers",
-    blurb:
-      "RouterOS and GPON/XPON routers for offices, ISPs and FTTH customer premises, alongside the PoE switches that power access points and cameras.",
-    examples: pickStock(
-      (r) => !/^HSGQ/i.test(r.name) && /Router|Mikrotik|Switch/i.test(r.name),
-      5,
-    ),
-    medium: "products-category-routers",
-  },
-  {
     category: "wireless",
     blurb:
-      "Point to point and point to multipoint radios and indoor or outdoor access points for campus Wi-Fi and WISP links.",
-    examples: pickStock((r) => /Nanostation|EAP110|Tenda (Aop|Extender|F3)/i.test(r.name), 5),
+      "MikroTik and Ubiquiti routers, PoE switches, point to point and point to multipoint radios, and indoor or outdoor access points for offices, campuses and WISP links.",
+    examples: pickStock(
+      (r) =>
+        (!/^HSGQ/i.test(r.name) && /Router|Mikrotik|Switch/i.test(r.name)) ||
+        /Nanostation|EAP110/i.test(r.name),
+      5,
+    ),
     medium: "products-category-wireless",
   },
   {
@@ -296,6 +292,10 @@ function ProductsPage() {
                         {post.examples.join(", ")}
                       </p>
                     ) : null}
+                    <SpecGuideLinks
+                      slugs={SPEC_GUIDES[post.category]}
+                      className="mt-5 border-t border-border pt-4"
+                    />
                     <a
                       href={shopCategoryUrl(post.category, post.medium)}
                       target="_blank"

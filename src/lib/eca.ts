@@ -14,7 +14,6 @@ export const SOCIAL = [
   { name: "TikTok", url: "https://www.tiktok.com/@eca.networks" },
 ] as const;
 export const WHATSAPP_URL = "https://wa.me/254720309309";
-export const WHATSAPP_URL_ELDORET = "https://wa.me/254702309309";
 export const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Gaberone+Plaza+Moi+Avenue+Nairobi";
 
@@ -32,10 +31,15 @@ export const COMPANY = {
   address: "Gaberone Plaza, 1st Floor, Shop F14, Nairobi",
   hours: "Monday to Friday, 8:00 AM to 5:00 PM",
   tagline:
-    "Fibre and network infrastructure, stocked in Nairobi and Eldoret, shipped across Kenya.",
+    "Fibre and network infrastructure, stocked in Nairobi, Eldoret and Mombasa, shipped across Kenya.",
   responseLine: "Technical desk responds within two business hours.",
 } as const;
 
+/**
+ * The counters. Opening hours here are prose; BusinessSchema.tsx holds the same hours in
+ * machine-readable form, so change both together. `mapQuery` is what the embedded map on the
+ * contact page searches for.
+ */
 export const LOCATIONS = [
   {
     city: "Nairobi",
@@ -46,6 +50,8 @@ export const LOCATIONS = [
     whatsapp: "https://wa.me/254720309309",
     hours: "Monday to Friday, 8:00 AM to 5:00 PM. Saturday, 9:00 AM to 1:00 PM",
     maps: "https://www.google.com/maps/search/?api=1&query=Gaberone+Plaza+Moi+Avenue+Nairobi",
+    mapQuery: "Gaberone Plaza, 1st Floor, Shop F14, Nairobi, Kenya",
+    page: "/locations/nairobi/",
   },
   {
     city: "Eldoret",
@@ -56,6 +62,22 @@ export const LOCATIONS = [
     whatsapp: "https://wa.me/254702309309",
     hours: "Monday to Friday, 8:00 AM to 5:00 PM",
     maps: "https://www.google.com/maps/search/?api=1&query=Veecam+House+Eldoret",
+    mapQuery: "Veecam House, Ground Floor, Shop 5, Eldoret, Kenya",
+    page: "/locations/eldoret/",
+  },
+  {
+    city: "Mombasa",
+    label: "Coast branch",
+    // The landmark is how people find it. Maps search the street: the restaurant isn't
+    // reliably listed online, and "near" in a map search returns other businesses.
+    address: "Meru Road, near Fantasy Restaurant",
+    phone: "+254 707 309 309",
+    phoneHref: "tel:+254707309309",
+    whatsapp: "https://wa.me/254707309309",
+    hours: "Monday to Friday, 8:00 AM to 5:00 PM. Saturday, 9:00 AM to 1:00 PM",
+    maps: "https://www.google.com/maps/search/?api=1&query=Meru+Road+Mombasa",
+    mapQuery: "Meru Road, Mombasa, Kenya",
+    page: "/locations/mombasa/",
   },
 ] as const;
 
@@ -68,6 +90,33 @@ export const BRANDS = [
   "Starlink",
   "TP-Link",
   "Yealink",
+] as const;
+
+/**
+ * The four promises in the trust bar. Each one is a standing claim the site already makes
+ * (announcement bar, About copy, FAQs, llms.txt). Don't add a promise here that isn't.
+ */
+export const TRUST_POINTS = [
+  {
+    key: "counters",
+    title: "Nairobi, Eldoret & Mombasa",
+    body: "Buy or collect at Gaberone Plaza, Veecam House or Meru Road.",
+  },
+  {
+    key: "dispatch",
+    title: "Same-day dispatch",
+    body: "Orders confirmed before 2pm leave Nairobi the same working day.",
+  },
+  {
+    key: "counties",
+    title: "All 47 counties",
+    body: "Courier delivery to every county in Kenya.",
+  },
+  {
+    key: "warranty",
+    title: "Local warranty assessment",
+    body: "Faulty units are assessed in Nairobi, not shipped abroad.",
+  },
 ] as const;
 
 export const STATS = [
@@ -153,7 +202,7 @@ export const FAQS = [
   },
   {
     q: "Do you deliver outside Nairobi?",
-    a: "Yes. Orders ship nationwide across the 47 counties using courier partners, with Nairobi collection available from the counter during working hours.",
+    a: "Yes. Orders ship nationwide across the 47 counties using courier partners, with collection from the Nairobi, Eldoret and Mombasa counters during working hours.",
     long: "Delivery timelines depend on the courier route and the size of the consignment. Reel sized fibre and cabinets are quoted with freight included so a project budget holds.",
   },
   {

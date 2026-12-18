@@ -1,19 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { toast } from "sonner";
+import { notify } from "@/lib/notify";
 import footerWaves from "@/assets/footer-waves.webp";
 import logo from "@/assets/logo.webp";
-import {
-  AGENCY,
-  COMPANY,
-  LOCATIONS,
-  shopUrl,
-  SOCIAL,
-  SOLUTIONS,
-  TZ_URL,
-  WHATSAPP_URL,
-  WHATSAPP_URL_ELDORET,
-} from "@/lib/eca";
+import { AGENCY, COMPANY, LOCATIONS, shopUrl, SOCIAL, SOLUTIONS, TZ_URL } from "@/lib/eca";
 
 const COMPANY_LINKS = [
   { to: "/about/", label: "About ECA Networks" },
@@ -28,7 +18,6 @@ const RESOURCE_LINKS = [
   { to: "/guides/", label: "Buying guides" },
   { to: "/tools/", label: "Calculators and tools" },
   { to: "/products/", label: "Product catalogue" },
-  { to: "/price-list/", label: "Price list" },
   { to: "/industries/", label: "Who we serve" },
 ] as const;
 
@@ -45,7 +34,7 @@ function Newsletter() {
     window.location.href = `mailto:${COMPANY.email}?subject=${encodeURIComponent(
       "Newsletter signup",
     )}&body=${encodeURIComponent(`Please add ${value} to the ECA Networks mailing list.`)}`;
-    toast.success("Opening your email app to confirm your signup");
+    notify("Opening your email app to confirm your signup");
     setEmail("");
   };
 
@@ -161,21 +150,20 @@ export function Footer() {
           </div>
 
           {/* Company info */}
-          <div className="mt-16 grid gap-10 border-t border-black/10 pt-10 md:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-16 grid gap-10 border-t border-black/10 pt-10 md:grid-cols-2 lg:grid-cols-3">
             {LOCATIONS.map((loc) => (
               <address key={loc.city} className="not-italic">
-                <p className="mono-label !text-[#4b5a6c]">{loc.city} counter</p>
+                <p className="mono-label !text-[#4b5a6c]">
+                  <Link to={loc.page} className="hover:!text-[#2244e0] hover:underline">
+                    {loc.city} counter
+                  </Link>
+                </p>
                 <p className="mt-4 text-[16px] leading-relaxed">{loc.address}</p>
                 <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[16px]">
                   <a href={loc.phoneHref} className={LINK}>
                     {loc.phone}
                   </a>
-                  <a
-                    href={loc.city === "Eldoret" ? WHATSAPP_URL_ELDORET : WHATSAPP_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={LINK}
-                  >
+                  <a href={loc.whatsapp} target="_blank" rel="noreferrer" className={LINK}>
                     WhatsApp
                   </a>
                 </p>

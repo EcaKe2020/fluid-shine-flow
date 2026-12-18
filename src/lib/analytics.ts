@@ -5,6 +5,8 @@
  * and lab tools like PageSpeed (which never click Accept) measure the site without it.
  * Page views on client-side navigation are recorded by GA4's enhanced measurement
  * ("page changes based on browser history events", on by default), so no manual hits here.
+ * Two events are sent by hand: cta_click (quote, store, price, phone, WhatsApp and email links)
+ * and generate_lead (the RFQ form). Mark both as key events in GA4 to report them per guide.
  */
 export const GA_MEASUREMENT_ID = "G-PJFNX02NJQ";
 
@@ -66,11 +68,40 @@ export function loadAnalytics() {
   });
   window.gtag("js", new Date());
   window.gtag("config", GA_MEASUREMENT_ID);
+  document.addEventListener("click", trackCtaClick, { capture: true });
 
   const s = document.createElement("script");
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
   document.head.appendChild(s);
+}
+
+/**
+ * Sends a GA4 event. Does nothing before consent (gtag isn't loaded) or off the live site.
+ * GA4 adds the page URL to every event, so reports can split events by guide.
+ * Never pass anything a visitor typed: names, emails, phone numbers or messages.
+ */
+export function track(name: string, params: Record<string, string> = {}) {
+  if (readConsent() !== "granted") return; // stops at once if consent is withdrawn
+  window.gtag?.("event", name, params);
+}
+
+/** What a clicked link does, for the cta_click event, or null if it isn't a call to action. */
+function ctaKind(a: HTMLAnchorElement) {
+  if (a.dataset["cta"]) return a.dataset["cta"]; // "quote" or "collection", set in the markup
+  if (a.dataset["priceToken"]) return "price"; // a store price in a guide
+  if (a.protocol === "tel:") return "phone";
+  if (a.protocol === "mailto:") return "email";
+  if (/(^|\.)wa\.me$|whatsapp\.com$/.test(a.hostname)) return "whatsapp";
+  return null;
+}
+
+/** Quote, store, price, phone, WhatsApp and email clicks, recorded as cta_click. */
+function trackCtaClick(event: MouseEvent) {
+  const a = (event.target as Element | null)?.closest?.("a");
+  if (!(a instanceof HTMLAnchorElement)) return;
+  const cta = ctaKind(a);
+  if (cta) track("cta_click", { cta, link_url: a.href.split("?")[0]! });
 }
 
 /** Withdrawing consent: stop collection now and delete GA's first-party cookies. */

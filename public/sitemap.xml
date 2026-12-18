@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ecanetworks.co.ke/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -18,7 +18,7 @@
   </url>
   <url>
     <loc>https://ecanetworks.co.ke/guides/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -73,6 +73,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://ecanetworks.co.ke/locations/mombasa/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ecanetworks.co.ke/privacy/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -108,194 +113,230 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ecanetworks.co.ke/guides/how-to-start-an-isp-in-kenya/</loc>
+    <loc>https://ecanetworks.co.ke/guides/fibre/</loc>
+    <lastmod>2026-11-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/cabling/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/networking/</loc>
+    <lastmod>2026-11-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/security/</loc>
     <lastmod>2026-09-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/isp/</loc>
+    <lastmod>2026-10-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/starlink/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/cabling/poe-power-budget/</loc>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ecanetworks.co.ke/guides/nfp-license-kenya-tiers-explained/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <loc>https://ecanetworks.co.ke/guides/fibre/fusion-splicer-price-kenya/</loc>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ecanetworks.co.ke/guides/wisp-equipment-list-kenya/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <loc>https://ecanetworks.co.ke/guides/fibre/fusion-vs-mechanical-splicing/</loc>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ecanetworks.co.ke/guides/cost-to-start-internet-business-kenya/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <loc>https://ecanetworks.co.ke/guides/fibre/gpon-olt-stick/</loc>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ecanetworks.co.ke/guides/choosing-adss-span-rating/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <loc>https://ecanetworks.co.ke/guides/fibre/how-to-use-fusion-splicer/</loc>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ecanetworks.co.ke/guides/single-mode-or-multimode/</loc>
-    <lastmod>2026-09-21</lastmod>
+    <loc>https://ecanetworks.co.ke/guides/networking/hsgq-wifi-6-access-point/</loc>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ecanetworks.co.ke/guides/consumables-that-stall-installations/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/fiber-optic-cable-buying-guide/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/how-ftth-works-kenya/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/fusion-splicer-buying-guide/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/gpon-vs-gepon-kenya/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/mikrotik-router-setup-guide/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/best-router-for-50-users-kenya/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/gpon-olt-buying-guide/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/cat6-vs-cat6a-kenya/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/sizing-poe-budget/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/90-metre-cabinet-rule/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/calculate-recorder-storage/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/cctv-buying-guide-kenya/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/power-backup-for-routers-kenya/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/solar-vs-ups-networking-kenya/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/pabx-buying-guide-kenya/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/starlink-kenya-price-2026/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/starlink-vs-fiber-kenya/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/starlink-for-isp-business-kenya/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/fiber-vs-wireless-internet-kenya/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ecanetworks.co.ke/guides/website-built-for-search-and-ai-answers/</loc>
+    <loc>https://ecanetworks.co.ke/guides/isp/isp-website-ai-search/</loc>
     <lastmod>2026-10-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ecanetworks.co.ke/guides/fiber-fusion-splicer-price-kenya/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://ecanetworks.co.ke/guides/networking/router-power-backup-kenya/</loc>
+    <lastmod>2026-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ecanetworks.co.ke/guides/how-to-use-fiber-fusion-splicer/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://ecanetworks.co.ke/guides/networking/best-router-50-users-kenya/</loc>
+    <lastmod>2026-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ecanetworks.co.ke/guides/fusion-splicing-vs-mechanical-splicing/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://ecanetworks.co.ke/guides/security/nvr-storage-sizing/</loc>
+    <lastmod>2026-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ecanetworks.co.ke/guides/gpon-olt-stick-guide/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://ecanetworks.co.ke/guides/cabling/cat6-vs-cat6a-kenya/</loc>
+    <lastmod>2026-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ecanetworks.co.ke/guides/hsgq-access-point-fttr-wifi-6/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <loc>https://ecanetworks.co.ke/guides/security/cctv-buying-guide-kenya/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/fibre/adss-span-rating/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/fibre/fibre-installation-consumables/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/fibre/fiber-optic-cable-buying-guide/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/starlink/fiber-vs-wireless-kenya/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/fibre/fusion-splicer-buying-guide/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/fibre/gpon-olt-sizing/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/fibre/gpon-vs-gepon-kenya/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/fibre/how-ftth-works-kenya/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/isp/internet-business-cost-kenya/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/starlink/starlink-isp-backhaul/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/isp/how-to-start-isp-kenya/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/networking/mikrotik-router-setup/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/isp/nfp-license-kenya/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/security/pabx-buying-guide-kenya/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/fibre/single-mode-vs-multimode/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/networking/solar-vs-ups-networking/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/starlink/starlink-kenya-price/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/starlink/starlink-vs-fiber-kenya/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/cabling/90-metre-cabinet-rule/</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ecanetworks.co.ke/guides/isp/wisp-equipment-list-kenya/</loc>
+    <lastmod>2026-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

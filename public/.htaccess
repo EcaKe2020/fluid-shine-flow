@@ -9,6 +9,54 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Old page addresses (guides that moved, the old /insights section, /price-list). These come
+  # first and point at absolute https URLs, so an old http or www link still lands on the new
+  # page in a single 301.
+  # BEGIN generated redirects
+  # Written by scripts/seo-files.ts from each guide's redirectFrom list and EXTRA_REDIRECTS.
+  # Edit those, not these lines: the next build rewrites everything between the markers.
+  RewriteRule ^guides/90-metre-cabinet-rule/?$ https://ecanetworks.co.ke/guides/cabling/90-metre-cabinet-rule/ [L,R=301]
+  RewriteRule ^guides/best-router-for-50-users-kenya/?$ https://ecanetworks.co.ke/guides/networking/best-router-50-users-kenya/ [L,R=301]
+  RewriteRule ^guides/calculate-recorder-storage/?$ https://ecanetworks.co.ke/guides/security/nvr-storage-sizing/ [L,R=301]
+  RewriteRule ^guides/cat6-vs-cat6a-kenya/?$ https://ecanetworks.co.ke/guides/cabling/cat6-vs-cat6a-kenya/ [L,R=301]
+  RewriteRule ^guides/cctv-buying-guide-kenya/?$ https://ecanetworks.co.ke/guides/security/cctv-buying-guide-kenya/ [L,R=301]
+  RewriteRule ^guides/choosing-adss-span-rating/?$ https://ecanetworks.co.ke/guides/fibre/adss-span-rating/ [L,R=301]
+  RewriteRule ^guides/consumables-that-stall-installations/?$ https://ecanetworks.co.ke/guides/fibre/fibre-installation-consumables/ [L,R=301]
+  RewriteRule ^guides/cost-to-start-internet-business-kenya/?$ https://ecanetworks.co.ke/guides/isp/internet-business-cost-kenya/ [L,R=301]
+  RewriteRule ^guides/fiber-fusion-splicer-price-kenya/?$ https://ecanetworks.co.ke/guides/fibre/fusion-splicer-price-kenya/ [L,R=301]
+  RewriteRule ^guides/fiber-optic-cable-buying-guide/?$ https://ecanetworks.co.ke/guides/fibre/fiber-optic-cable-buying-guide/ [L,R=301]
+  RewriteRule ^guides/fiber-vs-wireless-internet-kenya/?$ https://ecanetworks.co.ke/guides/starlink/fiber-vs-wireless-kenya/ [L,R=301]
+  RewriteRule ^guides/fusion-splicer-buying-guide/?$ https://ecanetworks.co.ke/guides/fibre/fusion-splicer-buying-guide/ [L,R=301]
+  RewriteRule ^guides/fusion-splicing-vs-mechanical-splicing/?$ https://ecanetworks.co.ke/guides/fibre/fusion-vs-mechanical-splicing/ [L,R=301]
+  RewriteRule ^guides/gpon-olt-buying-guide/?$ https://ecanetworks.co.ke/guides/fibre/gpon-olt-sizing/ [L,R=301]
+  RewriteRule ^guides/gpon-olt-stick-guide/?$ https://ecanetworks.co.ke/guides/fibre/gpon-olt-stick/ [L,R=301]
+  RewriteRule ^guides/gpon-vs-gepon-kenya/?$ https://ecanetworks.co.ke/guides/fibre/gpon-vs-gepon-kenya/ [L,R=301]
+  RewriteRule ^guides/how-ftth-works-kenya/?$ https://ecanetworks.co.ke/guides/fibre/how-ftth-works-kenya/ [L,R=301]
+  RewriteRule ^guides/how-to-start-an-isp-in-kenya/?$ https://ecanetworks.co.ke/guides/isp/how-to-start-isp-kenya/ [L,R=301]
+  RewriteRule ^guides/how-to-use-fiber-fusion-splicer/?$ https://ecanetworks.co.ke/guides/fibre/how-to-use-fusion-splicer/ [L,R=301]
+  RewriteRule ^guides/hsgq-access-point-fttr-wifi-6/?$ https://ecanetworks.co.ke/guides/networking/hsgq-wifi-6-access-point/ [L,R=301]
+  RewriteRule ^guides/mikrotik-router-setup-guide/?$ https://ecanetworks.co.ke/guides/networking/mikrotik-router-setup/ [L,R=301]
+  RewriteRule ^guides/nfp-license-kenya-tiers-explained/?$ https://ecanetworks.co.ke/guides/isp/nfp-license-kenya/ [L,R=301]
+  RewriteRule ^guides/pabx-buying-guide-kenya/?$ https://ecanetworks.co.ke/guides/security/pabx-buying-guide-kenya/ [L,R=301]
+  RewriteRule ^guides/power-backup-for-routers-kenya/?$ https://ecanetworks.co.ke/guides/networking/router-power-backup-kenya/ [L,R=301]
+  RewriteRule ^guides/single-mode-or-multimode/?$ https://ecanetworks.co.ke/guides/fibre/single-mode-vs-multimode/ [L,R=301]
+  RewriteRule ^guides/sizing-poe-budget/?$ https://ecanetworks.co.ke/guides/cabling/poe-power-budget/ [L,R=301]
+  RewriteRule ^guides/solar-vs-ups-networking-kenya/?$ https://ecanetworks.co.ke/guides/networking/solar-vs-ups-networking/ [L,R=301]
+  RewriteRule ^guides/starlink-for-isp-business-kenya/?$ https://ecanetworks.co.ke/guides/starlink/starlink-isp-backhaul/ [L,R=301]
+  RewriteRule ^guides/starlink-kenya-price-2026/?$ https://ecanetworks.co.ke/guides/starlink/starlink-kenya-price/ [L,R=301]
+  RewriteRule ^guides/starlink-vs-fiber-kenya/?$ https://ecanetworks.co.ke/guides/starlink/starlink-vs-fiber-kenya/ [L,R=301]
+  RewriteRule ^guides/website-built-for-search-and-ai-answers/?$ https://ecanetworks.co.ke/guides/isp/isp-website-ai-search/ [L,R=301]
+  RewriteRule ^guides/wisp-equipment-list-kenya/?$ https://ecanetworks.co.ke/guides/isp/wisp-equipment-list-kenya/ [L,R=301]
+  RewriteRule ^insights/?$ https://ecanetworks.co.ke/guides/ [L,R=301]
+  RewriteRule ^insights/90-metre-cabinet-rule/?$ https://ecanetworks.co.ke/guides/cabling/90-metre-cabinet-rule/ [L,R=301]
+  RewriteRule ^insights/calculate-recorder-storage/?$ https://ecanetworks.co.ke/guides/security/nvr-storage-sizing/ [L,R=301]
+  RewriteRule ^insights/choosing-adss-span-rating/?$ https://ecanetworks.co.ke/guides/fibre/adss-span-rating/ [L,R=301]
+  RewriteRule ^insights/consumables-that-stall-installations/?$ https://ecanetworks.co.ke/guides/fibre/fibre-installation-consumables/ [L,R=301]
+  RewriteRule ^insights/single-mode-or-multimode/?$ https://ecanetworks.co.ke/guides/fibre/single-mode-vs-multimode/ [L,R=301]
+  RewriteRule ^insights/sizing-poe-budget/?$ https://ecanetworks.co.ke/guides/cabling/poe-power-budget/ [L,R=301]
+  RewriteRule ^price-list/?$ https://ecanetworks.co.ke/products/ [L,R=301]
+  # END generated redirects
+
   # https and the apex host (no www), in a single redirect. When the old address is a page
   # folder without its trailing slash, add the slash in the same hop, so an old link like
   # http://www.../about lands on https://ecanetworks.co.ke/about/ in one redirect, not two.
@@ -20,10 +68,6 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^www\.ecanetworks\.co\.ke$ [NC]
   RewriteRule ^(.*)$ https://ecanetworks.co.ke/$1 [L,R=301]
-
-  # Old price-list URL: a real 301 rather than relying on the client-side router redirect,
-  # which a non-JS crawler fetching this path directly would never see.
-  RewriteRule ^price-list/?$ /products/ [L,R=301]
 </IfModule>
 
 DirectoryIndex index.html
@@ -33,6 +77,7 @@ DirectoryIndex index.html
   AddType text/plain .txt
   AddType application/xml .xml
   AddType application/rss+xml .rss
+  AddType image/avif .avif
   AddCharset utf-8 .txt .xml .html .css .js
 </IfModule>
 
@@ -45,7 +90,7 @@ DirectoryIndex index.html
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
 
   # AI assistants and crawlers may fetch these from anywhere
-  <FilesMatch "^(llms|llms-full|robots)\.txt$|^(sitemap|rss)\.xml$">
+  <FilesMatch "^(llms|llms-full|robots)\.txt$|^(sitemap|rss)\.xml$|^guide-links\.json$">
     Header set Access-Control-Allow-Origin "*"
   </FilesMatch>
 </IfModule>
@@ -60,6 +105,7 @@ DirectoryIndex index.html
 # Fast repeat visits: hashed assets never change, HTML and feeds revalidate
 <IfModule mod_expires.c>
   ExpiresActive On
+  ExpiresByType image/avif "access plus 1 year"
   ExpiresByType image/webp "access plus 1 year"
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"

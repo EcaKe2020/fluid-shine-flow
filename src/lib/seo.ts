@@ -64,39 +64,22 @@ export function graph(...nodes: Record<string, unknown>[]) {
   return { "@context": "https://schema.org", "@graph": nodes };
 }
 
-/** Search-result titles for guides whose on-page headline is too long to display in full. */
-const SEO_TITLES: Record<string, string> = {
-  "how-to-start-an-isp-in-kenya": "Start an ISP in Kenya: CAK Licences & Costs 2026",
-  "nfp-license-kenya-tiers-explained": "NFP Licence Kenya: Tier 1, 2 & 3 Fees Explained",
-  "wisp-equipment-list-kenya": "WISP Equipment List for Kenya: Launch Checklist",
-  "cost-to-start-internet-business-kenya": "Cost to Start an Internet Business in Kenya 2026",
-  "fiber-optic-cable-buying-guide": "Fiber Optic Cable Buying Guide: ADSS vs Duct",
-  "how-ftth-works-kenya": "How FTTH Works in Kenya: Fibre-to-the-Home Guide",
-  "fusion-splicer-buying-guide": "Fusion Splicer Buying Guide: Core vs V-Groove",
-  "gpon-vs-gepon-kenya": "GPON vs GEPON for Kenyan ISPs in 2026",
-  "mikrotik-router-setup-guide": "MikroTik Router Setup for Small Business (2026)",
-  "best-router-for-50-users-kenya": "Best Router for 50+ Users in Kenya: hAP vs CCR",
-  "gpon-olt-buying-guide": "GPON OLT Buying Guide: Sizing Ports",
-  "cat6-vs-cat6a-kenya": "CAT6 vs CAT6A: Which Cabling Fits Your Office?",
-  "cctv-buying-guide-kenya": "CCTV Buying Guide: Analogue vs IP, DVR vs NVR",
-  "power-backup-for-routers-kenya": "Router Power Backup During Load Shedding in Kenya",
-  "solar-vs-ups-networking-kenya": "Solar vs UPS Backup for Networking in Kenya",
-  "pabx-buying-guide-kenya": "PABX Buying Guide: Choosing the Right Office Setup",
-  "starlink-kenya-price-2026": "Starlink Kenya Price 2026: Kit, Plans & Value",
-  "starlink-vs-fiber-kenya": "Starlink vs Fiber in Kenya: Business Guide 2026",
-  "starlink-for-isp-business-kenya": "Starlink for ISPs and Resellers in Kenya",
-  "fiber-vs-wireless-internet-kenya": "Fiber vs Wireless Internet in Kenya for Business",
-  "website-built-for-search-and-ai-answers": "Rebuilding Our Website for Google & AI Answers",
-  "fiber-fusion-splicer-price-kenya": "Fiber Fusion Splicer Price in Kenya (2026)",
-  "how-to-use-fiber-fusion-splicer": "How to Use a Fiber Fusion Splicer for FTTH",
-  "fusion-splicing-vs-mechanical-splicing": "Fusion vs Mechanical Splicing vs Fast Connectors",
-  "gpon-olt-stick-guide": "GPON OLT Stick: HSGQ SFP+ OLT for Small ISPs",
-  "hsgq-access-point-fttr-wifi-6": "HSGQ Access Point: F881 Wi-Fi 6 Ceiling AP (FTTR)",
-};
-
-/** Title for the <title> tag and social cards. Falls back to the on-page headline. */
-export function seoTitle(slug: string, headline: string) {
-  return SEO_TITLES[slug] ?? headline;
+/**
+ * Meta description from prose: as many whole sentences as fit in `max` characters, or, when that
+ * would leave it shorter than `min`, the text cut at a word boundary.
+ */
+export function describe(text: string, max = 160, min = 120) {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  let out = "";
+  for (const sentence of clean.split(/(?<=[.!?])\s+/)) {
+    const next = out ? `${out} ${sentence}` : sentence;
+    if (next.length > max) break;
+    out = next;
+  }
+  if (out.length >= min) return out;
+  const cut = clean.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:]$/, "")}…`;
 }
 
 /** Trims to a search-snippet length at a word boundary, preferring a full first sentence. */

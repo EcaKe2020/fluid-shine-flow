@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { COMPANY } from "@/lib/eca";
 import { Eyebrow, Heading, Lead, Panel, Reveal, Section } from "@/components/site/primitives";
 import { pageUrl } from "@/lib/seo";
+import { PageSchema } from "@/components/site/PageSchema";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -41,7 +42,7 @@ const SECTIONS = [
   },
   {
     title: "Cookies and analytics",
-    body: "If you accept analytics, Google Analytics 4 records how pages are used (pages viewed, approximate location, device and browser) so we can improve the site, and Google processes that data for us. Nothing is collected if you decline, advertising features are off, and no advertising profiles are built from your visit. The cookie policy page lets you change your choice.",
+    body: "If you accept analytics, Google Analytics 4 records how pages are used (pages viewed, quote, store and contact links clicked, approximate location, device and browser; never what you type into a form) so we can improve the site, and Google processes that data for us. Nothing is collected if you decline, advertising features are off, and no advertising profiles are built from your visit. The cookie policy page lets you change your choice.",
   },
   {
     title: "Data retention and access",
@@ -63,28 +64,35 @@ const SECTIONS = [
 
 function Privacy() {
   return (
-    <Section className="pt-10 sm:pt-16">
-      <div className="rise max-w-3xl">
-        <Eyebrow>Privacy and terms</Eyebrow>
-        <Heading as="h1">
-          Plain language, <span className="ink-text">no fine print games</span>
-        </Heading>
-        <Lead className="mt-5">
-          {COMPANY.name}, {COMPANY.address}. Questions about anything on this page go to{" "}
-          {COMPANY.email} or {COMPANY.phone}.
-        </Lead>
-      </div>
+    <>
+      <PageSchema
+        name="Privacy policy"
+        path="/privacy"
+        description="How ECA Networks handles enquiry data, what we collect through quotations and the online store, and how long we keep it."
+      />
+      <Section className="pt-10 sm:pt-16">
+        <div className="rise max-w-3xl">
+          <Eyebrow>Privacy and terms</Eyebrow>
+          <Heading as="h1">
+            Plain language, <span className="ink-text">no fine print games</span>
+          </Heading>
+          <Lead className="mt-5">
+            {COMPANY.name}, {COMPANY.address}. Questions about anything on this page go to{" "}
+            {COMPANY.email} or {COMPANY.phone}.
+          </Lead>
+        </div>
 
-      <div className="mt-12 grid max-w-4xl gap-4">
-        {SECTIONS.map((s, i) => (
-          <Reveal key={s.title} delay={i * 50}>
-            <Panel>
-              <h2 className="text-lg font-semibold">{s.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
-            </Panel>
-          </Reveal>
-        ))}
-      </div>
-    </Section>
+        <div className="mt-12 grid max-w-4xl gap-4">
+          {SECTIONS.map((s, i) => (
+            <Reveal key={s.title} delay={i * 50}>
+              <Panel>
+                <h2 className="text-lg font-semibold">{s.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
+              </Panel>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+    </>
   );
 }

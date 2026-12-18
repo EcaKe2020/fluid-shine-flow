@@ -11,6 +11,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -59,6 +60,46 @@ const errors = [];
 const warnings = [];
 const titles = new Map();
 const canonicals = new Map();
+/** routePath -> internal page links found on it, for the crawl-depth check. */
+const linkGraph = new Map();
+
+/** Compressed JavaScript a page loads up front: its module script and modulepreloads. */
+const JS_BUDGET_KB = 150;
+const gzCache = new Map();
+function pageJsKb(html) {
+  const files = new Set();
+  for (const m of html.matchAll(/<link rel="modulepreload" href="([^"]+)"/g)) files.add(m[1]);
+  for (const m of html.matchAll(/<script type="module"[^>]*src="([^"]+)"/g)) files.add(m[1]);
+  let bytes = 0;
+  for (const src of files) {
+    if (!gzCache.has(src)) {
+      const file = path.join(DIST, src.replace(/^\//, ""));
+      gzCache.set(src, fs.existsSync(file) ? zlib.gzipSync(fs.readFileSync(file), { level: 9 }).length : 0);
+    }
+    bytes += gzCache.get(src);
+  }
+  return bytes / 1024;
+}
+
+function jsonLdTypes(html) {
+  const types = new Set();
+  const visit = (node) => {
+    if (Array.isArray(node)) return node.forEach(visit);
+    if (!node || typeof node !== "object") return;
+    for (const t of [].concat(node["@type"] ?? [])) types.add(t);
+    if (node["@graph"]) visit(node["@graph"]);
+  };
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    try {
+      visit(JSON.parse(unescapeHtml(m[1])));
+    } catch {
+      /* reported by the JSON-LD check */
+    }
+  }
+  return types;
+}
+
+const GUIDE_PAGE = /^\/guides\/[a-z0-9-]+\/[a-z0-9-]+$/;
 
 let checked = 0;
 for (const file of htmlFiles) {
@@ -104,15 +145,51 @@ for (const file of htmlFiles) {
   }
 
   // --- title / description ---
+  const strict = /data-qa="strict"/.test(html);
   const title = unescapeHtml((html.match(/<title>([^<]*)<\/title>/) || [])[1] || "");
   if (!title) errors.push(`${routePath}: missing <title>`);
-  else if (title.length > 70) warnings.push(`${routePath}: title is ${title.length} chars ("${title}")`);
+  else if (title.length > 60) {
+    (strict ? errors : warnings).push(`${routePath}: title is ${title.length} chars, 60 max ("${title}")`);
+  }
   titles.set(title, [...(titles.get(title) ?? []), routePath]);
 
   const rawDesc = (html.match(/name="description" content="([^"]*)"/) || [])[1];
   const desc = rawDesc && unescapeHtml(rawDesc);
   if (!desc) errors.push(`${routePath}: missing meta description`);
-  else if (desc.length > 160) warnings.push(`${routePath}: description is ${desc.length} chars (aim for 120-160)`);
+  else if (strict && (desc.length < 150 || desc.length > 160)) {
+    errors.push(`${routePath}: description is ${desc.length} chars (strict guides: 150-160)`);
+  } else if (desc.length > 160) warnings.push(`${routePath}: description is ${desc.length} chars (aim for 120-160)`);
+
+  // --- structured data every page needs ---
+  const types = jsonLdTypes(html);
+  if (routePath !== "/" && !types.has("BreadcrumbList")) errors.push(`${routePath}: no BreadcrumbList structured data`);
+
+  // --- guide pages: the Engineered Answers template ---
+  if (GUIDE_PAGE.test(routePath)) {
+    for (const t of ["Article", "FAQPage", "BreadcrumbList"]) {
+      if (!types.has(t)) errors.push(`${routePath}: guide has no ${t} structured data`);
+    }
+    const otherGuides = new Set(
+      [...html.matchAll(/<a\s[^>]*href="(\/guides\/[a-z0-9-]+\/[a-z0-9-]+\/)"/g)]
+        .map((m) => m[1])
+        .filter((href) => href !== `${routePath}/`),
+    );
+    if (otherGuides.size < 2) errors.push(`${routePath}: links to ${otherGuides.size} other guides (2 minimum)`);
+    if (!/data-cta="collection"/.test(html)) errors.push(`${routePath}: no link to a store collection`);
+    if (!/data-cta="quote"/.test(html)) errors.push(`${routePath}: no quote call to action`);
+    // Raw tokens are expected in the router's hydration data (the client renders them), so
+    // check what readers and crawlers see: the markup and the JSON-LD, not other scripts.
+    const shown = html.replace(/<script\b(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/gi, "");
+    if (/\{\{[A-Z0-9_]+\}\}/.test(shown)) errors.push(`${routePath}: unreplaced {{PRICE_TOKEN}} in the page`);
+  }
+
+  // --- JavaScript budget ---
+  const jsKb = pageJsKb(html);
+  if (jsKb > JS_BUDGET_KB) {
+    (routePath.startsWith("/guides") ? errors : warnings).push(
+      `${routePath}: loads ${jsKb.toFixed(1)} KB of compressed JavaScript (budget ${JS_BUDGET_KB} KB)`,
+    );
+  }
 
   // --- headings ---
   const h1Count = (html.match(/<h1[ >]/g) || []).length;
@@ -130,9 +207,15 @@ for (const file of htmlFiles) {
   }
 
   // --- internal links: must resolve, and page links must carry the trailing slash ---
+  const outLinks = new Set();
+  linkGraph.set(routePath, outLinks);
   for (const m of html.matchAll(/<a\s[^>]*href="(\/[^"#?]*)[^"]*"/g)) {
     const href = unescapeHtml(m[1]);
-    if (href === "/" || href === "") continue;
+    if (href === "/" || href === "") {
+      outLinks.add("/");
+      continue;
+    }
+    if (!/\.[a-z0-9]+$/i.test(href)) outLinks.add(href.replace(/\/$/, ""));
     const isFile = /\.[a-z0-9]+$/i.test(href);
     if (!isFile && !href.endsWith("/")) {
       errors.push(`${routePath}: internal link ${href} has no trailing slash (costs a 301 hop)`);
@@ -159,11 +242,44 @@ if (fs.existsSync(sitemapPath)) {
   errors.push("sitemap.xml missing from the build");
 }
 
+// --- crawl depth: every sitemap page within 3 clicks of the home page ---
+const depth = new Map([["/", 0]]);
+const queue = ["/"];
+while (queue.length) {
+  const page = queue.shift();
+  for (const next of linkGraph.get(page) ?? []) {
+    if (!depth.has(next) && linkGraph.has(next)) {
+      depth.set(next, depth.get(page) + 1);
+      queue.push(next);
+    }
+  }
+}
+for (const page of linkGraph.keys()) {
+  const d = depth.get(page);
+  if (d === undefined) errors.push(`${page}: not reachable by links from the home page`);
+  else if (d > 3) errors.push(`${page}: ${d} clicks from the home page (3 maximum)`);
+}
+
+// --- redirects: every old address lands on a built page and is not itself a page ---
+const htaccessPath = path.join(DIST, ".htaccess");
+if (fs.existsSync(htaccessPath)) {
+  const rules = [...fs.readFileSync(htaccessPath, "utf8").matchAll(/^\s*RewriteRule \^([a-z0-9/-]+)\/\?\$ (\S+) \[L,R=301\]$/gm)];
+  if (rules.length === 0) errors.push(".htaccess: no generated redirect rules found");
+  for (const [, from, to] of rules) {
+    if (!to.startsWith(`${SITE_URL}/`) || !to.endsWith("/")) errors.push(`.htaccess: /${from} redirects to ${to}, not a canonical page URL`);
+    else if (!pathExists(to.slice(SITE_URL.length))) errors.push(`.htaccess: /${from} redirects to ${to}, which is not a built page`);
+    if (pathExists(`/${from}`)) errors.push(`.htaccess: /${from} is redirected but still built as a page`);
+  }
+} else {
+  errors.push(".htaccess missing from the build");
+}
+
 for (const [title, pages] of titles) {
   if (pages.length > 1) warnings.push(`duplicate <title> "${title}": ${pages.join(", ")}`);
 }
 
-console.log(`seo-audit: checked ${checked} pages (skipped ${htmlFiles.length - checked} non-route files)`);
+const deepest = Math.max(...depth.values());
+console.log(`seo-audit: checked ${checked} pages (skipped ${htmlFiles.length - checked} non-route files); deepest page is ${deepest} clicks from home`);
 if (warnings.length) {
   console.log(`\n${warnings.length} warning(s):`);
   for (const w of warnings) console.log(`  ! ${w}`);
